@@ -49,7 +49,7 @@ function BentoGrid({ products }: { products: Product[] }) {
 }
 
 // Fila horizontal discreta para SALE — un solo carrusel, no tres.
-function SaleRow({ products }: { products: Product[] }) {
+function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown: Set<string> }) {
   const router = useRouter();
   const ref = useReveal<HTMLDivElement>();
   if (products.length === 0) return null;
@@ -66,7 +66,7 @@ function SaleRow({ products }: { products: Product[] }) {
           </span>
         </div>
         <button
-          onClick={() => router.push("/tienda")}
+          onClick={() => router.push("/categoria/sale")}
           className="font-dm text-[11px] text-[#888] hover:text-[#111] transition-colors underline underline-offset-4"
         >
           Ver todo
@@ -74,7 +74,13 @@ function SaleRow({ products }: { products: Product[] }) {
       </div>
       <div className="flex gap-3 overflow-x-auto px-4 pb-2 scrollbar-none">
         {products.map((p, i) => (
-          <ProductCard key={String(p._id ?? p.id)} product={p} index={i} variant="scroll" />
+          <ProductCard
+            key={String(p._id ?? p.id)}
+            product={p}
+            index={i}
+            variant="scroll"
+            morph={!alreadyShown.has(String(p._id ?? p.id))}
+          />
         ))}
       </div>
     </div>
@@ -145,7 +151,10 @@ export default function HomeClient() {
         <>
           <BentoGrid products={featured} />
 
-          <SaleRow products={data?.sale ?? []} />
+          <SaleRow
+            products={data?.sale ?? []}
+            alreadyShown={new Set(featured.slice(0, 3).map(p => String(p._id ?? p.id)))}
+          />
 
           {/* Mensaje si no hay nada cargado todavía */}
           {data && data.newest.length === 0 && data.sale.length === 0 && data.featured.length === 0 && (

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import HomeClient from "../HomeClient";
 import ProductGrid from "@/components/ProductGrid";
 
 export const metadata: Metadata = {

@@ -40,20 +40,12 @@ export const metadata: Metadata = {
     siteName: "BLACK",
     title: "BLACK — Ropa urbana",
     description: "Tienda de ropa urbana. Buzos, remeras, pantalones y más. Envíos a todo el país.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "BLACK — Ropa urbana",
-      },
-    ],
+    // La imagen la genera src/app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
     title: "BLACK — Ropa urbana",
     description: "Tienda de ropa urbana. Envíos a todo el país.",
-    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

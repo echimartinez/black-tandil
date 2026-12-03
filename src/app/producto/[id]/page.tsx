@@ -32,27 +32,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Producto no encontrado" };
   }
 
+  // El layout ya agrega " | BLACK" a la pestaña (template "%s | BLACK");
+  // para redes sociales armamos el título completo a mano.
   const title = `${product.name} | BLACK`;
   const description = product.description
     ? `${product.description} — Comprá en somosblack.ar`
     : `${product.name} disponible en BLACK. Envíos a todo el país.`;
-  const image = product.image ?? "/og-image.jpg";
+  // Sin foto, se usa la imagen general del sitio (src/app/opengraph-image.tsx)
+  const images = product.image ? [product.image] : undefined;
 
   return {
-    title,
+    title: product.name,
     description,
     openGraph: {
       title,
       description,
       url: `${BASE_URL}/producto/${id}`,
-      images: [{ url: image, width: 800, height: 800, alt: product.name }],
+      ...(images ? { images: [{ url: images[0], width: 800, height: 800, alt: product.name }] } : {}),
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      ...(images ? { images } : {}),
     },
   };
 }

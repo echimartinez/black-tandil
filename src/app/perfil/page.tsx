@@ -5,6 +5,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { Product } from "@/types";
 
 type Tab = "pedidos" | "direccion" | "datos";
 
@@ -17,6 +18,7 @@ interface Address {
 }
 
 interface OrderItem {
+  productId?: string;
   name: string;
   size: string;
   quantity: number;
@@ -37,7 +39,6 @@ interface Order {
 // ─── OrderCard ────────────────────────────────────────────────────────────────
 
 function OrderCard({ order }: { order: Order }) {
-  const router = useRouter();
   const { addItem } = useCart();
   const [expanded, setExpanded] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -47,20 +48,47 @@ function OrderCard({ order }: { order: Order }) {
   const imagesWithItems = items.filter(i => i.image);
   const isApproved = order.status === "approved";
 
-  const handleRepeat = () => {
+  const [repeatMsg, setRepeatMsg] = useState<string | null>(null);
+
+  // Busca el producto actual (con precio y stock de hoy). Las órdenes nuevas
+  // guardan productId; para las viejas lo buscamos por nombre exacto.
+  const fetchCurrentProduct = async (item: OrderItem): Promise<Product | null> => {
+    let id = item.productId;
+    if (!id) {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(item.name)}&mode=suggest`);
+      const found = await res.json().catch(() => []);
+      id = Array.isArray(found) ? found.find((p: any) => p.name === item.name)?.id : undefined;
+    }
+    if (!id) return null;
+    const res = await fetch(`/api/products/${id}`);
+    if (!res.ok) return null;
+    const p = await res.json();
+    if (p.active === false) return null;
+    return { ...p, id: p._id };
+  };
+
+  const handleRepeat = async () => {
     setRepeating(true);
-    items.forEach(item => {
-      // Buscamos el producto en la tienda por nombre para obtener el _id
-      // Si no está disponible, agregamos con datos mínimos del historial
-      addItem(
-        { name: item.name, price: item.price, image: item.image ?? "", _id: undefined, id: undefined },
-        item.size
-      );
-    });
-    setTimeout(() => {
-      setRepeating(false);
-      router.push("/");
-    }, 600);
+    setRepeatMsg(null);
+    const missing: string[] = [];
+    for (const item of items) {
+      try {
+        const product = await fetchCurrentProduct(item);
+        const available = product?.stockBySize ? Number(product.stockBySize[item.size] ?? 0) : 99;
+        if (!product || available <= 0) {
+          missing.push(`${item.name} (T. ${item.size})`);
+          continue;
+        }
+        const qty = Math.min(item.quantity, available);
+        for (let n = 0; n < qty; n++) addItem(product, item.size);
+      } catch {
+        missing.push(`${item.name} (T. ${item.size})`);
+      }
+    }
+    setRepeating(false);
+    if (missing.length) {
+      setRepeatMsg(`Sin stock o no disponible: ${missing.join(", ")}.`);
+    }
   };
 
   return (
@@ -182,8 +210,11 @@ function OrderCard({ order }: { order: Order }) {
             disabled={repeating}
             className="mt-3 w-full border border-[#111] text-[#111] font-dm font-semibold text-xs uppercase tracking-widest py-2.5 rounded-sm hover:bg-[#111] hover:text-white transition-colors disabled:opacity-50"
           >
-            {repeating ? "✓ Agregado al carrito" : "Repetir pedido"}
+            {repeating ? "Agregando..." : "Repetir pedido"}
           </button>
+        )}
+        {repeatMsg && (
+          <p className="font-dm text-xs text-[#E63A2E] mt-2">{repeatMsg}</p>
         )}
       </div>
     </div>

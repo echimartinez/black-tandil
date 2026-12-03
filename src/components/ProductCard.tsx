@@ -9,9 +9,12 @@ interface ProductCardProps {
   product: Product;
   index?: number;
   variant?: "grid" | "scroll" | "bento"; // bento = card grande del home (4/5)
+  // La animación de la foto hacia la ficha usa un nombre único por producto.
+  // Si el mismo producto aparece dos veces en pantalla, solo una card la lleva.
+  morph?: boolean;
 }
 
-export default function ProductCard({ product, index = 0, variant = "grid" }: ProductCardProps) {
+export default function ProductCard({ product, index = 0, variant = "grid", morph = true }: ProductCardProps) {
   const router = useRouter();
 
   const hasStockInSize = (size: string) => {
@@ -40,6 +43,18 @@ export default function ProductCard({ product, index = 0, variant = "grid" }: Pr
     ? "flex-shrink-0 w-40 text-left group cursor-pointer tilt-card"
     : "bg-[#F5F4F0] flex flex-col text-left w-full group cursor-pointer hover:bg-[#ECEAE4] transition-colors tilt-card";
 
+  const image = (
+    <Image
+      src={product.image}
+      alt={product.name}
+      fill
+      sizes={variant === "scroll" ? "176px" : "50vw"}
+      priority={index === 0}
+      loading={index === 0 ? "eager" : "lazy"}
+      className={`object-cover group-hover:scale-105 transition-transform duration-500 ${sinStock ? "opacity-40" : ""}`}
+    />
+  );
+
   return (
     <button
       onClick={() => router.push(`/producto/${product._id ?? product.id}`)}
@@ -51,17 +66,11 @@ export default function ProductCard({ product, index = 0, variant = "grid" }: Pr
         : variant === "bento" ? "aspect-[4/5]"
         : "aspect-square"
       }`}>
-        <ViewTransition name={`product-image-${product._id ?? product.id}`}>
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes={variant === "scroll" ? "176px" : "50vw"}
-            priority={index === 0}
-            loading={index === 0 ? "eager" : "lazy"}
-            className={`object-cover group-hover:scale-105 transition-transform duration-500 ${sinStock ? "opacity-40" : ""}`}
-          />
-        </ViewTransition>
+        {morph ? (
+          <ViewTransition name={`product-image-${product._id ?? product.id}`}>
+            {image}
+          </ViewTransition>
+        ) : image}
         <div className="tilt-card-sheen" />
 
         {/* Badges top-left */}

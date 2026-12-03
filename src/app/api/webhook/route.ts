@@ -1,11 +1,5 @@
-import { Payment } from 'mercadopago';
 import crypto from 'crypto';
-import client from "../../../lib/mercadopago";
-import dbConnect from "../../../lib/mongodb";
-import Order from "../../../model/Order";
-import Product from "../../../model/Product";
-import User from "../../../model/User";
-import { sendOrderConfirmation, sendNewOrderAdmin } from "@/lib/email";
+import { processPayment } from '@/lib/orders';
 
 const isDev = process.env.NODE_ENV === 'development';
 
@@ -25,7 +19,7 @@ function verifyMPSignature(req: Request): boolean {
     }
 
     const parts = Object.fromEntries(
-      xSignature.split(',').map(part => part.split('=') as [string, string])
+      xSignature.split(',').map(part => part.trim().split('=') as [string, string])
     );
     const ts = parts['ts'];
     const v1 = parts['v1'];
@@ -41,6 +35,8 @@ function verifyMPSignature(req: Request): boolean {
 
     const secret = process.env.MP_WEBHOOK_SECRET;
     if (!secret) {
+      // Igual es seguro: el pago se vuelve a consultar a la API de MercadoPago
+      // antes de marcar nada como pagado. Pero conviene configurar el secreto.
       console.warn('⚠️ MP_WEBHOOK_SECRET no configurado — saltando verificación');
       return true;
     }
@@ -50,113 +46,43 @@ function verifyMPSignature(req: Request): boolean {
       .update(manifest)
       .digest('hex');
 
-    return crypto.timingSafeEqual(
-      Buffer.from(v1),
-      Buffer.from(expectedSignature)
-    );
+    const a = Buffer.from(v1);
+    const b = Buffer.from(expectedSignature);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
   } catch (err: any) {
     console.error('❌ Error al verificar firma:', err.message);
     return false;
   }
 }
 
-async function decreaseStock(items: { name: string; size: string; quantity: number }[]) {
-  for (const item of items) {
-    try {
-      const product = await Product.findOne({ name: item.name });
-      if (!product) {
-        console.warn(`⚠️ Producto no encontrado para descontar stock: ${item.name}`);
-        continue;
-      }
-
-      const currentStock = product.stockBySize?.get(item.size) ?? 0;
-      const newStock = Math.max(0, currentStock - item.quantity);
-      product.stockBySize.set(item.size, newStock);
-      await product.save();
-
-      console.log(`📦 Stock actualizado: ${item.name} talle ${item.size}: ${currentStock} → ${newStock}`);
-    } catch (err: any) {
-      console.error(`❌ Error al descontar stock de ${item.name}:`, err.message);
-    }
-  }
-}
-
 export async function POST(req: Request) {
-  await dbConnect();
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return new Response(JSON.stringify({ error: 'Body inválido' }), { status: 400 });
+  }
+
+  if (!verifyMPSignature(req)) {
+    return new Response(JSON.stringify({ error: 'Firma inválida' }), { status: 401 });
+  }
+
+  const paymentId = body.data?.id || body.id;
+  const type = body.type || body.topic;
+  console.log(`📡 Evento recibido: ${type} con ID: ${paymentId}`);
+
+  if (type !== 'payment' || !paymentId) {
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  }
 
   try {
-    const body = await req.json();
-
-    const isValid = verifyMPSignature(req);
-    if (!isValid) {
-      return new Response(JSON.stringify({ error: 'Firma inválida' }), { status: 401 });
-    }
-
-    const paymentId = body.data?.id || body.id;
-    const type = body.type || body.topic;
-
-    console.log(`📡 Evento recibido: ${type} con ID: ${paymentId}`);
-
-    if (type === 'payment' && paymentId) {
-      const payment = new Payment(client);
-      const paymentData = await payment.get({ id: paymentId });
-      const status = paymentData.status;
-      const externalReference = paymentData.external_reference;
-
-      console.log(`💰 Pago ${paymentId}: ${status} (Ref: ${externalReference})`);
-
-      if (status === 'approved') {
-        const updatedOrder = await Order.findOneAndUpdate(
-          { external_reference: externalReference },
-          { status: 'approved', payment_id: String(paymentId) },
-          { new: true }
-        );
-
-        if (updatedOrder) {
-          console.log(`✅ Orden ${externalReference} marcada como PAGADA.`);
-
-          // Descontar stock por cada item de la orden
-          if (updatedOrder.items?.length > 0) {
-            await decreaseStock(updatedOrder.items);
-          }
-
-          // Buscar datos del usuario si tiene userId
-          let userEmail: string | undefined;
-          let userName: string | undefined;
-
-          if (updatedOrder.userId) {
-            const user = await User.findById(updatedOrder.userId).select('name email');
-            if (user) {
-              userEmail = user.email;
-              userName = user.name;
-            }
-          }
-
-          const orderData = {
-            title: updatedOrder.title,
-            amount: updatedOrder.amount,
-            external_reference: updatedOrder.external_reference,
-            userName,
-            userEmail,
-          };
-
-          await Promise.allSettled([
-            userEmail
-              ? sendOrderConfirmation({ to: userEmail, order: orderData })
-              : Promise.resolve(),
-            sendNewOrderAdmin({ order: orderData }),
-          ]);
-
-        } else {
-          console.warn(`⚠️ No se encontró la orden ${externalReference}.`);
-        }
-      }
-    }
-
+    const { status, externalReference } = await processPayment(String(paymentId));
+    console.log(`💰 Pago ${paymentId}: ${status} (Ref: ${externalReference})`);
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
-
   } catch (error: any) {
+    // 500 → MercadoPago reintenta más tarde. Es seguro porque processPayment
+    // no repite stock ni mails si la orden ya se procesó.
     console.error('❌ Error en el Webhook:', error.message);
-    return new Response(JSON.stringify({ error: error.message }), { status: 200 });
+    return new Response(JSON.stringify({ error: 'Error procesando el pago' }), { status: 500 });
   }
 }

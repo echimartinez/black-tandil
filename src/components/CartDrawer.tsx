@@ -8,25 +8,35 @@ import { CheckoutResponse, CheckoutError } from "@/types";
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice, totalItems, clearCart } = useCart();
   const [loading, setLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const handleCheckout = async () => {
     if (items.length === 0) return;
     setLoading(true);
+    setCheckoutError(null);
     try {
+      // Solo mandamos qué se compra; el precio lo pone el servidor desde la base
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({
+          items: items.map(i => ({
+            product: { _id: i.product._id ?? i.product.id },
+            size: i.size,
+            quantity: i.quantity,
+          })),
+        }),
       });
       const data: CheckoutResponse | CheckoutError = await res.json();
       if (!res.ok || "error" in data) {
         throw new Error("error" in data ? data.error : "Error desconocido");
       }
       window.location.href = (data as CheckoutResponse).init_point;
-    } catch (error) {
+    } catch (error: any) {
       console.error("ERROR", error);
-      alert("Hubo un problema al procesar tu compra. Intentá de nuevo.");
-    } finally {
+      setCheckoutError(error?.message && error.message !== "Error interno del servidor."
+        ? error.message
+        : "Hubo un problema al procesar tu compra. Intentá de nuevo.");
       setLoading(false);
     }
   };
@@ -126,6 +136,11 @@ export default function CartDrawer() {
                 ${totalPrice.toLocaleString("es-AR")}
               </span>
             </div>
+            {checkoutError && (
+              <p className="font-dm text-xs text-[#E63A2E] mb-3 leading-snug" role="alert">
+                {checkoutError}
+              </p>
+            )}
             <button onClick={handleCheckout} disabled={loading}
               className="w-full bg-[#111] text-white font-dm font-semibold text-[10px] uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? "Procesando..." : "Finalizar compra"}

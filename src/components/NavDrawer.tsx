@@ -141,12 +141,19 @@ export default function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
             </svg>
             Mi cuenta
           </Link>
-          <Link href="/" onClick={onClose}
+          <Link href="/buscar" onClick={onClose}
             className="flex items-center gap-3 px-3 py-2.5 text-[#888] hover:text-white font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
             Buscar
+          </Link>
+          <Link href="/explorar" onClick={onClose}
+            className="flex items-center gap-3 px-3 py-2.5 text-[#888] hover:text-white font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l4 3-4 3V9z"/>
+            </svg>
+            Explorar
           </Link>
         </div>
       </div>

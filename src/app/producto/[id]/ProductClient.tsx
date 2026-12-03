@@ -29,6 +29,7 @@ export default function ProductClient({ product }: { product: Product }) {
   const [openSection, setOpenSection] = useState<string | null>(null);
 
   const touchStartX = useRef<number | null>(null);
+  const sizesRef = useRef<HTMLDivElement>(null);
 
   const images = product.images?.length ? product.images : [product.image];
   const sizes = product.sizes ?? ["S", "M", "L", "XL"];
@@ -36,7 +37,7 @@ export default function ProductClient({ product }: { product: Product }) {
   const handleAddToCart = () => {
     if (!selectedSize) {
       setSizeError(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     addItem(product, selectedSize);
@@ -169,12 +170,11 @@ export default function ProductClient({ product }: { product: Product }) {
       </div>
 
       {/* Talles */}
-      <div className="px-4 mt-6">
+      <div ref={sizesRef} className="px-4 mt-6 scroll-mt-20">
         <div className="flex items-center justify-between mb-3">
           <p className={`font-dm text-xs uppercase tracking-widest font-semibold transition-colors ${sizeError ? "text-[#E63A2E]" : "text-[#888]"}`}>
             {sizeError ? "⚠ Seleccioná un talle" : "Talles"}
           </p>
-          <button className="font-dm text-xs text-[#888] underline">Guía de talles</button>
         </div>
         <div className="grid grid-cols-4 gap-2">
           {sizes.map((size) => {
@@ -199,7 +199,7 @@ export default function ProductClient({ product }: { product: Product }) {
             );
           })}
         </div>
-        {selectedSize && stockForSize !== null && (
+        {selectedSize && stockForSize !== null && stockForSize !== undefined && stockForSize <= 5 && (
           <p className="font-dm text-xs text-[#E63A2E] mt-2">Solo quedan {stockForSize} en nuestros almacenes</p>
         )}
       </div>

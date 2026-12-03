@@ -9,7 +9,6 @@ const CATEGORIAS_PROD = [
   "Remera", "Buzo", "Pantalón", "Camiseta Fútbol", "Short Básket", "Short Fútbol",
 ];
 const FRECUENCIAS = ["mensual", "trimestral", "semestral", "anual"];
-const FREQ_MULT: Record<string, number> = { mensual: 12, trimestral: 4, semestral: 2, anual: 1 };
 
 const EMPTY_FIJO = {
   type: "gasto_fijo",
@@ -55,8 +54,6 @@ export default function AdminGastosPage() {
   const gastosFijos = expenses.filter(e => e.type === "gasto_fijo");
   const costosProd = expenses.filter(e => e.type === "costo_produccion");
 
-  const totalMensual = gastosFijos.reduce((acc, e) => acc + (e.amount / (FREQ_MULT[e.frequency] || 12) * 1), 0);
-  // Actually monthly = amount * freq_per_year / 12 if stored as per-period amount
   const totalMensualFixed = gastosFijos.reduce((acc, e) => {
     const perMonth = e.frequency === "mensual" ? e.amount
       : e.frequency === "trimestral" ? e.amount / 3
@@ -257,13 +254,14 @@ export default function AdminGastosPage() {
               const cb = e.costBreakdown || {};
               const total = e.amount;
               const suggested = total * 2.5;
+              // Mismos campos que guarda el formulario: costo local, packaging
+              // y los costos extra que se agregan a mano.
               const items = [
-                { label: "Material", val: cb.material },
-                { label: "Estampado", val: cb.estampado },
-                { label: "Confección", val: cb.confeccion },
-                { label: "Etiqueta", val: cb.etiqueta },
-                { label: "Packaging", val: cb.packaging },
-                { label: "Otros", val: cb.otros },
+                { label: "Costo local", val: Number(cb.costoLocal) || 0 },
+                { label: "Packaging / Bolsa", val: Number(cb.packaging) || 0 },
+                ...((e.customFields ?? []) as { label: string; value: number }[]).map(f => ({
+                  label: f.label || "Otro", val: Number(f.value) || 0,
+                })),
               ].filter(i => i.val > 0);
               return (
                 <div key={e._id} className="bg-white border border-[#E0DED8] rounded-sm p-4 space-y-3">

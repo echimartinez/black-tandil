@@ -1,44 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Suspense } from "react";
+import { useCart } from "@/context/CartContext";
 
-type Estado = "cargando" | "aprobado" | "pendiente" | "error";
+type Estado = "cargando" | "aprobado" | "pendiente" | "rechazado";
 
 function SuccessContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [estado, setEstado] = useState<Estado>("cargando");
+  const { clearCart, openCart } = useCart();
+  const [confirmado, setConfirmado] = useState<Estado | null>(null);
+
+  const payment_id = searchParams.get("payment_id");
+  const external_reference = searchParams.get("external_reference");
+  // MercadoPago manda `status` (o `collection_status`): approved, pending,
+  // in_process, rejected, o "null" si la persona volvió sin pagar.
+  const status = searchParams.get("status") ?? searchParams.get("collection_status");
+
+  // Lo que se puede saber solo con la URL, sin preguntarle al servidor
+  const inmediato: Estado | null =
+    !status || status === "rejected" || status === "null" || status === "cancelled"
+      ? "rechazado"
+      : !payment_id || !external_reference
+        ? "pendiente"
+        : null;
+
+  const estado: Estado = inmediato ?? confirmado ?? "cargando";
 
   useEffect(() => {
-    const payment_id = searchParams.get("payment_id");
-    const external_reference = searchParams.get("external_reference");
-    const status = searchParams.get("status");
-
-    // Si MercadoPago ya nos dice que está aprobado, intentamos confirmar en BD
-    if (status === "approved" && payment_id && external_reference) {
-      fetch("/api/orders/confirm", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payment_id, external_reference }),
+    if (inmediato || !payment_id || !external_reference) return;
+    // Confirmamos contra el servidor (que a su vez consulta a MercadoPago)
+    fetch("/api/orders/confirm", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ payment_id, external_reference }),
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (data.status === "approved") setConfirmado("aprobado");
+        else if (data.status === "rejected" || data.status === "cancelled") setConfirmado("rechazado");
+        else setConfirmado("pendiente");
       })
-        .then(r => r.json())
-        .then(data => {
-          if (data.status === "approved") {
-            setEstado("aprobado");
-          } else {
-            setEstado("pendiente");
-          }
-        })
-        .catch(() => setEstado("aprobado")); // igual mostramos éxito si hay error de red
-    } else if (status === "approved") {
-      // Tiene status approved pero sin ids (raro) — igual mostramos éxito
-      setEstado("aprobado");
-    } else {
-      setEstado("pendiente");
-    }
-  }, [searchParams]);
+      .catch(() => setConfirmado("pendiente"));
+  }, [inmediato, payment_id, external_reference]);
+
+  // El pago salió: vaciamos el carrito para que no quede la compra cargada
+  useEffect(() => {
+    if (estado === "aprobado") clearCart();
+  }, [estado, clearCart]);
 
   if (estado === "cargando") {
     return (
@@ -52,7 +62,6 @@ function SuccessContent() {
   if (estado === "aprobado") {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
-        {/* Ícono */}
         <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mb-6">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5">
             <path d="M20 6L9 17l-5-5"/>
@@ -61,7 +70,7 @@ function SuccessContent() {
 
         <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-2">¡PAGO CONFIRMADO!</h1>
         <p className="font-dm text-sm text-[#888] mb-8 max-w-xs">
-          Tu compra fue procesada con éxito. Podés ver el detalle en tu perfil.
+          Tu compra fue procesada con éxito. Te mandamos el detalle por email y lo podés ver en tu perfil.
         </p>
 
         <div className="flex flex-col gap-3 w-full max-w-xs">
@@ -82,7 +91,39 @@ function SuccessContent() {
     );
   }
 
-  // pendiente o error
+  if (estado === "rechazado") {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+        <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mb-6">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E63A2E" strokeWidth="2.5">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </div>
+
+        <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-2">EL PAGO NO SE COMPLETÓ</h1>
+        <p className="font-dm text-sm text-[#888] mb-8 max-w-xs">
+          No se realizó ningún cobro. Tu carrito sigue guardado: podés intentarlo de nuevo con otro medio de pago.
+        </p>
+
+        <div className="flex flex-col gap-3 w-full max-w-xs">
+          <button
+            onClick={() => { router.push("/tienda"); openCart(); }}
+            className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors"
+          >
+            Volver al carrito
+          </button>
+          <button
+            onClick={() => router.push("/")}
+            className="w-full border border-[#E0DED8] text-[#888] font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors"
+          >
+            Volver al inicio
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // pendiente
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
       <div className="w-16 h-16 rounded-full bg-yellow-50 flex items-center justify-center mb-6">
