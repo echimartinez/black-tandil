@@ -27,12 +27,12 @@ const EMPTY: Form = {
 const money = (n: number) => `$${n.toLocaleString("es-AR")}`;
 
 const inputCls =
-  "w-full border border-[#E0DED8] bg-white px-3 py-3 font-dm text-sm text-[#111] placeholder-[#BBB] focus:outline-none focus:border-[#111] rounded-sm";
+  "w-full border border-[#E5E5E5] bg-white px-3 py-3 font-dm text-sm text-[#111] placeholder-[#BBB] focus:outline-none focus:border-[#111] rounded-sm";
 
 function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <label className={`block ${className}`}>
-      <span className="font-dm text-[11px] text-[#888] uppercase tracking-wider block mb-1">{label}</span>
+      <span className="font-dm text-[11px] text-muted uppercase tracking-wider block mb-1">{label}</span>
       {children}
     </label>
   );
@@ -129,7 +129,7 @@ export default function CheckoutClient() {
     return (
       <div className="max-w-md mx-auto px-5 py-20 text-center">
         <h1 className="font-bebas text-4xl text-[#111]">TU CARRITO ESTÁ VACÍO</h1>
-        <p className="font-dm text-sm text-[#888] mt-2">Elegí algo y volvé acá para pagar.</p>
+        <p className="font-dm text-sm text-muted mt-2">Elegí algo y volvé acá para pagar.</p>
         <Link href="/tienda" className="inline-block mt-6 bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest px-8 py-4 rounded-sm">
           Ir a la tienda
         </Link>
@@ -141,7 +141,7 @@ export default function CheckoutClient() {
     <form onSubmit={handlePay} className="max-w-5xl mx-auto px-4 pt-6 pb-28 md:pb-16 md:grid md:grid-cols-[1fr_360px] md:gap-10">
       <div>
         <h1 className="font-bebas text-4xl tracking-tight text-[#111] leading-none">FINALIZAR COMPRA</h1>
-        <p className="font-dm text-xs text-[#888] mt-1">Completá tus datos y pagás en Mercado Pago.</p>
+        <p className="font-dm text-xs text-muted mt-1">Completá tus datos y pagás en Mercado Pago.</p>
 
         {/* Contacto */}
         <section className="mt-6">
@@ -171,13 +171,13 @@ export default function CheckoutClient() {
             ] as const).map(o => (
               <label key={o.v}
                 className={`flex items-start gap-3 border rounded-sm px-4 py-3 cursor-pointer transition-colors ${
-                  form.method === o.v ? "border-[#111] bg-[#F5F4F0]" : "border-[#E0DED8] bg-white"
+                  form.method === o.v ? "border-[#111] bg-[#F5F5F5]" : "border-[#E5E5E5] bg-white"
                 }`}>
                 <input type="radio" name="method" value={o.v} checked={form.method === o.v}
                   onChange={() => setForm(f => ({ ...f, method: o.v }))} className="mt-1 accent-[#111]" />
                 <span className="flex-1">
                   <span className="font-dm font-semibold text-sm text-[#111] block">{o.title}</span>
-                  <span className="font-dm text-xs text-[#888]">{o.sub}</span>
+                  <span className="font-dm text-xs text-muted">{o.sub}</span>
                 </span>
                 {o.v === "retiro" && <span className="font-dm font-bold text-xs text-[#111]">Gratis</span>}
               </label>
@@ -226,29 +226,29 @@ export default function CheckoutClient() {
 
       {/* Resumen */}
       <aside className="mt-8 md:mt-0">
-        <div className="md:sticky md:top-24 border border-[#E0DED8] bg-white rounded-sm p-4">
+        <div className="md:sticky md:top-24 border border-[#E5E5E5] bg-white rounded-sm p-4">
           <h2 className="font-dm font-semibold text-sm text-[#111] mb-3">Tu pedido</h2>
           <ul className="flex flex-col gap-3">
             {items.map(i => (
               <li key={`${i.product._id ?? i.product.id}-${i.size}`} className="flex gap-3">
-                <div className="relative w-12 h-12 bg-[#ECEAE4] rounded-sm overflow-hidden flex-shrink-0">
+                <div className="relative w-12 h-12 bg-[#EEEEEE] rounded-sm overflow-hidden flex-shrink-0">
                   <Image src={i.product.image} alt={i.product.name} fill sizes="48px" className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-dm text-xs font-semibold text-[#111] truncate">{i.product.name}</p>
-                  <p className="font-dm text-[10px] text-[#888]">Talle {i.size} · x{i.quantity}</p>
+                  <p className="font-dm text-[10px] text-muted">Talle {i.size} · x{i.quantity}</p>
                 </div>
                 <span className="font-dm text-xs font-semibold text-[#111]">{money(i.product.price * i.quantity)}</span>
               </li>
             ))}
           </ul>
-          <dl className="mt-4 pt-3 border-t border-[#F0EDE6] font-dm text-xs space-y-1.5">
-            <div className="flex justify-between"><dt className="text-[#888]">Productos</dt><dd className="text-[#111]">{money(totalPrice)}</dd></div>
+          <dl className="mt-4 pt-3 border-t border-[#F0F0F0] font-dm text-xs space-y-1.5">
+            <div className="flex justify-between"><dt className="text-muted">Productos</dt><dd className="text-[#111]">{money(totalPrice)}</dd></div>
             <div className="flex justify-between">
-              <dt className="text-[#888]">Envío</dt>
+              <dt className="text-muted">Envío</dt>
               <dd className="text-[#111]">{needsProvince ? "Elegí la provincia" : envio ? money(envio) : "Gratis"}</dd>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[#F0EDE6] text-sm">
+            <div className="flex justify-between pt-2 border-t border-[#F0F0F0] text-sm">
               <dt className="font-semibold text-[#111]">Total</dt><dd className="font-bold text-[#111]">{money(total)}</dd>
             </div>
           </dl>
@@ -259,7 +259,7 @@ export default function CheckoutClient() {
             className="w-full mt-4 bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? "Procesando..." : `Pagar ${money(total)}`}
           </button>
-          <p className="font-dm text-[10px] text-[#888] mt-2 text-center leading-snug">
+          <p className="font-dm text-[10px] text-muted mt-2 text-center leading-snug">
             Pagás en Mercado Pago. Al pagar aceptás los{" "}
             <Link href="/terminos" className="underline">términos</Link> y la{" "}
             <Link href="/privacidad" className="underline">política de privacidad</Link>.
