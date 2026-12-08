@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { GA } from "@/components/GoogleAnalytics";
 
 type Estado = "cargando" | "aprobado" | "pendiente" | "rechazado";
 
@@ -38,6 +39,18 @@ function SuccessContent() {
     })
       .then(r => r.json())
       .then(data => {
+        if (data.status === "approved" && data.order) {
+          // Una sola vez por compra, aunque recargue la página
+          const key = `ga_purchase_${data.order.id}`;
+          try {
+            if (!localStorage.getItem(key)) {
+              GA.purchase(data.order.id, data.order.amount, data.order.items);
+              localStorage.setItem(key, "1");
+            }
+          } catch {
+            GA.purchase(data.order.id, data.order.amount, data.order.items);
+          }
+        }
         if (data.status === "approved") setConfirmado("aprobado");
         else if (data.status === "rejected" || data.status === "cancelled") setConfirmado("rechazado");
         else setConfirmado("pendiente");
