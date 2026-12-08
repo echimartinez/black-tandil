@@ -166,7 +166,7 @@ export default function ProductClient({ product }: { product: Product }) {
             <p className="font-dm text-base text-[#AAA] line-through">${product.originalPrice.toLocaleString("es-AR")}</p>
           )}
         </div>
-        <p className="font-dm text-xs text-[#888] mt-0.5">Hasta 6 cuotas sin interés con todos los bancos</p>
+        <p className="font-dm text-xs text-[#888] mt-0.5">Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta</p>
       </div>
 
       {/* Talles */}
@@ -247,8 +247,19 @@ export default function ProductClient({ product }: { product: Product }) {
 
       <div className="px-4 mt-6 border-t border-[#E0DED8]">
         {[
-          { key: "envios", title: "Devoluciones y envíos", content: "Hacemos envíos a todo el país por correo argentino o Andreani. Los cambios y devoluciones se aceptan dentro de los 10 días de recibido el producto, siempre que esté en su estado original con etiquetas." },
-          { key: "pagos", title: "Métodos de pago", content: "Aceptamos MercadoPago, tarjetas de crédito y débito de todos los bancos. Hasta 6 cuotas sin interés con tarjetas seleccionadas. También transferencia bancaria con 10% de descuento." },
+          { key: "envios", title: "Envíos, cambios y devoluciones", content: (
+            <>
+              Enviamos a todo el país; el costo y el plazo los ves antes de pagar. Si el talle no te va, lo
+              cambiamos. Y tenés 10 días corridos para arrepentirte de la compra, sin costo.{" "}
+              <Link href="/cambios-y-devoluciones" className="underline text-[#111]">Ver cómo</Link>
+            </>
+          ) },
+          { key: "pagos", title: "Métodos de pago", content: (
+            <>
+              Pagás con Mercado Pago: tarjetas de crédito y débito, dinero en cuenta y los demás medios que
+              te ofrezca al pagar. Las cuotas disponibles las ves en el checkout de Mercado Pago.
+            </>
+          ) },
         ].map(({ key, title, content }) => (
           <div key={key} className="border-b border-[#E0DED8]">
             <button onClick={() => toggleSection(key)}

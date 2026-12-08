@@ -155,6 +155,13 @@ export default function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
             </svg>
             Explorar
           </Link>
+          <Link href="/arrepentimiento" onClick={onClose}
+            className="flex items-center gap-3 px-3 py-2.5 text-[#888] hover:text-white font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            Botón de arrepentimiento
+          </Link>
         </div>
       </div>
     </>

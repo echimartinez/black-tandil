@@ -255,3 +255,42 @@ export async function sendWelcomeEmail(params: { to: string; name: string }) {
     console.error('❌ Error enviando email de bienvenida:', err.message);
   }
 }
+// ─── Botón de arrepentimiento ─────────────────────────────────────────────────
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+}
+
+export async function sendArrepentimiento(req: {
+  code: string; name: string; email: string; phone?: string; orderRef?: string; comment?: string;
+}) {
+  // Cliente propio y perezoso: si falta la clave, no rompe nada
+  if (!process.env.RESEND_API_KEY) return;
+  const mailer = new Resend(process.env.RESEND_API_KEY);
+  const n = escapeHtml(req.name);
+  const customer = baseWrapper(`
+    <p style="margin:0 0 8px;font-size:13px;color:#888888;text-transform:uppercase;letter-spacing:2px;">Solicitud recibida</p>
+    <h1 style="margin:0 0 24px;font-size:26px;font-weight:900;color:#111111;text-transform:uppercase;">Código ${req.code}</h1>
+    <p style="margin:0 0 16px;font-size:15px;color:#444444;line-height:1.6;">
+      Hola ${n}, recibimos tu pedido de arrepentimiento${req.orderRef ? ` de la compra <strong>${escapeHtml(req.orderRef)}</strong>` : ''}.
+      Guardá este código: es el número de tu solicitud.
+    </p>
+    <p style="margin:0;font-size:15px;color:#444444;line-height:1.6;">
+      En breve te escribimos para coordinar la devolución, sin costo para vos. El reintegro se hace por el mismo medio de pago.
+    </p>`);
+  const admin = baseWrapper(`
+    <p style="margin:0 0 8px;font-size:13px;color:#E63A2E;text-transform:uppercase;letter-spacing:2px;font-weight:700;">Botón de arrepentimiento</p>
+    <h1 style="margin:0 0 16px;font-size:24px;font-weight:900;color:#111111;">${req.code}</h1>
+    <p style="font-size:14px;color:#444;line-height:1.7;margin:0;">
+      <strong>Nombre:</strong> ${n}<br/>
+      <strong>Email:</strong> ${escapeHtml(req.email)}<br/>
+      <strong>Teléfono:</strong> ${escapeHtml(req.phone || '—')}<br/>
+      <strong>Pedido:</strong> ${escapeHtml(req.orderRef || '—')}<br/>
+      <strong>Comentario:</strong> ${escapeHtml(req.comment || '—')}
+    </p>
+    <p style="font-size:13px;color:#E63A2E;margin:16px 0 0;">Respondé dentro de las 24 h.</p>`);
+  await Promise.allSettled([
+    mailer.emails.send({ from: FROM, to: req.email, subject: `Tu solicitud de arrepentimiento ${req.code} — BLACK`, html: customer }),
+    ADMIN ? mailer.emails.send({ from: FROM, to: ADMIN, replyTo: req.email, subject: `⚠️ Arrepentimiento ${req.code}`, html: admin }) : Promise.resolve(),
+  ]);
+}
