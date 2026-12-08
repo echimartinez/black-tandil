@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { Product } from "@/types";
+import { GA } from "@/components/GoogleAnalytics";
 
 // Mismo criterio que usa el admin de categorías para armar los slugs
 // (minúsculas, sin tildes, guiones), así los links del breadcrumb coinciden
@@ -34,6 +35,11 @@ export default function ProductClient({ product }: { product: Product }) {
   const images = product.images?.length ? product.images : [product.image];
   const sizes = product.sizes ?? ["S", "M", "L", "XL"];
 
+  const productId = String(product._id ?? product.id);
+  useEffect(() => {
+    GA.viewProduct({ id: productId, name: product.name, price: product.price });
+  }, [productId, product.name, product.price]);
+
   const handleAddToCart = () => {
     if (!selectedSize) {
       setSizeError(true);
@@ -41,6 +47,7 @@ export default function ProductClient({ product }: { product: Product }) {
       return;
     }
     addItem(product, selectedSize);
+    GA.addToCart({ id: productId, name: product.name, price: product.price }, selectedSize);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
     openCart();

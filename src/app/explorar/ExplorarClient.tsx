@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { Product } from "@/types";
+import { GA } from "@/components/GoogleAnalytics";
 
 const DEFAULT_SIZES = ["S", "M", "L", "XL"];
 
@@ -124,6 +125,7 @@ export default function ExplorarClient({ products }: { products: Product[] }) {
       return;
     }
     addItem(p, size);
+    GA.addToCart({ id: String(p._id ?? p.id), name: p.name, price: p.price }, size);
     setAdded(id);
     navigator.vibrate?.(15);
     setTimeout(() => setAdded((a) => (a === id ? null : a)), 1600);
