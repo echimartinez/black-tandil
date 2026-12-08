@@ -40,6 +40,22 @@ export async function GET() {
     return acc + perMonth;
   }, 0);
 
+  // Checkouts abandonados: órdenes que llegaron a Mercado Pago pero quedaron
+  // sin pagar más de 30 minutos (últimos 30 días)
+  const halfHourAgo = new Date(Date.now() - 30 * 60 * 1000);
+  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [checkouts30d, approved30d, abandoned30d] = await Promise.all([
+    Order.countDocuments({ createdAt: { $gte: thirtyDaysAgo } }),
+    Order.countDocuments({ createdAt: { $gte: thirtyDaysAgo }, status: 'approved' }),
+    Order.countDocuments({ createdAt: { $gte: thirtyDaysAgo, $lt: halfHourAgo }, status: 'pending' }),
+  ]);
+  const checkoutConversion30d = checkouts30d ? Math.round((approved30d / checkouts30d) * 100) : 0;
+  const avgTicketResult = await Order.aggregate([
+    { $match: { status: 'approved', createdAt: { $gte: thirtyDaysAgo } } },
+    { $group: { _id: null, avg: { $avg: '$amount' } } },
+  ]);
+  const avgTicket30d = Math.round(avgTicketResult[0]?.avg ?? 0);
+
   const sevenDaysAgo = new Date();
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
@@ -62,5 +78,9 @@ export async function GET() {
     recentOrders,
     salesByDay,
     monthlyExpenses,
+    checkouts30d,
+    abandoned30d,
+    checkoutConversion30d,
+    avgTicket30d,
   }), { status: 200 });
 }

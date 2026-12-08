@@ -8,6 +8,10 @@ interface Stats {
   approvedOrders: number;
   pendingOrders: number;
   totalRevenue: number;
+  checkouts30d?: number;
+  abandoned30d?: number;
+  checkoutConversion30d?: number;
+  avgTicket30d?: number;
   totalUsers: number;
   recentOrders: any[];
   salesByDay: { _id: string; total: number; count: number }[];
@@ -37,6 +41,9 @@ export default function AdminDashboard() {
     { label: "Órdenes aprobadas", value: stats.approvedOrders, color: "text-green-600", icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" },
     { label: "Órdenes pendientes", value: stats.pendingOrders, color: "text-yellow-600", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" },
     { label: "Gastos fijos / mes", value: `$${Math.round(stats.monthlyExpenses).toLocaleString("es-AR")}`, color: "text-[#E63A2E]", icon: "M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" },
+    { label: "Conversión checkout (30 días)", value: `${stats.checkoutConversion30d ?? 0}% de ${stats.checkouts30d ?? 0}`, color: "text-[#111]", icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" },
+    { label: "Checkouts abandonados (30 días)", value: stats.abandoned30d ?? 0, color: "text-[#E63A2E]", icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" },
+    { label: "Ticket promedio (30 días)", value: `$${(stats.avgTicket30d ?? 0).toLocaleString("es-AR")}`, color: "text-[#111]", icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" },
     { label: "Usuarios registrados", value: stats.totalUsers, color: "text-blue-600", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" },
   ];
 

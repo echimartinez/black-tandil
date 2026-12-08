@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { CheckoutResponse, CheckoutError } from "@/types";
+import { GA } from "@/components/GoogleAnalytics";
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice, totalItems, clearCart } = useCart();
@@ -14,6 +15,13 @@ export default function CartDrawer() {
     if (items.length === 0) return;
     setLoading(true);
     setCheckoutError(null);
+    GA.beginCheckout(totalPrice, items.map(i => ({
+      item_id: String(i.product._id ?? i.product.id),
+      item_name: i.product.name,
+      item_variant: i.size,
+      price: i.product.price,
+      quantity: i.quantity,
+    })));
     try {
       // Solo mandamos qué se compra; el precio lo pone el servidor desde la base
       const res = await fetch("/api/checkout", {
