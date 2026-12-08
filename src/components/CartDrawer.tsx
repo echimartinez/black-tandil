@@ -52,8 +52,8 @@ export default function CartDrawer() {
       />
 
       {/* Drawer — mismo ancho que NavDrawer pero desde la derecha */}
-      <div
-        className={`fixed top-0 right-0 h-full w-[76%] max-w-[500px] bg-white z-50 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out ${
+      <div role="dialog" aria-modal="true" aria-label="Carrito"
+        className={`fixed top-0 right-0 h-full w-[86%] max-w-[420px] bg-white z-50 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -67,7 +67,7 @@ export default function CartDrawer() {
               </span>
             )}
           </div>
-          <button onClick={closeCart} className="text-[#555] hover:text-white transition-colors p-1">
+          <button onClick={closeCart} aria-label="Cerrar carrito" className="text-[#888] hover:text-white transition-colors p-2 -m-1">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
@@ -88,7 +88,10 @@ export default function CartDrawer() {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              {items.map((item) => (
+              {items.map((item) => {
+                const maxQty = item.product.stockBySize?.[item.size] ?? 99;
+                const atMax = item.quantity >= maxQty;
+                return (
                 <div key={`${item.product._id ?? item.product.id}-${item.size}`}
                   className="flex gap-2.5 pb-4 border-b border-[#F0EDE6] last:border-0">
                   <div className="relative w-16 h-16 bg-[#ECEAE4] rounded-sm overflow-hidden flex-shrink-0">
@@ -102,17 +105,21 @@ export default function CartDrawer() {
                     </p>
                     <div className="flex items-center gap-1.5 mt-2">
                       <button onClick={() => updateQuantity((item.product._id ?? item.product.id)!, item.size, item.quantity - 1)}
-                        className="w-5 h-5 border border-[#E0DED8] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F4F0] transition-colors text-xs font-bold">
+                        aria-label={`Restar una unidad de ${item.product.name}`}
+                        className="w-8 h-8 border border-[#E0DED8] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F4F0] transition-colors text-xs font-bold">
                         −
                       </button>
-                      <span className="font-dm text-xs w-3 text-center">{item.quantity}</span>
+                      <span className="font-dm text-xs w-5 text-center" aria-live="polite">{item.quantity}</span>
                       <button onClick={() => updateQuantity((item.product._id ?? item.product.id)!, item.size, item.quantity + 1)}
-                        className="w-5 h-5 border border-[#E0DED8] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F4F0] transition-colors text-xs font-bold">
+                        disabled={atMax}
+                        aria-label={`Sumar una unidad de ${item.product.name}`}
+                        className="w-8 h-8 border border-[#E0DED8] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F4F0] transition-colors text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed">
                         +
                       </button>
                       <button onClick={() => removeItem((item.product._id ?? item.product.id)!, item.size)}
-                        className="ml-auto text-[#CCC] hover:text-[#E63A2E] transition-colors">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        aria-label={`Quitar ${item.product.name} del carrito`}
+                        className="ml-auto p-2 text-[#AAA] hover:text-[#E63A2E] transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <polyline points="3 6 5 6 21 6"/>
                           <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
                           <path d="M10 11v6M14 11v6"/>
@@ -120,9 +127,13 @@ export default function CartDrawer() {
                         </svg>
                       </button>
                     </div>
+                    {atMax && maxQty < 99 && (
+                      <p className="font-dm text-[10px] text-[#E63A2E] mt-1">No hay más stock de este talle</p>
+                    )}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -142,7 +153,7 @@ export default function CartDrawer() {
               </p>
             )}
             <button onClick={handleCheckout} disabled={loading}
-              className="w-full bg-[#111] text-white font-dm font-semibold text-[10px] uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? "Procesando..." : "Finalizar compra"}
             </button>
             <button onClick={clearCart}

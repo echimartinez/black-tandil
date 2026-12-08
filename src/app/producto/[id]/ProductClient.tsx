@@ -106,18 +106,21 @@ export default function ProductClient({ product }: { product: Product }) {
         </ol>
       </nav>
 
+      {/* Celular: una columna. Escritorio: galería a la izquierda (fija) e info a la derecha */}
+      <div className="md:grid md:grid-cols-2 md:gap-10 md:max-w-6xl md:mx-auto md:px-6 md:pt-6">
+      <div className="md:sticky md:top-20 md:self-start">
       {/* Galería con swipe */}
       <div
-        className="relative w-full aspect-square bg-[#ECEAE4] overflow-hidden"
+        className="relative w-full aspect-square bg-[#ECEAE4] overflow-hidden md:rounded-sm"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         {selectedImage === 0 ? (
           <ViewTransition name={`product-image-${product._id ?? product.id}`}>
-            <Image src={images[selectedImage]} alt={product.name} fill sizes="100vw" priority className="object-cover" />
+            <Image src={images[selectedImage]} alt={product.name} fill sizes="(min-width: 768px) 50vw, 100vw" priority className="object-cover" />
           </ViewTransition>
         ) : (
-          <Image src={images[selectedImage]} alt={product.name} fill sizes="100vw" priority className="object-cover" />
+          <Image src={images[selectedImage]} alt={product.name} fill sizes="(min-width: 768px) 50vw, 100vw" priority className="object-cover" />
         )}
 
         {/* Indicador de imagen */}
@@ -127,6 +130,7 @@ export default function ProductClient({ product }: { product: Product }) {
               <button
                 key={i}
                 onClick={() => setSelectedImage(i)}
+                aria-label={`Ver foto ${i + 1}`}
                 className={`w-1.5 h-1.5 rounded-full transition-all ${i === selectedImage ? "bg-white w-4" : "bg-white/50"}`}
               />
             ))}
@@ -141,6 +145,7 @@ export default function ProductClient({ product }: { product: Product }) {
             <button
               key={i}
               onClick={() => setSelectedImage(i)}
+              aria-label={`Ver foto ${i + 1}`}
               className={`flex-shrink-0 w-16 h-16 rounded-sm overflow-hidden border-2 transition-all ${
                 i === selectedImage ? "border-[#111]" : "border-transparent opacity-50"
               }`}
@@ -153,6 +158,9 @@ export default function ProductClient({ product }: { product: Product }) {
         </div>
       )}
 
+      </div>
+
+      <div className="md:pt-2">
       {/* Info */}
       <div className="px-4 pt-5">
         <span className="text-[10px] font-dm text-[#E63A2E] uppercase tracking-widest font-semibold">
@@ -184,6 +192,8 @@ export default function ProductClient({ product }: { product: Product }) {
               <button key={size}
                 onClick={() => { if (!outOfStock) { setSelectedSize(size); setSizeError(false); } }}
                 disabled={outOfStock}
+                aria-pressed={selectedSize === size}
+                aria-label={outOfStock ? `Talle ${size}, sin stock` : `Talle ${size}`}
                 className={`py-3 border rounded-sm font-dm font-semibold text-sm transition-all relative ${
                   selectedSize === size ? "bg-[#111] text-white border-[#111]"
                   : outOfStock ? "bg-[#F5F4F0] text-[#CCC] border-[#E0DED8] cursor-not-allowed line-through"
@@ -191,8 +201,8 @@ export default function ProductClient({ product }: { product: Product }) {
                 }`}>
                 {size}
                 {!outOfStock && stock <= 3 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-[#E63A2E] text-white text-[8px] font-bold px-1 rounded-full">
-                    ¡{stock}!
+                  <span className="absolute -top-2 -right-2 bg-[#E63A2E] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap">
+                    Quedan {stock}
                   </span>
                 )}
               </button>
@@ -200,7 +210,7 @@ export default function ProductClient({ product }: { product: Product }) {
           })}
         </div>
         {selectedSize && stockForSize !== null && stockForSize !== undefined && stockForSize <= 5 && (
-          <p className="font-dm text-xs text-[#E63A2E] mt-2">Solo quedan {stockForSize} en nuestros almacenes</p>
+          <p className="font-dm text-xs text-[#E63A2E] mt-2">Quedan {stockForSize} en este talle</p>
         )}
       </div>
 
@@ -264,6 +274,8 @@ export default function ProductClient({ product }: { product: Product }) {
         ))}
       </div>
 
+      </div>
+      </div>
     </div>
   );
 }

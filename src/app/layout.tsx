@@ -65,7 +65,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${bebas.variable} ${dmSans.variable}`}>
+    <html lang="es" className={`${bebas.variable} ${dmSans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Antes de pintar: si el splash ya se vio en esta sesión, lo ocultamos
+            para que no aparezca ni un instante al recargar o entrar a otra página. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('black_splash_seen')==='1')document.documentElement.classList.add('splash-seen')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#F5F4F0] text-[#111] overflow-x-hidden">
         <GoogleAnalytics />
         <AuthProvider>
