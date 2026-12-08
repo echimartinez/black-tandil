@@ -144,7 +144,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
   const clearFilters = () => { setFilters(EMPTY_FILTERS); setTempFilters(EMPTY_FILTERS); setFilterOpen(false); };
 
   if (loading) return (
-    <div className="grid grid-cols-2 gap-[1px] bg-[#E0DED8] mt-[1px]">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E0DED8] mt-[1px]">
       {[...Array(4)].map((_, i) => (
         <div key={i} className="bg-[#F5F4F0] animate-pulse">
           <div className="aspect-square bg-[#ECEAE4]" />
@@ -260,7 +260,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-[1px] bg-[#E0DED8] mt-[1px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E0DED8] mt-[1px]">
           {displayProducts.map((product, index) => (
             <ProductCard
               key={String(product._id ?? product.id)}
