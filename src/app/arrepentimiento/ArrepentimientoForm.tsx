@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const input =
-  "w-full bg-white border border-[#E0DED8] rounded-sm px-4 py-3 font-dm text-sm text-[#111] focus:border-[#111] outline-none";
+  "w-full bg-white border border-[#E5E5E5] rounded-sm px-4 py-3 font-dm text-sm text-[#111] focus:border-[#111] outline-none";
 
 export default function ArrepentimientoForm() {
   const [sending, setSending] = useState(false);
@@ -34,7 +34,7 @@ export default function ArrepentimientoForm() {
   if (code) {
     return (
       <div role="status" className="bg-[#111] text-white rounded-sm p-6">
-        <p className="font-dm text-xs uppercase tracking-widest text-[#888]">Solicitud recibida</p>
+        <p className="font-dm text-xs uppercase tracking-widest text-muted">Solicitud recibida</p>
         <p className="font-bebas text-4xl mt-1">{code}</p>
         <p className="font-dm text-sm text-[#CCC] mt-2">
           Guardá este código. Te lo mandamos también por mail y te escribimos para coordinar la devolución.
@@ -44,7 +44,7 @@ export default function ArrepentimientoForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3 bg-[#ECEAE4] p-5 rounded-sm">
+    <form onSubmit={onSubmit} className="space-y-3 bg-[#EEEEEE] p-5 rounded-sm">
       <label className="block">
         <span className="font-dm text-xs font-semibold text-[#111]">Nombre y apellido *</span>
         <input name="name" required autoComplete="name" className={`${input} mt-1`} />

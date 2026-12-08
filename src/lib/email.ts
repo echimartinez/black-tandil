@@ -28,11 +28,11 @@ function baseWrapper(content: string) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>BLACK</title>
 </head>
-<body style="margin:0;padding:0;background:#F5F4F0;font-family:'Helvetica Neue',Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F4F0;padding:32px 16px;">
+<body style="margin:0;padding:0;background:#F5F5F5;font-family:'Helvetica Neue',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;padding:32px 16px;">
     <tr>
       <td align="center">
-        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #E0DED8;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #E5E5E5;">
           <!-- Header -->
           <tr>
             <td style="background:#111111;padding:24px 32px;">
@@ -52,7 +52,7 @@ function baseWrapper(content: string) {
           </tr>
           <!-- Footer -->
           <tr>
-            <td style="background:#F5F4F0;padding:20px 32px;border-top:1px solid #E0DED8;">
+            <td style="background:#F5F5F5;padding:20px 32px;border-top:1px solid #E5E5E5;">
               <p style="margin:0;font-size:11px;color:#888888;text-align:center;">
                 © ${new Date().getFullYear()} BLACK · Argentina<br/>
                 <a href="${SITE}" style="color:#888888;">somosblack.ar</a>
@@ -87,7 +87,7 @@ function orderConfirmationHtml(order: {
     </p>
 
     <!-- Resumen del pedido -->
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F4F0;border:1px solid #E0DED8;margin-bottom:24px;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;border:1px solid #E5E5E5;margin-bottom:24px;">
       <tr>
         <td style="padding:20px 24px;">
           <p style="margin:0 0 4px;font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:2px;">Resumen del pedido</p>
@@ -135,7 +135,7 @@ function newOrderAdminHtml(order: {
       Pago aprobado
     </h1>
 
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F4F0;border:1px solid #E0DED8;margin-bottom:24px;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;border:1px solid #E5E5E5;margin-bottom:24px;">
       <tr>
         <td style="padding:20px 24px;">
           <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#111111;">${order.title}</p>

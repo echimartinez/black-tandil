@@ -68,7 +68,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <div className="w-full">
-      <nav aria-label="Breadcrumb" className="px-4 py-3 flex items-center gap-1 text-xs font-dm text-[#888] border-b border-[#E0DED8] bg-white">
+      <nav aria-label="Breadcrumb" className="px-3 md:px-8 pt-5 flex items-center gap-1 text-xs font-dm text-muted">
         <Link href="/" className="hover:text-[#111] transition-colors">Inicio</Link>
         <span aria-hidden="true">›</span>
         {d.sub ? (
@@ -82,13 +82,19 @@ export default async function CategoryPage({ params }: Props) {
         )}
       </nav>
 
+      <div className="px-3 md:px-8 pt-3 pb-4">
+        <h1 className={`font-bebas text-5xl md:text-7xl leading-[0.9] ${d.category?.highlight ? "text-accent" : "text-foreground"}`}>
+          {pageTitle}
+        </h1>
+      </div>
+
       {!d.sub && d.category && d.category.subcategories.length > 0 && (
-        <div className="px-4 py-3 flex gap-2 overflow-x-auto border-b border-[#E0DED8] bg-white scrollbar-none">
+        <div className="px-3 md:px-8 pt-4 flex gap-2 overflow-x-auto scrollbar-none">
           {d.category.subcategories.map(sub => (
             <Link
               key={sub.slug}
               href={`/categoria/${sub.slug}`}
-              className="flex-shrink-0 font-dm text-xs font-semibold uppercase tracking-wider px-4 py-2 border border-[#E0DED8] rounded-full hover:border-[#111] hover:text-[#111] transition-colors text-[#888]"
+              className="flex-shrink-0 font-dm text-xs font-semibold uppercase tracking-wider px-4 py-2 border border-line hover:border-foreground transition-colors text-foreground"
             >
               {sub.name}
             </Link>
@@ -96,16 +102,10 @@ export default async function CategoryPage({ params }: Props) {
         </div>
       )}
 
-      <div className="px-4 py-4 border-b border-[#E0DED8] bg-white">
-        <h1 className={`font-bebas text-3xl tracking-tight ${d.category?.highlight ? "text-[#E63A2E]" : "text-[#111]"}`}>
-          {pageTitle}
-        </h1>
-      </div>
-
       {d.products.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
           <p className="font-bebas text-3xl text-[#CCC] mb-2">SIN PRODUCTOS</p>
-          <p className="font-dm text-sm text-[#888]">No hay productos en esta categoría todavía.</p>
+          <p className="font-dm text-sm text-muted">No hay productos en esta categoría todavía.</p>
         </div>
       ) : (
         <ProductGrid productList={d.products} />

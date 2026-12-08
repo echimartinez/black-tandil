@@ -36,7 +36,7 @@ export default function AdminUsersPage() {
     <div className="space-y-5">
       <div>
         <h1 className="font-bebas text-4xl tracking-tight text-[#111]">USUARIOS</h1>
-        <p className="font-dm text-sm text-[#888] mt-0.5">{users.length} usuarios registrados</p>
+        <p className="font-dm text-sm text-muted mt-0.5">{users.length} usuarios registrados</p>
       </div>
 
       <input
@@ -44,23 +44,23 @@ export default function AdminUsersPage() {
         placeholder="Buscar por nombre o email..."
         value={search}
         onChange={e => setSearch(e.target.value)}
-        className="w-full max-w-sm border border-[#E0DED8] bg-white px-4 py-2.5 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm"
+        className="w-full max-w-sm border border-[#E5E5E5] bg-white px-4 py-2.5 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm"
       />
 
-      <div className="bg-white border border-[#E0DED8] rounded-sm overflow-hidden">
+      <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-16">
             <div className="w-6 h-6 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
-          <p className="font-dm text-sm text-[#888] text-center py-16">Sin usuarios</p>
+          <p className="font-dm text-sm text-muted text-center py-16">Sin usuarios</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#E0DED8] bg-[#F5F4F0]">
+                <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5]">
                   {["Usuario", "Email", "Proveedor", "Rol", "Registrado", "Acción"].map(h => (
-                    <th key={h} className="px-4 py-3 text-left font-dm text-xs text-[#888] uppercase tracking-wider font-semibold">
+                    <th key={h} className="px-4 py-3 text-left font-dm text-xs text-muted uppercase tracking-wider font-semibold">
                       {h}
                     </th>
                   ))}
@@ -69,24 +69,24 @@ export default function AdminUsersPage() {
               <tbody>
                 {filtered.map((user, i) => (
                   <tr key={user._id}
-                    className={`border-b border-[#F0EDE6] last:border-0 hover:bg-[#FAFAF8] transition-colors ${i % 2 === 0 ? "" : "bg-[#FDFCFB]"}`}>
+                    className={`border-b border-[#F0F0F0] last:border-0 hover:bg-[#FAFAFA] transition-colors ${i % 2 === 0 ? "" : "bg-[#FCFCFC]"}`}>
                     <td className="px-4 py-3 font-dm text-sm font-semibold text-[#111]">{user.name}</td>
-                    <td className="px-4 py-3 font-dm text-xs text-[#888]">{user.email}</td>
+                    <td className="px-4 py-3 font-dm text-xs text-muted">{user.email}</td>
                     <td className="px-4 py-3">
                       <span className={`font-dm text-[10px] font-bold uppercase px-2 py-1 rounded-full ${
-                        user.provider === "google" ? "bg-blue-50 text-blue-700" : "bg-[#F5F4F0] text-[#888]"
+                        user.provider === "google" ? "bg-blue-50 text-blue-700" : "bg-[#F5F5F5] text-muted"
                       }`}>
                         {user.provider ?? "email"}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <span className={`font-dm text-[10px] font-bold uppercase px-2 py-1 rounded-full ${
-                        user.role === "admin" ? "bg-[#111] text-white" : "bg-[#F5F4F0] text-[#888]"
+                        user.role === "admin" ? "bg-[#111] text-white" : "bg-[#F5F5F5] text-muted"
                       }`}>
                         {user.role ?? "user"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-dm text-xs text-[#888]">
+                    <td className="px-4 py-3 font-dm text-xs text-muted">
                       {new Date(user.createdAt).toLocaleDateString("es-AR")}
                     </td>
                     <td className="px-4 py-3">
@@ -94,7 +94,7 @@ export default function AdminUsersPage() {
                         value={user.role ?? "user"}
                         disabled={updatingId === user._id}
                         onChange={e => updateRole(user._id, e.target.value)}
-                        className="border border-[#E0DED8] bg-white px-2 py-1.5 font-dm text-xs text-[#111] focus:outline-none focus:border-[#111] rounded-sm disabled:opacity-50"
+                        className="border border-[#E5E5E5] bg-white px-2 py-1.5 font-dm text-xs text-[#111] focus:outline-none focus:border-[#111] rounded-sm disabled:opacity-50"
                       >
                         <option value="user">Usuario</option>
                         <option value="admin">Admin</option>

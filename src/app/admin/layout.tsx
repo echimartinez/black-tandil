@@ -53,7 +53,7 @@ function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () 
     <div className="flex flex-col h-full">
       <div className="px-5 py-5 border-b border-[#222] flex items-center justify-between">
         <div>
-          <Link href="/" className="font-bebas text-2xl text-white tracking-tight leading-none block">
+          <Link href="/" className="font-logo text-2xl text-white tracking-tight leading-none block">
             BLACK
           </Link>
           <p className="font-dm text-[10px] text-[#555] uppercase tracking-widest mt-0.5">Panel admin</p>
@@ -73,7 +73,7 @@ function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () 
           return (
             <Link key={item.href} href={item.href} onClick={onClose}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-sm font-dm text-sm transition-colors ${
-                active ? "bg-white/10 text-white" : "text-[#888] hover:text-white hover:bg-white/5"
+                active ? "bg-white/10 text-white" : "text-muted hover:text-white hover:bg-white/5"
               }`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d={item.icon}/>
@@ -86,14 +86,14 @@ function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () 
 
       <div className="px-3 py-4 border-t border-[#222]">
         <Link href="/" onClick={onClose}
-          className="flex items-center gap-3 px-3 py-2.5 text-[#888] hover:text-white font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
+          className="flex items-center gap-3 px-3 py-2.5 text-muted hover:text-white font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
           </svg>
           Ver tienda
         </Link>
         <button onClick={() => signOut({ callbackUrl: "/" })}
-          className="w-full flex items-center gap-3 px-3 py-2.5 text-[#888] hover:text-[#E63A2E] font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
+          className="w-full flex items-center gap-3 px-3 py-2.5 text-muted hover:text-[#E63A2E] font-dm text-sm transition-colors rounded-sm hover:bg-white/5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
             <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
           </svg>
@@ -113,7 +113,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   )?.label ?? "Admin";
 
   return (
-    <div className="min-h-screen flex bg-[#F5F4F0]">
+    <div className="min-h-screen flex bg-[#F5F5F5]">
       <aside className="hidden md:flex w-56 bg-[#111] flex-col flex-shrink-0 fixed left-0 top-0 h-full z-30">
         <SidebarContent pathname={pathname} />
       </aside>

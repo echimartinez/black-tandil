@@ -41,7 +41,7 @@ export default function PrivacidadPage() {
           Podés pedir ver, corregir o borrar tus datos en cualquier momento escribiéndonos. Respondemos
           dentro de los plazos de la Ley 25.326 de Protección de Datos Personales.
         </p>
-        <p className="text-xs text-[#888]">
+        <p className="text-xs text-muted">
           La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley
           N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes
           resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de

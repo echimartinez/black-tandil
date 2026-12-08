@@ -144,14 +144,13 @@ export default function ProductGrid({ productList }: ProductGridProps) {
   const clearFilters = () => { setFilters(EMPTY_FILTERS); setTempFilters(EMPTY_FILTERS); setFilterOpen(false); };
 
   if (loading) return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E0DED8] mt-[1px]">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-5 px-3 md:px-8 pt-4">
       {[...Array(4)].map((_, i) => (
-        <div key={i} className="bg-[#F5F4F0] animate-pulse">
-          <div className="aspect-square bg-[#ECEAE4]" />
-          <div className="p-3 space-y-2">
-            <div className="h-2 bg-[#E0DED8] rounded w-1/3" />
-            <div className="h-3 bg-[#E0DED8] rounded w-3/4" />
-            <div className="h-3 bg-[#E0DED8] rounded w-1/4 mt-2" />
+        <div key={i} className="animate-pulse">
+          <div className="aspect-[4/5] bg-surface" />
+          <div className="pt-3 space-y-2">
+            <div className="h-3 bg-surface w-3/4" />
+            <div className="h-3 bg-surface w-1/4" />
           </div>
         </div>
       ))}
@@ -162,16 +161,20 @@ export default function ProductGrid({ productList }: ProductGridProps) {
     <div className="w-full">
 
       {/* ── Barra Ordenar / Filtrar ── */}
-      <div className="sticky top-[61px] z-20 bg-white border-b border-[#E0DED8] px-4 py-2.5 flex items-center gap-2">
+      <div className="px-3 md:px-8 py-3 flex items-center gap-4 border-b border-line">
+
+        <p className="font-dm text-xs text-muted flex-1">
+          {displayProducts.length} {displayProducts.length === 1 ? "producto" : "productos"}
+        </p>
 
         {/* Ordenar */}
-        <div className="relative flex-1" ref={sortRef}>
+        <div className="relative" ref={sortRef}>
           <button
             onClick={() => setSortOpen(v => !v)}
-            className="flex items-center gap-1.5 font-dm text-xs font-semibold text-[#111]"
+            className="flex items-center gap-1.5 font-dm text-xs font-medium text-foreground py-2"
+            aria-haspopup="listbox" aria-expanded={sortOpen}
           >
-            <span>Ordenar por</span>
-            <span className="text-[#888] font-normal">{SORT_LABELS[sort]}</span>
+            <span>{SORT_LABELS[sort]}</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
               className={`transition-transform duration-200 ${sortOpen ? "rotate-180" : ""}`}>
               <path d="M6 9l6 6 6-6"/>
@@ -179,11 +182,11 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           </button>
 
           {sortOpen && (
-            <div className="absolute top-full left-0 mt-1 bg-white border border-[#E0DED8] rounded-sm shadow-lg min-w-[160px] z-30 overflow-hidden">
+            <div className="absolute top-full right-0 mt-1 bg-white border border-[#E5E5E5] rounded-sm shadow-lg min-w-[160px] z-30 overflow-hidden">
               {(["nuevo", "precio-asc", "precio-desc"] as SortOption[]).map(opt => (
                 <button key={opt} onClick={() => { setSort(opt); setSortOpen(false); }}
                   className={`w-full text-left px-4 py-2.5 font-dm text-xs transition-colors ${
-                    sort === opt ? "bg-[#111] text-white" : "text-[#111] hover:bg-[#F5F4F0]"
+                    sort === opt ? "bg-[#111] text-white" : "text-[#111] hover:bg-[#F5F5F5]"
                   }`}>
                   {SORT_LABELS[opt]}
                 </button>
@@ -192,11 +195,9 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           )}
         </div>
 
-        <div className="w-px h-4 bg-[#E0DED8]" />
-
         {/* Filtrar */}
         <button onClick={openFilterPanel}
-          className="flex items-center gap-1.5 font-dm text-xs font-semibold text-[#111]">
+          className="flex items-center gap-1.5 font-dm text-xs font-medium text-foreground py-2">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
           </svg>
@@ -211,7 +212,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
 
       {/* Chips de filtros activos */}
       {activeFilterCount > 0 && (
-        <div className="px-4 py-2 flex gap-2 overflow-x-auto scrollbar-none bg-[#F5F4F0] border-b border-[#E0DED8]">
+        <div className="px-4 py-2 flex gap-2 overflow-x-auto scrollbar-none bg-[#F5F5F5] border-b border-[#E5E5E5]">
           {filters.sizes.map(s => (
             <button key={s} onClick={() => setFilters(prev => ({ ...prev, sizes: prev.sizes.filter(x => x !== s) }))}
               className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold uppercase px-2.5 py-1 bg-[#111] text-white rounded-full">
@@ -233,18 +234,11 @@ export default function ProductGrid({ productList }: ProductGridProps) {
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           )}
-          <button onClick={clearFilters} className="flex-shrink-0 font-dm text-[10px] text-[#888] underline px-1 py-1">
+          <button onClick={clearFilters} className="flex-shrink-0 font-dm text-[10px] text-muted underline px-1 py-1">
             Limpiar todo
           </button>
         </div>
       )}
-
-      {/* Contador */}
-      <div className="px-4 py-2 border-b border-[#E0DED8] bg-white">
-        <p className="font-dm text-xs text-[#888]">
-          {displayProducts.length} {displayProducts.length === 1 ? "producto" : "productos"}
-        </p>
-      </div>
 
       {/* Grilla */}
       {displayProducts.length === 0 ? (
@@ -253,14 +247,14 @@ export default function ProductGrid({ productList }: ProductGridProps) {
             <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
           </svg>
           <p className="font-bebas text-3xl text-[#CCC] mb-2">SIN RESULTADOS</p>
-          <p className="font-dm text-sm text-[#888] mb-6">Probá con otros filtros.</p>
+          <p className="font-dm text-sm text-muted mb-6">Probá con otros filtros.</p>
           <button onClick={clearFilters}
             className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">
             Limpiar filtros
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E0DED8] mt-[1px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-12 px-3 md:px-8 pt-4 pb-12">
           {displayProducts.map((product, index) => (
             <ProductCard
               key={String(product._id ?? product.id)}
@@ -282,12 +276,12 @@ export default function ProductGrid({ productList }: ProductGridProps) {
         style={{ maxHeight: "85vh", overflowY: "auto" }}
       >
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 bg-[#E0DED8] rounded-full" />
+          <div className="w-10 h-1 bg-[#E5E5E5] rounded-full" />
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E0DED8]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5]">
           <h2 className="font-bebas text-2xl tracking-tight text-[#111]">FILTRAR</h2>
-          <button onClick={() => setFilterOpen(false)} className="p-1 text-[#888] hover:text-[#111]">
+          <button onClick={() => setFilterOpen(false)} className="p-1 text-muted hover:text-[#111]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -296,7 +290,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
 
           {/* Talle */}
           <div>
-            <p className="font-dm text-xs font-semibold uppercase tracking-wider text-[#888] mb-3">Talle</p>
+            <p className="font-dm text-xs font-semibold uppercase tracking-wider text-muted mb-3">Talle</p>
             <div className="flex flex-wrap gap-2">
               {availableSizes.map(size => {
                 const stockCount = sourceProducts.filter(p =>
@@ -308,8 +302,8 @@ export default function ProductGrid({ productList }: ProductGridProps) {
                   <button key={size} onClick={() => !noStock && toggleTempSize(size)} disabled={noStock}
                     className={`relative font-dm text-sm font-semibold px-4 py-2 border rounded-sm transition-all ${
                       selected ? "bg-[#111] text-white border-[#111]"
-                      : noStock ? "border-[#E8E6E0] text-[#CCC] cursor-not-allowed"
-                      : "border-[#E0DED8] text-[#111] hover:border-[#111]"
+                      : noStock ? "border-[#EBEBEB] text-[#CCC] cursor-not-allowed"
+                      : "border-[#E5E5E5] text-[#111] hover:border-[#111]"
                     }`}>
                     {size}
                   </button>
@@ -320,7 +314,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
 
           {/* Precio */}
           <div>
-            <p className="font-dm text-xs font-semibold uppercase tracking-wider text-[#888] mb-3">Rango de precio</p>
+            <p className="font-dm text-xs font-semibold uppercase tracking-wider text-muted mb-3">Rango de precio</p>
             <div className="flex items-center gap-3">
               {[
                 { key: "priceMin", label: "Desde", placeholder: globalMin },
@@ -329,7 +323,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
                 <div key={field.key} className="flex-1">
                   <label className="font-dm text-[10px] text-[#AAA] uppercase tracking-wider block mb-1">{field.label}</label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-dm text-xs text-[#888]">$</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-dm text-xs text-muted">$</span>
                     <input type="number" min={0}
                       placeholder={field.placeholder.toLocaleString("es-AR")}
                       value={tempFilters[field.key as keyof Filters] as number ?? ""}
@@ -337,7 +331,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
                         ...prev,
                         [field.key]: e.target.value === "" ? null : Number(e.target.value),
                       }))}
-                      className="w-full pl-6 pr-3 py-2.5 border border-[#E0DED8] rounded-sm font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] transition-colors"
+                      className="w-full pl-6 pr-3 py-2.5 border border-[#E5E5E5] rounded-sm font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] transition-colors"
                     />
                   </div>
                 </div>
@@ -350,9 +344,9 @@ export default function ProductGrid({ productList }: ProductGridProps) {
             className="flex items-center justify-between w-full">
             <div>
               <p className="font-dm text-sm font-semibold text-[#111] text-left">Solo con stock disponible</p>
-              <p className="font-dm text-[10px] text-[#888] text-left mt-0.5">Oculta productos sin unidades</p>
+              <p className="font-dm text-[10px] text-muted text-left mt-0.5">Oculta productos sin unidades</p>
             </div>
-            <div className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ml-4 ${tempFilters.soloConStock ? "bg-[#111]" : "bg-[#E0DED8]"}`}>
+            <div className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ml-4 ${tempFilters.soloConStock ? "bg-[#111]" : "bg-[#E5E5E5]"}`}>
               <div className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${tempFilters.soloConStock ? "translate-x-5" : "translate-x-0.5"}`} />
             </div>
           </button>
@@ -360,9 +354,9 @@ export default function ProductGrid({ productList }: ProductGridProps) {
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 bg-white border-t border-[#E0DED8] px-4 py-3 flex gap-2">
+        <div className="sticky bottom-0 bg-white border-t border-[#E5E5E5] px-4 py-3 flex gap-2">
           <button onClick={clearFilters}
-            className="flex-1 border border-[#E0DED8] text-[#888] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors">
+            className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors">
             Limpiar
           </button>
           <button onClick={applyFilters}
