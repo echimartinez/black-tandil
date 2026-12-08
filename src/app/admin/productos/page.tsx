@@ -56,7 +56,7 @@ function ImageUploader({
 
   return (
     <div>
-      <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">{label}</label>
+      <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">{label}</label>
 
       {/* Drop zone */}
       <div
@@ -65,13 +65,13 @@ function ImageUploader({
         onDragLeave={() => setDragOver(false)}
         onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
         className={`relative border-2 border-dashed rounded-sm cursor-pointer transition-colors flex items-center justify-center
-          ${dragOver ? "border-[#111] bg-[#F5F4F0]" : "border-[#E0DED8] bg-white hover:border-[#AAA]"}
+          ${dragOver ? "border-[#111] bg-[#F5F5F5]" : "border-[#E5E5E5] bg-white hover:border-[#AAA]"}
           ${value ? "aspect-square" : "h-32"}`}
       >
         {uploading ? (
           <div className="flex flex-col items-center gap-2">
             <div className="w-5 h-5 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
-            <span className="font-dm text-xs text-[#888]">Subiendo...</span>
+            <span className="font-dm text-xs text-muted">Subiendo...</span>
           </div>
         ) : value ? (
           <>
@@ -85,7 +85,7 @@ function ImageUploader({
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAA" strokeWidth="1.5">
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
             </svg>
-            <span className="font-dm text-xs text-[#888]">Arrastrá o hacé click para subir</span>
+            <span className="font-dm text-xs text-muted">Arrastrá o hacé click para subir</span>
             <span className="font-dm text-[10px] text-[#CCC]">JPG, PNG, WEBP</span>
           </div>
         )}
@@ -127,12 +127,12 @@ function MultiImageUploader({
 
   return (
     <div>
-      <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">
+      <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">
         Galería de imágenes <span className="normal-case text-[#CCC]">(opcional, para el swipe)</span>
       </label>
       <div className="grid grid-cols-3 gap-2">
         {values.map((url, idx) => (
-          <div key={idx} className="relative aspect-square bg-[#ECEAE4] rounded-sm overflow-hidden group">
+          <div key={idx} className="relative aspect-square bg-[#EEEEEE] rounded-sm overflow-hidden group">
             <Image src={url} alt={`Imagen ${idx + 1}`} fill sizes="150px" className="object-cover" />
             <button
               type="button"
@@ -148,7 +148,7 @@ function MultiImageUploader({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="aspect-square border-2 border-dashed border-[#E0DED8] rounded-sm flex flex-col items-center justify-center gap-1 hover:border-[#AAA] transition-colors"
+          className="aspect-square border-2 border-dashed border-[#E5E5E5] rounded-sm flex flex-col items-center justify-center gap-1 hover:border-[#AAA] transition-colors"
         >
           {uploading ? (
             <div className="w-4 h-4 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
@@ -232,7 +232,7 @@ export default function AdminProductsPage() {
   const Toggle = ({ label, value, onChange }: { label: string; value: boolean; onChange: () => void }) => (
     <button type="button" onClick={onChange} className="flex items-center justify-between w-full py-2">
       <span className="font-dm text-sm text-[#111]">{label}</span>
-      <div className={`relative w-10 h-5 rounded-full transition-colors ${value ? "bg-[#111]" : "bg-[#E0DED8]"}`}>
+      <div className={`relative w-10 h-5 rounded-full transition-colors ${value ? "bg-[#111]" : "bg-[#E5E5E5]"}`}>
         <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200 ${value ? "translate-x-5" : "translate-x-0.5"}`} />
       </div>
     </button>
@@ -243,7 +243,7 @@ export default function AdminProductsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-bebas text-4xl tracking-tight text-[#111]">PRODUCTOS</h1>
-          <p className="font-dm text-sm text-[#888] mt-0.5">{products.length} productos</p>
+          <p className="font-dm text-sm text-muted mt-0.5">{products.length} productos</p>
         </div>
         <button onClick={openCreate} className="flex items-center gap-2 bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm hover:bg-[#333] transition-colors">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
@@ -254,9 +254,9 @@ export default function AdminProductsPage() {
       {loading ? (
         <div className="flex justify-center py-16"><div className="w-6 h-6 border-2 border-[#111] border-t-transparent rounded-full animate-spin" /></div>
       ) : products.length === 0 ? (
-        <div className="text-center py-16 bg-white border border-[#E0DED8] rounded-sm">
+        <div className="text-center py-16 bg-white border border-[#E5E5E5] rounded-sm">
           <p className="font-bebas text-2xl text-[#CCC] mb-2">SIN PRODUCTOS</p>
-          <p className="font-dm text-sm text-[#888] mb-4">Creá tu primer producto.</p>
+          <p className="font-dm text-sm text-muted mb-4">Creá tu primer producto.</p>
           <button onClick={openCreate} className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">Agregar producto</button>
         </div>
       ) : (
@@ -264,8 +264,8 @@ export default function AdminProductsPage() {
           {products.map(product => {
             const totalStock = product.stockBySize ? Object.values(product.stockBySize as Record<string, number>).reduce((a: number, b: any) => a + Number(b), 0) : 0;
             return (
-              <div key={product._id} className="bg-white border border-[#E0DED8] rounded-sm overflow-hidden">
-                <div className="relative aspect-square bg-[#ECEAE4]">
+              <div key={product._id} className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden">
+                <div className="relative aspect-square bg-[#EEEEEE]">
                   {product.image && <Image src={product.image} alt={product.name} fill sizes="300px" className="object-cover" />}
                   <div className="absolute top-2 left-2 flex flex-col gap-1">
                     {product.sale && <span className="bg-[#E63A2E] text-white font-dm text-[9px] font-bold px-2 py-0.5 rounded-full">SALE</span>}
@@ -290,7 +290,7 @@ export default function AdminProductsPage() {
                       {product.sizes.map((size: string) => {
                         const stock = Number(product.stockBySize?.[size] ?? 0);
                         return (
-                          <div key={size} className={`font-dm text-[10px] font-semibold px-1.5 py-0.5 border rounded-sm ${stock === 0 ? "border-[#E8E6E0] text-[#CCC]" : stock <= 2 ? "border-[#E63A2E] text-[#E63A2E]" : "border-[#E0DED8] text-[#444]"}`}>
+                          <div key={size} className={`font-dm text-[10px] font-semibold px-1.5 py-0.5 border rounded-sm ${stock === 0 ? "border-[#EBEBEB] text-[#CCC]" : stock <= 2 ? "border-[#E63A2E] text-[#E63A2E]" : "border-[#E5E5E5] text-[#444]"}`}>
                             {size} ({stock})
                           </div>
                         );
@@ -313,9 +313,9 @@ export default function AdminProductsPage() {
           <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setConfirmDelete(null)} />
           <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-white rounded-sm shadow-2xl p-6 w-full max-w-sm mx-4">
             <h3 className="font-bebas text-2xl text-[#111] mb-1">ELIMINAR PRODUCTO</h3>
-            <p className="font-dm text-sm text-[#888] mb-5">Esta acción no se puede deshacer.</p>
+            <p className="font-dm text-sm text-muted mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-2">
-              <button onClick={() => setConfirmDelete(null)} className="flex-1 border border-[#E0DED8] text-[#888] font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
+              <button onClick={() => setConfirmDelete(null)} className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
               <button onClick={() => handleDelete(confirmDelete)} disabled={deletingId === confirmDelete} className="flex-1 bg-[#E63A2E] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:bg-red-700 transition-colors disabled:opacity-50">
                 {deletingId === confirmDelete ? "Eliminando..." : "Eliminar"}
               </button>
@@ -328,9 +328,9 @@ export default function AdminProductsPage() {
         <>
           <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setShowForm(false)} />
           <div className="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-2xl overflow-y-auto">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E0DED8] sticky top-0 bg-white">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5E5E5] sticky top-0 bg-white">
               <h2 className="font-bebas text-2xl tracking-tight text-[#111]">{editing ? "EDITAR PRODUCTO" : "NUEVO PRODUCTO"}</h2>
-              <button onClick={() => setShowForm(false)} className="text-[#888] hover:text-[#111] p-1">
+              <button onClick={() => setShowForm(false)} className="text-muted hover:text-[#111] p-1">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
             </div>
@@ -338,18 +338,18 @@ export default function AdminProductsPage() {
             <div className="px-5 py-5 space-y-4 flex-1">
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">Nombre del producto</label>
-                <input type="text" value={form.name} onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))} placeholder="Ej: Camisaco Oversize Marrón" className="w-full border border-[#E0DED8] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Nombre del producto</label>
+                <input type="text" value={form.name} onChange={e => setForm(prev => ({ ...prev, name: e.target.value }))} placeholder="Ej: Camisaco Oversize Marrón" className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
               </div>
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">Precio (ARS)</label>
-                <input type="number" value={form.price} onChange={e => setForm(prev => ({ ...prev, price: e.target.value }))} placeholder="Ej: 15000" className="w-full border border-[#E0DED8] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Precio (ARS)</label>
+                <input type="number" value={form.price} onChange={e => setForm(prev => ({ ...prev, price: e.target.value }))} placeholder="Ej: 15000" className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
               </div>
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">Precio original (antes del descuento)</label>
-                <input type="number" value={form.originalPrice} onChange={e => setForm(prev => ({ ...prev, originalPrice: e.target.value }))} placeholder="Dejar vacío si no está en sale" className="w-full border border-[#E0DED8] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Precio original (antes del descuento)</label>
+                <input type="number" value={form.originalPrice} onChange={e => setForm(prev => ({ ...prev, originalPrice: e.target.value }))} placeholder="Dejar vacío si no está en sale" className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
               </div>
 
               {/* Imagen principal con Cloudinary */}
@@ -366,8 +366,8 @@ export default function AdminProductsPage() {
               />
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">Categoría</label>
-                <select value={form.category} onChange={e => setForm(prev => ({ ...prev, category: e.target.value }))} className="w-full border border-[#E0DED8] px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm transition-colors bg-white">
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Categoría</label>
+                <select value={form.category} onChange={e => setForm(prev => ({ ...prev, category: e.target.value }))} className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm transition-colors bg-white">
                   <option value="">Seleccioná una categoría</option>
                   {categories.map(cat =>
                     cat.subcategories?.map((sub: any) => (
@@ -378,11 +378,11 @@ export default function AdminProductsPage() {
               </div>
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-1.5">Descripción corta</label>
-                <input type="text" value={form.description} onChange={e => setForm(prev => ({ ...prev, description: e.target.value }))} placeholder="Para la card del producto" className="w-full border border-[#E0DED8] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Descripción corta</label>
+                <input type="text" value={form.description} onChange={e => setForm(prev => ({ ...prev, description: e.target.value }))} placeholder="Para la card del producto" className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors" />
               </div>
 
-              <div className="border border-[#E0DED8] rounded-sm px-4 divide-y divide-[#E0DED8]">
+              <div className="border border-[#E5E5E5] rounded-sm px-4 divide-y divide-[#E5E5E5]">
                 <Toggle label="Activo (visible en la tienda)" value={form.active} onChange={() => setForm(p => ({ ...p, active: !p.active }))} />
                 <Toggle label="En SALE (aparece en sección de ofertas)" value={form.sale} onChange={() => setForm(p => ({ ...p, sale: !p.sale }))} />
                 <Toggle label="Novedad (aparece en sección NUEVO)" value={form.isNew} onChange={() => setForm(p => ({ ...p, isNew: !p.isNew }))} />
@@ -390,11 +390,11 @@ export default function AdminProductsPage() {
               </div>
 
               <div>
-                <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-2">Talles disponibles</label>
+                <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-2">Talles disponibles</label>
                 <div className="flex flex-wrap gap-2">
                   {SIZES.map(size => (
                     <button key={size} type="button" onClick={() => toggleSize(size)}
-                      className={`font-dm text-sm font-semibold px-4 py-2 border rounded-sm transition-all ${form.sizes.includes(size) ? "bg-[#111] text-white border-[#111]" : "border-[#E0DED8] text-[#888] hover:border-[#111]"}`}>
+                      className={`font-dm text-sm font-semibold px-4 py-2 border rounded-sm transition-all ${form.sizes.includes(size) ? "bg-[#111] text-white border-[#111]" : "border-[#E5E5E5] text-muted hover:border-[#111]"}`}>
                       {size}
                     </button>
                   ))}
@@ -403,14 +403,14 @@ export default function AdminProductsPage() {
 
               {form.sizes.length > 0 && (
                 <div>
-                  <label className="font-dm text-xs text-[#888] uppercase tracking-wider block mb-2">Stock por talle</label>
+                  <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-2">Stock por talle</label>
                   <div className="grid grid-cols-3 gap-2">
                     {form.sizes.map(size => (
                       <div key={size}>
-                        <label className="font-dm text-xs text-[#888] block mb-1 text-center">{size}</label>
+                        <label className="font-dm text-xs text-muted block mb-1 text-center">{size}</label>
                         <input type="number" min="0" value={form.stockBySize[size] ?? 0}
                           onChange={e => setForm(prev => ({ ...prev, stockBySize: { ...prev.stockBySize, [size]: Number(e.target.value) } }))}
-                          className="w-full border border-[#E0DED8] px-3 py-2 font-dm text-sm text-center text-[#111] focus:outline-none focus:border-[#111] rounded-sm" />
+                          className="w-full border border-[#E5E5E5] px-3 py-2 font-dm text-sm text-center text-[#111] focus:outline-none focus:border-[#111] rounded-sm" />
                       </div>
                     ))}
                   </div>
@@ -418,8 +418,8 @@ export default function AdminProductsPage() {
               )}
             </div>
 
-            <div className="px-5 py-4 border-t border-[#E0DED8] sticky bottom-0 bg-white flex gap-2">
-              <button onClick={() => setShowForm(false)} className="flex-1 border border-[#E0DED8] text-[#888] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
+            <div className="px-5 py-4 border-t border-[#E5E5E5] sticky bottom-0 bg-white flex gap-2">
+              <button onClick={() => setShowForm(false)} className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
               <button onClick={handleSave} disabled={saving} className="flex-[2] bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50">
                 {saving ? "Guardando..." : editing ? "Guardar cambios" : "Crear producto"}
               </button>

@@ -1,29 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F4F0;
-  --foreground: #111111;
+  /* Sistema BLACK 2026 — blanco limpio, negro tinta, gris neutro y un rojo
+     que se usa poco (ofertas y alertas). */
+  --background: #FFFFFF;
+  --foreground: #0A0A0A;
+  --muted: #6B6B6B;
+  --line: #E5E5E5;
+  --surface: #F5F5F5;
+  --accent: #E63A2E;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
   --font-bebas: var(--font-bebas);
-  --font-dm: var(--font-dm);
+  --font-archivo: var(--font-archivo);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Clases de fuente utilitarias */
-.font-bebas {
-  font-family: var(--font-bebas);
-}
-
+/* Texto: Archivo a ancho normal */
 .font-dm {
-  font-family: var(--font-dm);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 100%;
+}
+
+/* Títulos: Archivo condensada y pesada (reemplaza a Bebas en toda la web) */
+.font-bebas {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 68%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Logo: el wordmark BLACK de siempre */
+.font-logo {
+  font-family: var(--font-bebas), sans-serif;
 }
 
 /* Animaciones de entrada */
@@ -44,44 +67,6 @@ body {
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
 
-/* ============================================
-   PRODUCT CARD — hover sutil (tendencia 2025-2026: menos tilt, más aire)
-   ============================================ */
-.tilt-card {
-  perspective: 700px;
-}
-.tilt-card-inner {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
-  transform-style: preserve-3d;
-}
-.tilt-card:hover .tilt-card-inner {
-  transform: scale(1.02);
-  box-shadow: 0 20px 40px -20px rgba(0,0,0,0.35);
-}
-.tilt-card-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.28) 50%, transparent 58%);
-  background-size: 220% 220%;
-  background-position: -60% -60%;
-  opacity: 0;
-  transition: opacity 0.4s ease, background-position 0.7s ease;
-  pointer-events: none;
-}
-.tilt-card:hover .tilt-card-sheen {
-  opacity: 1;
-  background-position: 160% 160%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tilt-card-inner { transition: none; }
-  .tilt-card:hover .tilt-card-inner { transform: none; }
-}
-
-@media (hover: none) {
-  /* Touch: sin hover real, no tiene sentido gastar ciclos en el sheen */
-  .tilt-card-sheen { display: none; }
-}
 
 /* ============================================
    HERO CAROUSEL — imágenes que se van cruzando cada X segundos
@@ -243,7 +228,7 @@ body {
   display: flex;
   align-items: stretch;
   background: #fff;
-  border-top: 1px solid #E0DED8;
+  border-top: 1px solid #E5E5E5;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .bottom-nav-item {

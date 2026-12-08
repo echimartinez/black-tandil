@@ -40,13 +40,14 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header-smart bg-white border-b border-[#E0DED8] sticky top-0 z-40 relative ${hidden ? "header-hidden" : ""}`}>
-        <div className="w-full px-4 py-3 flex items-center justify-between">
+      <header className={`header-smart bg-white/95 backdrop-blur border-b border-line sticky top-0 z-40 relative ${hidden ? "header-hidden" : ""}`}>
+        <div className="w-full px-4 md:px-8 h-14 flex items-center justify-between">
 
           {/* Izquierda: hamburguesa */}
+          <div className="flex items-center gap-6">
           <button
             onClick={() => setMenuOpen(true)}
-            className="hover:text-[#555] transition-colors"
+            className="hover:text-[#555] transition-colors p-2 -m-2"
             aria-label="Abrir menú"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -55,11 +56,16 @@ export default function Header() {
               <line x1="3" y1="18" x2="21" y2="18"/>
             </svg>
           </button>
+          <nav className="hidden md:flex items-center gap-6 font-dm text-xs font-medium uppercase tracking-[0.12em]">
+            <Link href="/tienda" className="hover:text-muted transition-colors">Tienda</Link>
+            <Link href="/buscar" className="hover:text-muted transition-colors">Buscar</Link>
+          </nav>
+          </div>
 
           {/* Centro: logo */}
           <Link
             href="/"
-            className="font-bebas text-4xl tracking-tight leading-none text-[#111] translate-y-[3px] absolute left-1/2 -translate-x-1/2"
+            className="font-logo text-4xl tracking-tight leading-none text-[#111] translate-y-[3px] absolute left-1/2 -translate-x-1/2"
           >
             BLACK
           </Link>

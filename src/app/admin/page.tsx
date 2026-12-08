@@ -53,15 +53,15 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div>
         <h1 className="font-bebas text-4xl tracking-tight text-[#111]">DASHBOARD</h1>
-        <p className="font-dm text-sm text-[#888] mt-0.5">Resumen general de la tienda</p>
+        <p className="font-dm text-sm text-muted mt-0.5">Resumen general de la tienda</p>
       </div>
 
       {/* Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {cards.map(card => (
-          <div key={card.label} className="bg-white border border-[#E0DED8] rounded-sm p-4">
+          <div key={card.label} className="bg-white border border-[#E5E5E5] rounded-sm p-4">
             <div className="flex items-start justify-between mb-3">
-              <p className="font-dm text-xs text-[#888] uppercase tracking-wider">{card.label}</p>
+              <p className="font-dm text-xs text-muted uppercase tracking-wider">{card.label}</p>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CCC" strokeWidth="1.5">
                 <path d={card.icon}/>
               </svg>
@@ -73,10 +73,10 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Ventas últimos 7 días */}
-        <div className="bg-white border border-[#E0DED8] rounded-sm p-5">
+        <div className="bg-white border border-[#E5E5E5] rounded-sm p-5">
           <h2 className="font-dm text-sm font-semibold text-[#111] mb-4">Ventas últimos 7 días</h2>
           {stats.salesByDay.length === 0 ? (
-            <p className="font-dm text-sm text-[#888] text-center py-8">Sin ventas en este período</p>
+            <p className="font-dm text-sm text-muted text-center py-8">Sin ventas en este período</p>
           ) : (
             <div className="flex items-end gap-2 h-32">
               {stats.salesByDay.map(day => {
@@ -94,7 +94,7 @@ export default function AdminDashboard() {
                         ${day.total.toLocaleString("es-AR")}
                       </div>
                     </div>
-                    <p className="font-dm text-[9px] text-[#888]">{label}</p>
+                    <p className="font-dm text-[9px] text-muted">{label}</p>
                   </div>
                 );
               })}
@@ -103,22 +103,22 @@ export default function AdminDashboard() {
         </div>
 
         {/* Órdenes recientes */}
-        <div className="bg-white border border-[#E0DED8] rounded-sm p-5">
+        <div className="bg-white border border-[#E5E5E5] rounded-sm p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-dm text-sm font-semibold text-[#111]">Órdenes recientes</h2>
-            <Link href="/admin/ordenes" className="font-dm text-xs text-[#888] hover:text-[#111] underline">
+            <Link href="/admin/ordenes" className="font-dm text-xs text-muted hover:text-[#111] underline">
               Ver todas
             </Link>
           </div>
           {stats.recentOrders.length === 0 ? (
-            <p className="font-dm text-sm text-[#888] text-center py-8">Sin órdenes todavía</p>
+            <p className="font-dm text-sm text-muted text-center py-8">Sin órdenes todavía</p>
           ) : (
             <div className="space-y-2">
               {stats.recentOrders.map((order: any) => (
-                <div key={order._id} className="flex items-center justify-between py-2 border-b border-[#F0EDE6] last:border-0">
+                <div key={order._id} className="flex items-center justify-between py-2 border-b border-[#F0F0F0] last:border-0">
                   <div className="min-w-0">
                     <p className="font-dm text-xs font-semibold text-[#111] truncate">{order.title}</p>
-                    <p className="font-dm text-[10px] text-[#888]">
+                    <p className="font-dm text-[10px] text-muted">
                       {new Date(order.createdAt).toLocaleDateString("es-AR")}
                     </p>
                   </div>

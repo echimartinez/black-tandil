@@ -13,8 +13,8 @@ export default function Footer() {
   return (
     <footer className="bg-[#111] text-white mt-12 pb-20 md:pb-0">
       <div className="w-full max-w-6xl mx-auto px-4 py-8">
-        <p className="font-bebas text-3xl mb-1">SOMOSBLACK.AR</p>
-        <p className="font-dm text-xs text-[#888] tracking-wide">
+        <p className="font-logo text-3xl mb-1">SOMOSBLACK.AR</p>
+        <p className="font-dm text-xs text-muted tracking-wide">
           Ropa urbana de Tandil · Envíos a todo el país ·{" "}
           <a href="https://instagram.com/somosblack.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
             @somosblack.ar

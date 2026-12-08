@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, DM_Sans } from "next/font/google";
+import { Archivo, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
@@ -17,9 +17,12 @@ const bebas = Bebas_Neue({
   subsets: ["latin"],
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm",
+// Archivo variable con eje de ancho: la misma familia sirve para texto
+// (ancho normal) y para títulos condensados. Bebas queda solo para el logo.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://somosblack.ar";
@@ -66,7 +69,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${bebas.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="es" className={`${bebas.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>
         {/* Antes de pintar: si el splash ya se vio en esta sesión, lo ocultamos
             para que no aparezca ni un instante al recargar o entrar a otra página. */}
@@ -76,7 +79,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F5F4F0] text-[#111] overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-[#F5F5F5] text-[#111] overflow-x-hidden">
         <GoogleAnalytics />
         <AuthProvider>
           <SplashScreen />

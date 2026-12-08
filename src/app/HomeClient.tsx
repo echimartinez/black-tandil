@@ -23,20 +23,20 @@ function BentoGrid({ products }: { products: Product[] }) {
   if (!hero) return null;
 
   return (
-    <div ref={ref} className="reveal px-4 mt-10 md:max-w-6xl md:mx-auto">
-      <div className="flex items-end justify-between mb-4">
-        <h2 className="font-bebas text-2xl md:text-4xl tracking-tight text-[#111] leading-none">
-          DESTACADOS
+    <div ref={ref} className="reveal px-3 md:px-8 mt-12 md:mt-20 md:max-w-7xl md:mx-auto">
+      <div className="flex items-end justify-between mb-5 md:mb-8">
+        <h2 className="font-bebas text-4xl md:text-6xl text-foreground leading-[0.9]">
+          Destacados
         </h2>
         <button
           onClick={() => router.push("/tienda")}
-          className="font-dm text-[11px] text-[#888] hover:text-[#111] transition-colors underline underline-offset-4"
+          className="font-dm text-xs font-medium text-foreground underline underline-offset-4 decoration-line hover:decoration-foreground transition-colors py-2"
         >
           Ver todo
         </button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-8 md:gap-x-5">
         <div className="col-span-2 md:row-span-2">
           <ProductCard product={hero} index={0} variant="bento" />
         </div>
@@ -58,8 +58,8 @@ function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown
     <div ref={ref} className="reveal mt-10 md:max-w-6xl md:mx-auto">
       <div className="flex items-end justify-between px-4 mb-4">
         <div className="flex items-baseline gap-2">
-          <h2 className="font-bebas text-2xl tracking-tight text-[#111] leading-none">
-            SALE
+          <h2 className="font-bebas text-4xl md:text-6xl text-foreground leading-[0.9]">
+            Sale
           </h2>
           <span className="font-dm text-[10px] text-[#E63A2E] uppercase tracking-[0.2em] font-semibold">
             Ofertas
@@ -67,7 +67,7 @@ function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown
         </div>
         <button
           onClick={() => router.push("/categoria/sale")}
-          className="font-dm text-[11px] text-[#888] hover:text-[#111] transition-colors underline underline-offset-4"
+          className="font-dm text-[11px] text-muted hover:text-[#111] transition-colors underline underline-offset-4"
         >
           Ver todo
         </button>
@@ -104,35 +104,28 @@ export default function HomeClient() {
   return (
     <div className="w-full pb-20">
 
-      {/* Hero — foto protagonista, centrado, sin repetir el logo "BLACK".
-          Una franja oscura solo detrás del bloque de texto (no en toda la
-          foto) para que se lea bien sin apagar el producto arriba y abajo. */}
-      <section className="relative w-full h-[68svh] min-h-[440px] max-h-[620px] bg-[#0A0A0A] overflow-hidden">
+      {/* Hero editorial: foto a sangre, texto abajo a la izquierda sobre un
+          degradé suave. Así lo hacen las marcas de calle hoy. */}
+      <section className="relative w-full h-[78svh] min-h-[480px] max-h-[820px] bg-[#0A0A0A] overflow-hidden">
         <HeroCarousel intervalMs={5000} />
-        <div
-          className="absolute inset-x-0 top-[22%] h-[46%] z-[1] pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(to bottom, transparent, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.6) 70%, transparent)",
-          }}
-        />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-        <div className="absolute inset-x-0 top-[30%] z-10 px-6 flex flex-col items-center text-center pointer-events-none">
-          <h1 className="hero-enter font-bebas text-6xl md:text-8xl leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
-            NUEVA COLECCIÓN
+        <div className="absolute inset-x-0 bottom-0 z-10 px-5 md:px-10 pb-10 md:pb-14 md:max-w-6xl md:mx-auto pointer-events-none">
+          <p className="hero-enter font-dm text-[11px] uppercase tracking-[0.2em] text-white/80">
+            Tandil · Temporada 2026
+          </p>
+          <h1 className="hero-enter font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2" style={{ animationDelay: "0.08s" }}>
+            Nueva<br />colección
           </h1>
-          <p
-            className="hero-enter font-dm text-sm text-white/85 mt-3 max-w-[260px]"
-            style={{ animationDelay: "0.12s" }}
-          >
+          <p className="hero-enter font-dm text-sm md:text-base text-white/85 mt-4 max-w-sm" style={{ animationDelay: "0.16s" }}>
             Ropa urbana desde Tandil. Envíos a todo el país.
           </p>
           <button
             onClick={() => router.push("/tienda")}
-            className="hero-enter pointer-events-auto mt-5 inline-flex items-center gap-2 bg-white text-[#111] font-dm font-bold text-[11px] uppercase tracking-widest px-6 py-3.5 rounded-sm active:bg-[#F0EDE6] transition-colors"
+            className="hero-enter pointer-events-auto mt-6 inline-flex items-center gap-3 bg-white text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 hover:bg-white/90 transition-colors"
             style={{ animationDelay: "0.24s" }}
           >
-            Ver colección
+            Ver la tienda
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -140,11 +133,11 @@ export default function HomeClient() {
 
       {loading ? (
         <div className="px-4 mt-10 space-y-4">
-          <div className="h-6 bg-[#E0DED8] rounded w-32 animate-pulse" />
+          <div className="h-6 bg-[#E5E5E5] rounded w-32 animate-pulse" />
           <div className="grid grid-cols-2 gap-3">
-            <div className="col-span-2 aspect-[4/5] bg-[#ECEAE4] rounded-sm animate-pulse" />
-            <div className="aspect-square bg-[#ECEAE4] rounded-sm animate-pulse" />
-            <div className="aspect-square bg-[#ECEAE4] rounded-sm animate-pulse" />
+            <div className="col-span-2 aspect-[4/5] bg-surface animate-pulse" />
+            <div className="aspect-[4/5] bg-surface animate-pulse" />
+            <div className="aspect-[4/5] bg-surface animate-pulse" />
           </div>
         </div>
       ) : (
@@ -160,7 +153,7 @@ export default function HomeClient() {
           {data && data.newest.length === 0 && data.sale.length === 0 && data.featured.length === 0 && (
             <div className="flex flex-col items-center justify-center py-20 px-8 text-center">
               <p className="font-bebas text-3xl text-[#CCC] mb-2">PRÓXIMAMENTE</p>
-              <p className="font-dm text-sm text-[#888]">Estamos cargando los productos.</p>
+              <p className="font-dm text-sm text-muted">Estamos cargando los productos.</p>
             </div>
           )}
         </>

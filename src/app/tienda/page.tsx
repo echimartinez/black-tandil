@@ -28,7 +28,10 @@ export default async function TiendaPage() {
   const products = await getProducts();
   return (
     <div className="w-full">
-      <h1 className="sr-only">Tienda BLACK: todos los productos</h1>
+      <div className="px-3 md:px-8 pt-8 md:pt-12 pb-4">
+        <h1 className="font-bebas text-5xl md:text-7xl leading-[0.9] text-foreground">Tienda</h1>
+        <p className="font-dm text-sm text-muted mt-2">Camisacos, buzos, remeras y pantalones. Hechos para la calle.</p>
+      </div>
       <ProductGrid productList={products} />
     </div>
   );
