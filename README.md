@@ -14,7 +14,7 @@ SomosBlack is an Argentine clothing brand that sells nationwide. This project is
 
 - Product catalog with categories and filters
 - Shopping cart with localStorage persistence
-- Checkout integrated with MercadoPago (production)
+- Checkout integrated with MercadoPago (Checkout Pro)
 - User authentication with NextAuth
 - Order tracking and management
 - Admin panel for products, orders and users
@@ -43,18 +43,7 @@ SomosBlack is an Argentine clothing brand that sells nationwide. This project is
 npm install
 ```
 
-3. Create a `.env.local` file with the following variables:
-```
-MONGODB_URI=
-NEXTAUTH_SECRET=
-NEXTAUTH_URL=
-MP_ACCESS_TOKEN=
-MP_PUBLIC_KEY=
-RESEND_API_KEY=
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-```
+3. Copy `.env.example` to `.env.local` and fill in the values (never commit it: this repo is public).
 
 4. Run the development server:
 ```bash
