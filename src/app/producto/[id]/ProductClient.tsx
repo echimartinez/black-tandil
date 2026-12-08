@@ -96,7 +96,7 @@ export default function ProductClient({ product }: { product: Product }) {
 
       <nav
         aria-label="Breadcrumb"
-        className="px-4 py-3 border-b border-[#E3DCD1] bg-white font-dm text-xs text-muted"
+        className="px-4 py-3 border-b border-[#E3DCD1] font-dm text-xs text-muted"
       >
         <ol className="flex items-center gap-1 min-w-0">
           {crumbs.map(c => (
