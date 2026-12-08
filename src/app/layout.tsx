@@ -9,6 +9,7 @@ import SplashScreen from "@/components/SplashScreen";
 import ScrollUtils from "@/components/ScrollUtils";
 import BottomNav from "@/components/BottomNav";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import Footer from "@/components/Footer";
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -76,20 +77,7 @@ export default function RootLayout({
             <main className="flex-1 w-full">
               {children}
             </main>
-            <footer className="bg-[#111] text-white mt-12">
-              <div className="w-full px-4 py-8">
-                <p className="font-bebas text-3xl mb-1">SOMOSBLACK.AR</p>
-                <p className="font-dm text-xs text-[#888] tracking-wide">
-                  Ropa urbana · Argentina ·{" "}
-                  <a href="https://instagram.com/somosblack.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                    @somosblack.ar
-                  </a>
-                </p>
-                <div className="border-t border-[#333] mt-6 pt-4 text-xs text-[#555] font-dm">
-                  © {new Date().getFullYear()} BLACK. Todos los derechos reservados.
-                </div>
-              </div>
-            </footer>
+            <Footer />
             <CartDrawer />
             <BottomNav />
           </CartProvider>
