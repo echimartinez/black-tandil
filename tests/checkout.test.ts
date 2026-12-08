@@ -92,9 +92,9 @@ describe('POST /api/checkout', () => {
   it('suma el envío por zona como ítem de MP y en el total de la orden', async () => {
     const casos: [string, string, string, number][] = [
       ['Tandil', 'Buenos Aires', 'tandil', 2500],
-      ['Mar del Plata', 'Buenos Aires', 'bsas', 7500],
-      ['Palermo', 'CABA', 'bsas', 7500],
-      ['Córdoba', 'Córdoba', 'pais', 9900],
+      ['Mar del Plata', 'Buenos Aires', 'bsas', 10500],
+      ['Palermo', 'CABA', 'bsas', 10500],
+      ['Córdoba', 'Córdoba', 'pais', 11500],
     ];
     for (const [city, province, zone, cost] of casos) {
       reset();
@@ -113,7 +113,7 @@ describe('POST /api/checkout', () => {
 
   it('ignora un costo de envío que mande el navegador', async () => {
     await POST(req([{ product: { _id: ID }, size: 'S', quantity: 1 }], { ...envio('Rosario', 'Santa Fe'), cost: 0, zone: 'retiro' }));
-    expect(db.orders[0].shippingCost).toBe(9900);
+    expect(db.orders[0].shippingCost).toBe(11500);
   });
 
   it('pide datos de contacto y dirección completos', async () => {

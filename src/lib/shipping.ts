@@ -1,6 +1,8 @@
 // Envíos: tarifa fija por zona + retiro gratis en Tandil.
 // Los precios se cobran tal cual en Mercado Pago, así que REVISALOS antes de
-// publicar. La zona la calcula siempre el servidor con la provincia y la
+// publicar. Referencia: Correo Argentino (MiCorreo Clásico) a domicilio,
+// paquete de hasta 1 kg, nov-2026: $10.227 a $11.221 según zona.
+// La zona la calcula siempre el servidor con la provincia y la
 // ciudad: el navegador solo dice "retiro" o "envío" y la dirección.
 
 export type ShippingZone = "retiro" | "tandil" | "bsas" | "pais";
@@ -13,9 +15,9 @@ export interface ZoneInfo {
 
 export const SHIPPING_ZONES: Record<ShippingZone, ZoneInfo> = {
   retiro: { label: "Retiro en Tandil", cost: 0, eta: "Coordinamos día y hora por WhatsApp" },
-  tandil: { label: "Envío en Tandil", cost: 2500, eta: "24 a 48 h hábiles" },
-  bsas: { label: "Envío a Buenos Aires y CABA", cost: 7500, eta: "3 a 5 días hábiles" },
-  pais: { label: "Envío al resto del país", cost: 9900, eta: "4 a 8 días hábiles" },
+  tandil: { label: "Envío en Tandil", cost: 2500, eta: "24 a 48 h hábiles" }, // lo llevás vos o un cadete,
+  bsas: { label: "Envío a Buenos Aires y CABA", cost: 10500, eta: "3 a 6 días hábiles" },
+  pais: { label: "Envío al resto del país", cost: 11500, eta: "4 a 8 días hábiles" },
 };
 
 // Dónde se retira. Si queda vacío, la web dice que lo coordinamos por WhatsApp.
