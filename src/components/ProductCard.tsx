@@ -2,7 +2,7 @@
 
 import { ViewTransition } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Product } from "@/types";
 
 interface ProductCardProps {
@@ -15,8 +15,6 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, index = 0, variant = "grid", morph = true }: ProductCardProps) {
-  const router = useRouter();
-
   const hasStockInSize = (size: string) => {
     if (!product.stockBySize) return (product.stock ?? 0) > 0;
     return (product.stockBySize[size] ?? 0) > 0;
@@ -40,7 +38,7 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
   }) ?? [];
 
   const wrapperClass = variant === "scroll"
-    ? "flex-shrink-0 w-40 text-left group cursor-pointer tilt-card"
+    ? "block flex-shrink-0 w-40 text-left group cursor-pointer tilt-card"
     : "bg-[#F5F4F0] flex flex-col text-left w-full group cursor-pointer hover:bg-[#ECEAE4] transition-colors tilt-card";
 
   const image = (
@@ -56,8 +54,9 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
   );
 
   return (
-    <button
-      onClick={() => router.push(`/producto/${product._id ?? product.id}`)}
+    // Link real (<a href>): Google puede seguirlo y se abre en otra pestaña
+    <Link
+      href={`/producto/${product._id ?? product.id}`}
       className={wrapperClass}
     >
       {/* Imagen — nombrada para morphear con la imagen de la página de detalle */}
@@ -119,11 +118,11 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
         </span>
 
         {/* Nombre */}
-        <h2 className={`font-dm font-semibold text-[#111] leading-tight ${
+        <h3 className={`font-dm font-semibold text-[#111] leading-tight ${
           variant === "scroll" ? "text-xs line-clamp-2" : "text-sm"
         }`}>
           {product.name}
-        </h2>
+        </h3>
 
         {/* Talles disponibles */}
         {product.sizes && product.sizes.length > 0 && variant !== "scroll" && (
@@ -167,6 +166,6 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
         </div>
 
       </div>
-    </button>
+    </Link>
   );
 }
