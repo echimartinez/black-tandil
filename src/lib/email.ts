@@ -1,6 +1,17 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Se crea recién cuando hace falta mandar un mail: si RESEND_API_KEY no está
+// (por ejemplo en un preview de Vercel), el build y el resto de la tienda
+// siguen andando y solo se saltea el envío.
+let resendClient: Resend | null = null;
+function getResend(): Resend | null {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn('⚠️ RESEND_API_KEY no configurada — no se envía el mail');
+    return null;
+  }
+  resendClient ??= new Resend(process.env.RESEND_API_KEY);
+  return resendClient;
+}
 
 const FROM = process.env.RESEND_FROM_EMAIL ?? 'onboarding@resend.dev';
 const ADMIN = process.env.ADMIN_EMAIL ?? '';
@@ -189,6 +200,8 @@ export async function sendOrderConfirmation(params: {
   to: string;
   order: { title: string; amount: number; external_reference: string; userName?: string };
 }) {
+  const resend = getResend();
+  if (!resend) return;
   try {
     await resend.emails.send({
       from: FROM,
@@ -212,6 +225,8 @@ export async function sendNewOrderAdmin(params: {
   };
 }) {
   if (!ADMIN) return;
+  const resend = getResend();
+  if (!resend) return;
   try {
     await resend.emails.send({
       from: FROM,
@@ -226,6 +241,8 @@ export async function sendNewOrderAdmin(params: {
 }
 
 export async function sendWelcomeEmail(params: { to: string; name: string }) {
+  const resend = getResend();
+  if (!resend) return;
   try {
     await resend.emails.send({
       from: FROM,

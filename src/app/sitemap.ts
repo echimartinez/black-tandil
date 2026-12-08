@@ -5,13 +5,23 @@ import Category from "@/model/Category";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://somosblack.ar";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  await dbConnect();
+// Se arma en cada pedido (Vercel lo cachea igual en su CDN). Antes se generaba
+// una sola vez en el build: los productos nuevos no aparecían hasta el próximo
+// deploy, y el build fallaba si MongoDB no respondía.
+export const dynamic = "force-dynamic";
 
-  const [products, categories] = await Promise.all([
-    Product.find({ active: true }).select("_id createdAt").lean(),
-    Category.find().select("slug subcategories").lean(),
-  ]);
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  let products: unknown[] = [];
+  let categories: unknown[] = [];
+  try {
+    await dbConnect();
+    [products, categories] = await Promise.all([
+      Product.find({ active: true }).select("_id createdAt").lean(),
+      Category.find().select("slug subcategories").lean(),
+    ]);
+  } catch (err) {
+    console.error("❌ Sitemap: no se pudo leer la base", err);
+  }
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "daily", priority: 1 },

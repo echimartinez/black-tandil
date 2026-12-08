@@ -19,6 +19,9 @@ export async function PATCH(req: Request) {
   }
   await dbConnect();
   const { id, role } = await req.json();
+  if (!id || !['user', 'admin'].includes(role)) {
+    return new Response(JSON.stringify({ error: 'Rol inválido.' }), { status: 400 });
+  }
   const updated = await User.findByIdAndUpdate(id, { role }, { new: true }).select('-password');
   return new Response(JSON.stringify(updated), { status: 200 });
 }
