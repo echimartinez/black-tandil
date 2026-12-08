@@ -112,7 +112,7 @@ export default function HomeClient() {
 
         <div className="absolute inset-x-0 bottom-0 z-10 px-5 md:px-10 pb-10 md:pb-14 md:max-w-6xl md:mx-auto pointer-events-none">
           <p className="hero-enter font-dm text-[11px] uppercase tracking-[0.2em] text-white/80">
-            Tandil · Temporada 2026
+            Streetwear · Tandil
           </p>
           <h1 className="hero-enter font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2" style={{ animationDelay: "0.08s" }}>
             Nueva<br />colección
