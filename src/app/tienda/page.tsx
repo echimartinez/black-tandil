@@ -1,15 +1,35 @@
 import type { Metadata } from "next";
 import ProductGrid from "@/components/ProductGrid";
+import dbConnect from "@/lib/mongodb";
+import ProductModel from "@/model/Product";
+import { Product } from "@/types";
 
 export const metadata: Metadata = {
   title: "Tienda — Todos los productos",
-  description: "Explorá toda la ropa de Black Tandil. Camisacos, remeras, pantalones y más. Envíos a todo el país.",
+  description: "Toda la ropa urbana de BLACK Tandil: camisacos, buzos, remeras y pantalones. Pagá con Mercado Pago y recibí en todo el país.",
+  alternates: { canonical: "/tienda" },
 };
 
-export default function TiendaPage() {
+// Los productos vienen en el HTML (los ve Google y aparecen sin esperar al navegador)
+export const dynamic = "force-dynamic";
+
+async function getProducts(): Promise<Product[] | undefined> {
+  try {
+    await dbConnect();
+    const raw = await ProductModel.find({ active: true }).sort({ createdAt: -1 }).lean();
+    return (JSON.parse(JSON.stringify(raw)) as (Product & { _id: string })[]).map(p => ({ ...p, id: p._id }));
+  } catch (err) {
+    console.error("❌ Tienda: no se pudo leer la base", err);
+    return undefined; // ProductGrid los pide por API como antes
+  }
+}
+
+export default async function TiendaPage() {
+  const products = await getProducts();
   return (
     <div className="w-full">
-      <ProductGrid />
+      <h1 className="sr-only">Tienda BLACK: todos los productos</h1>
+      <ProductGrid productList={products} />
     </div>
   );
 }

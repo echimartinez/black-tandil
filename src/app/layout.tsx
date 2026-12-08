@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     default: "BLACK — Ropa urbana",
     template: "%s | BLACK",
   },
-  description: "Tienda de ropa urbana. Buzos, remeras, pantalones y más. Envíos a todo el país.",
-  keywords: ["ropa urbana", "streetwear", "indumentaria", "buzos", "remeras", "Argentina", "somosblack"],
+  description: "Ropa urbana de Tandil: camisacos, buzos, remeras y pantalones. Envíos a todo el país.",
+  keywords: ["ropa urbana Tandil", "streetwear", "camisacos", "buzos oversize", "remeras", "indumentaria Tandil", "somosblack"],
   authors: [{ name: "BLACK" }],
   creator: "BLACK",
   openGraph: {
