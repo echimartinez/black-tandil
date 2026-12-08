@@ -266,7 +266,8 @@ export default function ProductClient({ product }: { product: Product }) {
         {[
           { key: "envios", title: "Envíos, cambios y devoluciones", content: (
             <>
-              Enviamos a todo el país; el costo y el plazo los ves antes de pagar. Si el talle no te va, lo
+              Enviamos a todo el país con tarifa fija por zona, y en Tandil podés retirar gratis. El costo lo
+              ves antes de pagar. Si el talle no te va, lo
               cambiamos. Y tenés 10 días corridos para arrepentirte de la compra, sin costo.{" "}
               <Link href="/cambios-y-devoluciones" className="underline text-[#111]">Ver cómo</Link>
             </>

@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { formatAddress, type CheckoutShipping } from '@/lib/shipping';
 
 // Se crea recién cuando hace falta mandar un mail: si RESEND_API_KEY no está
 // (por ejemplo en un preview de Vercel), el build y el resto de la tienda
@@ -67,12 +68,38 @@ function baseWrapper(content: string) {
 </html>`;
 }
 
-function orderConfirmationHtml(order: {
+export interface OrderMailData {
   title: string;
   amount: number;
   external_reference: string;
   userName?: string;
-}) {
+  userEmail?: string;
+  phone?: string;
+  shippingCost?: number;
+  shipping?: CheckoutShipping & { label?: string };
+}
+
+function esc(s: unknown) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+}
+
+function shippingRows(order: OrderMailData, forAdmin: boolean) {
+  if (!order.shipping) return '';
+  const row = (k: string, v: string) => `
+            <tr>
+              <td style="font-size:13px;color:#888888;padding-top:8px;vertical-align:top;">${k}</td>
+              <td align="right" style="font-size:13px;color:#111111;font-weight:600;padding-top:8px;">${v}</td>
+            </tr>`;
+  const cost = order.shippingCost ? `$${order.shippingCost.toLocaleString('es-AR')}` : 'Gratis';
+  let out = row(esc(order.shipping.label ?? 'Entrega'), cost);
+  out += row(order.shipping.method === 'retiro' ? 'Retiro' : 'Dirección',
+    order.shipping.method === 'retiro' ? 'Te escribimos para coordinar' : esc(formatAddress(order.shipping)));
+  if (order.shipping.notes) out += row('Notas', esc(order.shipping.notes));
+  if (forAdmin && order.phone) out += row('Teléfono', esc(order.phone));
+  return out;
+}
+
+function orderConfirmationHtml(order: OrderMailData) {
   const content = `
     <p style="margin:0 0 8px;font-size:13px;color:#888888;text-transform:uppercase;letter-spacing:2px;">
       ¡Pago confirmado!
@@ -82,7 +109,7 @@ function orderConfirmationHtml(order: {
     </h1>
 
     <p style="margin:0 0 24px;font-size:15px;color:#444444;line-height:1.6;">
-      Hola${order.userName ? ` <strong>${order.userName}</strong>` : ''}, gracias por tu compra.<br/>
+      Hola${order.userName ? ` <strong>${esc(order.userName)}</strong>` : ''}, gracias por tu compra.<br/>
       Recibimos tu pago y estamos preparando tu pedido.
     </p>
 
@@ -91,12 +118,13 @@ function orderConfirmationHtml(order: {
       <tr>
         <td style="padding:20px 24px;">
           <p style="margin:0 0 4px;font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:2px;">Resumen del pedido</p>
-          <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#111111;">${order.title}</p>
+          <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#111111;">${esc(order.title)}</p>
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
               <td style="font-size:13px;color:#888888;">Referencia</td>
               <td align="right" style="font-size:13px;color:#111111;font-weight:600;">#${order.external_reference.slice(-8)}</td>
             </tr>
+${shippingRows(order, false)}
             <tr>
               <td style="font-size:13px;color:#888888;padding-top:8px;">Total pagado</td>
               <td align="right" style="font-size:18px;color:#111111;font-weight:900;padding-top:8px;">
@@ -120,13 +148,7 @@ function orderConfirmationHtml(order: {
   return baseWrapper(content);
 }
 
-function newOrderAdminHtml(order: {
-  title: string;
-  amount: number;
-  external_reference: string;
-  userEmail?: string;
-  userName?: string;
-}) {
+function newOrderAdminHtml(order: OrderMailData) {
   const content = `
     <p style="margin:0 0 8px;font-size:13px;color:#E63A2E;text-transform:uppercase;letter-spacing:2px;font-weight:700;">
       Nuevo pedido
@@ -138,7 +160,7 @@ function newOrderAdminHtml(order: {
     <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F4F0;border:1px solid #E0DED8;margin-bottom:24px;">
       <tr>
         <td style="padding:20px 24px;">
-          <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#111111;">${order.title}</p>
+          <p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#111111;">${esc(order.title)}</p>
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
               <td style="font-size:13px;color:#888888;">Referencia</td>
@@ -147,9 +169,9 @@ function newOrderAdminHtml(order: {
             <tr>
               <td style="font-size:13px;color:#888888;padding-top:8px;">Cliente</td>
               <td align="right" style="font-size:13px;color:#111111;font-weight:600;padding-top:8px;">
-                ${order.userName ?? '—'} ${order.userEmail ? `(${order.userEmail})` : ''}
+                ${esc(order.userName ?? '—')} ${order.userEmail ? `(${esc(order.userEmail)})` : ''}
               </td>
-            </tr>
+            </tr>${shippingRows(order, true)}
             <tr>
               <td style="font-size:13px;color:#888888;padding-top:8px;">Total</td>
               <td align="right" style="font-size:20px;color:#111111;font-weight:900;padding-top:8px;">
@@ -198,7 +220,7 @@ function welcomeHtml(userName: string) {
 
 export async function sendOrderConfirmation(params: {
   to: string;
-  order: { title: string; amount: number; external_reference: string; userName?: string };
+  order: OrderMailData;
 }) {
   const resend = getResend();
   if (!resend) return;
@@ -216,13 +238,7 @@ export async function sendOrderConfirmation(params: {
 }
 
 export async function sendNewOrderAdmin(params: {
-  order: {
-    title: string;
-    amount: number;
-    external_reference: string;
-    userEmail?: string;
-    userName?: string;
-  };
+  order: OrderMailData;
 }) {
   if (!ADMIN) return;
   const resend = getResend();

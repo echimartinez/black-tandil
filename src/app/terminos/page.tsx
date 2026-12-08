@@ -47,8 +47,9 @@ export default function TerminosPage() {
 
       <Section title="5. Envíos">
         <p>
-          Enviamos a todo el país. El costo y el plazo estimado se informan antes de pagar. El plazo corre
-          desde que se aprueba el pago.
+          Enviamos a todo el país con una tarifa fija según la zona (Tandil, Buenos Aires y CABA, resto del
+          país). El costo y el plazo estimado los ves antes de pagar, y el plazo corre desde que se aprueba el
+          pago. También podés retirar gratis en Tandil: te escribimos para coordinar.
         </p>
       </Section>
 

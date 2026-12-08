@@ -1,20 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
-import { CheckoutResponse, CheckoutError } from "@/types";
 import { GA } from "@/components/GoogleAnalytics";
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice, totalItems, clearCart } = useCart();
-  const [loading, setLoading] = useState(false);
-  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const router = useRouter();
 
-  const handleCheckout = async () => {
+  // El pago se arma en /checkout, donde se cargan los datos de envío
+  const handleCheckout = () => {
     if (items.length === 0) return;
-    setLoading(true);
-    setCheckoutError(null);
     GA.beginCheckout(totalPrice, items.map(i => ({
       item_id: String(i.product._id ?? i.product.id),
       item_name: i.product.name,
@@ -22,31 +19,8 @@ export default function CartDrawer() {
       price: i.product.price,
       quantity: i.quantity,
     })));
-    try {
-      // Solo mandamos qué se compra; el precio lo pone el servidor desde la base
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items: items.map(i => ({
-            product: { _id: i.product._id ?? i.product.id },
-            size: i.size,
-            quantity: i.quantity,
-          })),
-        }),
-      });
-      const data: CheckoutResponse | CheckoutError = await res.json();
-      if (!res.ok || "error" in data) {
-        throw new Error("error" in data ? data.error : "Error desconocido");
-      }
-      window.location.href = (data as CheckoutResponse).init_point;
-    } catch (error: any) {
-      console.error("ERROR", error);
-      setCheckoutError(error?.message && error.message !== "Error interno del servidor."
-        ? error.message
-        : "Hubo un problema al procesar tu compra. Intentá de nuevo.");
-      setLoading(false);
-    }
+    closeCart();
+    router.push("/checkout");
   };
 
   return (
@@ -150,19 +124,15 @@ export default function CartDrawer() {
         {items.length > 0 && (
           <div className="px-4 py-4 border-t border-[#E0DED8] bg-white flex-shrink-0">
             <div className="flex justify-between items-center mb-3">
-              <span className="font-dm text-xs text-[#888]">Total</span>
+              <span className="font-dm text-xs text-[#888]">Subtotal</span>
               <span className="font-dm font-bold text-base text-[#111]">
                 ${totalPrice.toLocaleString("es-AR")}
               </span>
             </div>
-            {checkoutError && (
-              <p className="font-dm text-xs text-[#E63A2E] mb-3 leading-snug" role="alert">
-                {checkoutError}
-              </p>
-            )}
-            <button onClick={handleCheckout} disabled={loading}
+            <p className="font-dm text-[10px] text-[#888] -mt-2 mb-3">El envío lo calculás en el próximo paso. Retiro en Tandil gratis.</p>
+            <button onClick={handleCheckout}
               className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-              {loading ? "Procesando..." : "Finalizar compra"}
+              Finalizar compra
             </button>
             <button onClick={clearCart}
               className="w-full mt-2 text-[10px] font-dm text-[#AAA] hover:text-[#E63A2E] transition-colors py-1">

@@ -1,6 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatAddress } from "@/lib/shipping";
+
+// 249 412-3456 / 0249 15 412-3456 / +54 9 249... -> wa.me/5492494123456
+function waLink(phone: string) {
+  let d = phone.replace(/\D/g, "");
+  if (d.startsWith("54")) d = d.slice(2);
+  d = d.replace(/^0/, "").replace(/^9/, "");
+  if (d.length === 12) d = d.replace(/^(\d{2,4})15/, "$1"); // saca el 15 del celular
+  return `https://wa.me/549${d}`;
+}
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   approved: { label: "Pagado", color: "bg-green-50 text-green-700" },
@@ -37,7 +47,9 @@ export default function AdminOrdersPage() {
     const matchSearch = search === "" ||
       o.title?.toLowerCase().includes(search.toLowerCase()) ||
       o.external_reference?.toLowerCase().includes(search.toLowerCase()) ||
-      o.userId?.email?.toLowerCase().includes(search.toLowerCase());
+      o.userId?.email?.toLowerCase().includes(search.toLowerCase()) ||
+      o.customer?.email?.toLowerCase().includes(search.toLowerCase()) ||
+      o.customer?.name?.toLowerCase().includes(search.toLowerCase());
     const matchStatus = statusFilter === "all" || o.status === statusFilter;
     return matchSearch && matchStatus;
   });
@@ -83,7 +95,7 @@ export default function AdminOrdersPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-[#E0DED8] bg-[#F5F4F0]">
-                  {["Referencia", "Producto", "Usuario", "Monto", "Estado", "Fecha", "Acción"].map(h => (
+                  {["Referencia", "Producto", "Cliente", "Entrega", "Monto", "Estado", "Fecha", "Acción"].map(h => (
                     <th key={h} className="px-4 py-3 text-left font-dm text-xs text-[#888] uppercase tracking-wider font-semibold">
                       {h}
                     </th>
@@ -101,7 +113,25 @@ export default function AdminOrdersPage() {
                       <p className="truncate">{order.title}</p>
                     </td>
                     <td className="px-4 py-3 font-dm text-xs text-[#888]">
-                      {order.userId?.email ?? "—"}
+                      {order.customer?.name && <p className="text-[#111] font-semibold">{order.customer.name}</p>}
+                      <p>{order.customer?.email ?? order.userId?.email ?? "—"}</p>
+                      {order.customer?.phone && (
+                        <a href={waLink(order.customer.phone)}
+                          target="_blank" rel="noopener noreferrer" className="underline">{order.customer.phone}</a>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 font-dm text-xs text-[#888] max-w-[220px]">
+                      {order.shipping?.method ? (
+                        <>
+                          <p className="text-[#111] font-semibold">
+                            {order.shipping.label}{order.shippingCost ? ` · $${order.shippingCost.toLocaleString("es-AR")}` : ""}
+                          </p>
+                          {order.shipping.method === "envio" && (
+                            <p>{formatAddress(order.shipping)}</p>
+                          )}
+                          {order.shipping.notes && <p className="italic">{order.shipping.notes}</p>}
+                        </>
+                      ) : "—"}
                     </td>
                     <td className="px-4 py-3 font-dm text-sm font-bold text-[#111]">
                       ${order.amount?.toLocaleString("es-AR")}
