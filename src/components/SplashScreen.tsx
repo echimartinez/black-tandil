@@ -4,15 +4,20 @@ import { useEffect, useRef, useState } from "react";
 
 type Phase = "playing" | "exiting" | "gone";
 
-// Línea de tiempo (ms). Total: 5s.
+// Se muestra una sola vez por sesión (sessionStorage) y se saltea con un toque.
+// Antes duraba 5s en CADA carga: quien entraba desde un link de Instagram a un
+// producto esperaba 5s antes de ver nada.
+const SEEN_KEY = "black_splash_seen";
+
+// Línea de tiempo (ms). Total: 3.3s.
 //  0.15s  SOMOS aparece letra por letra
 //  0.94s  BLACK entra desde cámara (escala grande + blur) ...
 //  1.30s  ... IMPACTO: flash, ondas, chispas, shake, aberración cromática
 //  1.90s  @SOMOSBLACK.AR  ·  2.00s línea roja
-//  4.25s  salida (zoom + fade)  ·  5.00s fin
+//  2.70s  salida (zoom + fade)  ·  3.30s fin
 const IMPACT_AT = 1300;
-const EXIT_AT = 4250;
-const GONE_AT = 5000;
+const EXIT_AT = 2700;
+const GONE_AT = 3300;
 
 const SOMOS = "SOMOS".split("");
 
@@ -56,6 +61,17 @@ export default function SplashScreen() {
       phaseRef.current = p;
       setPhase(p);
     };
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // storage bloqueado: se muestra igual
+    }
+    if (seen) {
+      go("gone");
+      return;
+    }
     const t1 = setTimeout(() => go("exiting"), reduced ? 1400 : EXIT_AT);
     const t2 = setTimeout(() => go("gone"), reduced ? 1900 : GONE_AT);
     return () => {
@@ -241,6 +257,16 @@ export default function SplashScreen() {
     };
   }, []);
 
+  const skip = () => {
+    if (phaseRef.current !== "playing") return;
+    phaseRef.current = "exiting";
+    setPhase("exiting");
+    setTimeout(() => {
+      phaseRef.current = "gone";
+      setPhase("gone");
+    }, 500);
+  };
+
   if (phase === "gone") return null;
 
   const cls = [
@@ -253,7 +279,7 @@ export default function SplashScreen() {
     .join(" ");
 
   return (
-    <div className={cls} aria-hidden="true">
+    <div className={cls} aria-hidden="true" onPointerDown={skip}>
       <canvas ref={canvasRef} className="sp-canvas" />
       <div className="sp-flash" />
 

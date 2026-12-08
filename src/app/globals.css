@@ -307,3 +307,6 @@ body {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+/* Splash ya visto en esta sesión: no se pinta (ver layout.tsx) */
+.splash-seen .sp-root { display: none !important; }

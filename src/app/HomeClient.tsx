@@ -23,9 +23,9 @@ function BentoGrid({ products }: { products: Product[] }) {
   if (!hero) return null;
 
   return (
-    <div ref={ref} className="reveal px-4 mt-10">
+    <div ref={ref} className="reveal px-4 mt-10 md:max-w-6xl md:mx-auto">
       <div className="flex items-end justify-between mb-4">
-        <h2 className="font-bebas text-2xl tracking-tight text-[#111] leading-none">
+        <h2 className="font-bebas text-2xl md:text-4xl tracking-tight text-[#111] leading-none">
           DESTACADOS
         </h2>
         <button
@@ -36,8 +36,8 @@ function BentoGrid({ products }: { products: Product[] }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="col-span-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="col-span-2 md:row-span-2">
           <ProductCard product={hero} index={0} variant="bento" />
         </div>
         {rest.slice(0, 2).map((p, i) => (
@@ -55,7 +55,7 @@ function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown
   if (products.length === 0) return null;
 
   return (
-    <div ref={ref} className="reveal mt-10">
+    <div ref={ref} className="reveal mt-10 md:max-w-6xl md:mx-auto">
       <div className="flex items-end justify-between px-4 mb-4">
         <div className="flex items-baseline gap-2">
           <h2 className="font-bebas text-2xl tracking-tight text-[#111] leading-none">
@@ -118,14 +118,14 @@ export default function HomeClient() {
         />
 
         <div className="absolute inset-x-0 top-[30%] z-10 px-6 flex flex-col items-center text-center pointer-events-none">
-          <h1 className="hero-enter font-bebas text-6xl leading-[0.95] tracking-tight text-white">
+          <h1 className="hero-enter font-bebas text-6xl md:text-8xl leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
             NUEVA COLECCIÓN
           </h1>
           <p
             className="hero-enter font-dm text-sm text-white/85 mt-3 max-w-[260px]"
             style={{ animationDelay: "0.12s" }}
           >
-            Envíos a todo el país.
+            Ropa urbana desde Tandil. Envíos a todo el país.
           </p>
           <button
             onClick={() => router.push("/tienda")}
