@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Bebas_Neue } from "next/font/google";
+import { Archivo, Bebas_Neue, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
@@ -14,6 +14,13 @@ import Footer from "@/components/Footer";
 const bebas = Bebas_Neue({
   weight: "400",
   variable: "--font-bebas",
+  subsets: ["latin"],
+});
+
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: ["italic"],
   subsets: ["latin"],
 });
 
@@ -69,7 +76,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${bebas.variable} ${archivo.variable}`} suppressHydrationWarning>
+    <html lang="es" className={`${bebas.variable} ${archivo.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Antes de pintar: si el splash ya se vio en esta sesión, lo ocultamos
             para que no aparezca ni un instante al recargar o entrar a otra página. */}
@@ -79,7 +86,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F5F5F5] text-[#111] overflow-x-hidden">
+      <body className="min-h-screen flex flex-col bg-[#EFEAE2] text-[#1C1916] overflow-x-hidden">
         <GoogleAnalytics />
         <AuthProvider>
           <SplashScreen />

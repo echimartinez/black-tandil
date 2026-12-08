@@ -12,7 +12,7 @@ export default function SellerData({ dark = false }: { dark?: boolean }) {
   ].filter(([, v]) => v) as [string, string][];
   if (rows.length === 0) return null;
   return (
-    <dl className={`font-dm text-xs grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 ${dark ? "text-muted" : "text-[#444]"}`}>
+    <dl className={`font-dm text-xs grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 ${dark ? "text-muted" : "text-[#4A433C]"}`}>
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className={dark ? "text-[#666]" : "text-muted"}>{k}</dt>

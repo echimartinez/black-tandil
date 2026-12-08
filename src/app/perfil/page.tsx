@@ -92,13 +92,13 @@ function OrderCard({ order }: { order: Order }) {
   };
 
   return (
-    <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden">
+    <div className="bg-white border border-[#E3DCD1] rounded-sm overflow-hidden">
       {/* Barra de estado */}
       <div className={`h-1 w-full ${isApproved ? "bg-[#2A7D4F]" : "bg-yellow-400"}`} />
 
       {/* Carrusel de imágenes */}
       {imagesWithItems.length > 0 && (
-        <div className="relative bg-[#F5F5F5] overflow-hidden" style={{ height: 200 }}>
+        <div className="relative bg-[#EFEAE2] overflow-hidden" style={{ height: 200 }}>
           <div
             className="flex transition-transform duration-300 ease-in-out h-full"
             style={{ transform: `translateX(-${selectedImage * 100}%)` }}
@@ -118,13 +118,13 @@ function OrderCard({ order }: { order: Order }) {
           {selectedImage > 0 && (
             <button onClick={() => setSelectedImage(i => i - 1)}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/80 rounded-full flex items-center justify-center shadow-sm">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1C1916" strokeWidth="2.5"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
           )}
           {selectedImage < imagesWithItems.length - 1 && (
             <button onClick={() => setSelectedImage(i => i + 1)}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 bg-white/80 rounded-full flex items-center justify-center shadow-sm">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1C1916" strokeWidth="2.5"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           )}
           {imagesWithItems.length > 1 && (
@@ -145,7 +145,7 @@ function OrderCard({ order }: { order: Order }) {
             <p className="font-dm text-[10px] text-muted uppercase tracking-wider">
               {new Date(order.createdAt).toLocaleDateString("es-AR", { day: "2-digit", month: "long", year: "numeric" })}
             </p>
-            <p className="font-dm font-semibold text-sm text-[#111] mt-0.5 leading-tight truncate pr-2">
+            <p className="font-dm font-semibold text-sm text-[#1C1916] mt-0.5 leading-tight truncate pr-2">
               {order.title}
             </p>
           </div>
@@ -161,7 +161,7 @@ function OrderCard({ order }: { order: Order }) {
           <div className="mt-3">
             <button
               onClick={() => setExpanded(p => !p)}
-              className="flex items-center gap-1 font-dm text-xs text-muted hover:text-[#111] transition-colors"
+              className="flex items-center gap-1 font-dm text-xs text-muted hover:text-[#1C1916] transition-colors"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                 className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}>
@@ -173,19 +173,19 @@ function OrderCard({ order }: { order: Order }) {
             {expanded && (
               <div className="mt-2 space-y-2">
                 {items.map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 py-2 border-t border-[#F0F0F0] first:border-t-0">
+                  <div key={i} className="flex items-center gap-3 py-2 border-t border-[#ECE6DD] first:border-t-0">
                     {item.image && (
-                      <div className="relative w-12 h-12 flex-shrink-0 bg-[#EEEEEE] rounded-sm overflow-hidden">
+                      <div className="relative w-12 h-12 flex-shrink-0 bg-[#EAE4DA] rounded-sm overflow-hidden">
                         <Image src={item.image} alt={item.name} fill className="object-cover" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className="font-dm text-sm font-semibold text-[#111] leading-tight truncate">{item.name}</p>
+                      <p className="font-dm text-sm font-semibold text-[#1C1916] leading-tight truncate">{item.name}</p>
                       <p className="font-dm text-xs text-muted">
                         Talle {item.size} · Cant. {item.quantity}
                       </p>
                     </div>
-                    <p className="font-dm text-sm font-bold text-[#111] flex-shrink-0">
+                    <p className="font-dm text-sm font-bold text-[#1C1916] flex-shrink-0">
                       ${(item.price * item.quantity).toLocaleString("es-AR")}
                     </p>
                   </div>
@@ -196,9 +196,9 @@ function OrderCard({ order }: { order: Order }) {
         )}
 
         {/* Footer: referencia + total + botón repetir */}
-        <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#F0F0F0]">
+        <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#ECE6DD]">
           <p className="font-dm text-[10px] text-[#CCC]">#{order.external_reference.slice(-8)}</p>
-          <p className="font-dm font-bold text-base text-[#111]">
+          <p className="font-dm font-bold text-base text-[#1C1916]">
             ${order.amount.toLocaleString("es-AR")}
           </p>
         </div>
@@ -208,13 +208,13 @@ function OrderCard({ order }: { order: Order }) {
           <button
             onClick={handleRepeat}
             disabled={repeating}
-            className="mt-3 w-full border border-[#111] text-[#111] font-dm font-semibold text-xs uppercase tracking-widest py-2.5 rounded-sm hover:bg-[#111] hover:text-white transition-colors disabled:opacity-50"
+            className="mt-3 w-full border border-[#1C1916] text-[#1C1916] font-dm font-semibold text-xs uppercase tracking-widest py-2.5 rounded-sm hover:bg-[#1C1916] hover:text-white transition-colors disabled:opacity-50"
           >
             {repeating ? "Agregando..." : "Repetir pedido"}
           </button>
         )}
         {repeatMsg && (
-          <p className="font-dm text-xs text-[#E63A2E] mt-2">{repeatMsg}</p>
+          <p className="font-dm text-xs text-[#C2532B] mt-2">{repeatMsg}</p>
         )}
       </div>
     </div>
@@ -280,7 +280,7 @@ export default function PerfilPage() {
   if (status === "loading") {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-6 h-6 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -291,8 +291,8 @@ export default function PerfilPage() {
     <div className="w-full pb-12">
 
       {/* Header */}
-      <div className="bg-white border-b border-[#E5E5E5] px-4 py-5 flex items-center gap-4">
-        <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#E5E5E5] flex-shrink-0">
+      <div className="bg-white border-b border-[#E3DCD1] px-4 py-5 flex items-center gap-4">
+        <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#E3DCD1] flex-shrink-0">
           {session.user?.image ? (
             <Image src={session.user.image} alt="Avatar" fill className="object-cover" />
           ) : (
@@ -304,21 +304,21 @@ export default function PerfilPage() {
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-bebas text-2xl tracking-tight text-[#111] leading-none">{name || session.user?.name}</p>
+          <p className="font-bebas text-2xl tracking-tight text-[#1C1916] leading-none">{name || session.user?.name}</p>
           <p className="font-dm text-xs text-muted mt-0.5 truncate">{session.user?.email}</p>
         </div>
         <button onClick={() => signOut({ callbackUrl: "/" })}
-          className="font-dm text-xs text-muted hover:text-[#E63A2E] transition-colors flex-shrink-0">
+          className="font-dm text-xs text-muted hover:text-[#C2532B] transition-colors flex-shrink-0">
           Salir
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#E5E5E5] bg-white">
+      <div className="flex border-b border-[#E3DCD1] bg-white">
         {(["pedidos", "direccion", "datos"] as Tab[]).map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
             className={`flex-1 py-3 font-dm text-xs font-semibold uppercase tracking-wider transition-colors ${
-              activeTab === tab ? "text-[#111] border-b-2 border-[#111]" : "text-muted"
+              activeTab === tab ? "text-[#1C1916] border-b-2 border-[#1C1916]" : "text-muted"
             }`}>
             {tab === "pedidos" ? "Pedidos" : tab === "direccion" ? "Dirección" : "Mis datos"}
           </button>
@@ -330,7 +330,7 @@ export default function PerfilPage() {
         <div className="px-4 py-6">
           {ordersLoading ? (
             <div className="flex justify-center py-12">
-              <div className="w-5 h-5 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-12">
@@ -341,7 +341,7 @@ export default function PerfilPage() {
               <p className="font-bebas text-2xl text-[#CCC] mb-1">SIN PEDIDOS</p>
               <p className="font-dm text-sm text-muted mb-6">Todavía no realizaste ninguna compra.</p>
               <button onClick={() => router.push("/")}
-                className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">
+                className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#1C1916] text-white rounded-sm hover:bg-[#3A342E] transition-colors">
                 Ver productos
               </button>
             </div>
@@ -359,14 +359,14 @@ export default function PerfilPage() {
           {!editingAddress ? (
             <>
               {hasAddress ? (
-                <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden mb-4">
+                <div className="bg-white border border-[#E3DCD1] rounded-sm overflow-hidden mb-4">
                   {addressFields.map((field, i) => (
                     <div key={field.key}
                       className={`flex justify-between items-center px-4 py-3 ${
-                        i < addressFields.length - 1 ? "border-b border-[#F0F0F0]" : ""
+                        i < addressFields.length - 1 ? "border-b border-[#ECE6DD]" : ""
                       }`}>
                       <span className="font-dm text-xs text-muted">{field.label}</span>
-                      <span className="font-dm text-sm text-[#111] font-medium text-right max-w-[60%]">
+                      <span className="font-dm text-sm text-[#1C1916] font-medium text-right max-w-[60%]">
                         {address[field.key as keyof Address] || <span className="text-[#CCC]">—</span>}
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export default function PerfilPage() {
                 </div>
               )}
               <button onClick={() => setEditingAddress(true)}
-                className="w-full border border-[#111] text-[#111] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#111] hover:text-white transition-colors">
+                className="w-full border border-[#1C1916] text-[#1C1916] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#1C1916] hover:text-white transition-colors">
                 {hasAddress ? "Editar dirección" : "Agregar dirección"}
               </button>
             </>
@@ -389,18 +389,18 @@ export default function PerfilPage() {
                   <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">{field.label}</label>
                   <input type="text" value={address[field.key as keyof Address]}
                     onChange={e => setAddress(prev => ({ ...prev, [field.key]: e.target.value }))}
-                    className="w-full border border-[#E5E5E5] bg-white px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm transition-colors"
+                    className="w-full border border-[#E3DCD1] bg-white px-4 py-3 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors"
                   />
                 </div>
               ))}
               <div className="flex gap-2 pt-2">
                 <button onClick={() => setEditingAddress(false)}
-                  className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] transition-colors">
+                  className="flex-1 border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#1C1916] transition-colors">
                   Cancelar
                 </button>
                 <button onClick={handleSave} disabled={saving}
                   className={`flex-1 font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm transition-all ${
-                    saved ? "bg-[#2A7D4F] text-white" : "bg-[#111] text-white hover:bg-[#333]"
+                    saved ? "bg-[#2A7D4F] text-white" : "bg-[#1C1916] text-white hover:bg-[#3A342E]"
                   } disabled:opacity-50`}>
                   {saved ? "✓ Guardado" : saving ? "Guardando..." : "Guardar"}
                 </button>
@@ -415,27 +415,27 @@ export default function PerfilPage() {
         <div className="px-4 py-6">
           {!editingData ? (
             <>
-              <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden mb-4">
-                <div className="flex justify-between items-center px-4 py-3 border-b border-[#F0F0F0]">
+              <div className="bg-white border border-[#E3DCD1] rounded-sm overflow-hidden mb-4">
+                <div className="flex justify-between items-center px-4 py-3 border-b border-[#ECE6DD]">
                   <span className="font-dm text-xs text-muted">Nombre</span>
-                  <span className="font-dm text-sm text-[#111] font-medium">{name || "—"}</span>
+                  <span className="font-dm text-sm text-[#1C1916] font-medium">{name || "—"}</span>
                 </div>
                 <div className="flex justify-between items-center px-4 py-3">
                   <span className="font-dm text-xs text-muted">Email</span>
-                  <span className="font-dm text-sm text-[#111] font-medium truncate max-w-[60%] text-right">
+                  <span className="font-dm text-sm text-[#1C1916] font-medium truncate max-w-[60%] text-right">
                     {session.user?.email}
                   </span>
                 </div>
               </div>
 
               <button onClick={() => setEditingData(true)}
-                className="w-full border border-[#111] text-[#111] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#111] hover:text-white transition-colors mb-4">
+                className="w-full border border-[#1C1916] text-[#1C1916] font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#1C1916] hover:text-white transition-colors mb-4">
                 Editar datos
               </button>
 
-              <div className="border-t border-[#E5E5E5] pt-4">
+              <div className="border-t border-[#E3DCD1] pt-4">
                 <button onClick={() => signOut({ callbackUrl: "/" })}
-                  className="w-full border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#E63A2E] hover:text-[#E63A2E] transition-colors">
+                  className="w-full border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#C2532B] hover:text-[#C2532B] transition-colors">
                   Cerrar sesión
                 </button>
               </div>
@@ -445,24 +445,24 @@ export default function PerfilPage() {
               <div>
                 <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Nombre</label>
                 <input type="text" value={name} onChange={e => setName(e.target.value)}
-                  className="w-full border border-[#E5E5E5] bg-white px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm transition-colors"
+                  className="w-full border border-[#E3DCD1] bg-white px-4 py-3 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors"
                 />
               </div>
               <div>
                 <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Email</label>
                 <input type="email" value={session.user?.email ?? ""} disabled
-                  className="w-full border border-[#E5E5E5] bg-[#F5F5F5] px-4 py-3 font-dm text-sm text-muted rounded-sm cursor-not-allowed"
+                  className="w-full border border-[#E3DCD1] bg-[#EFEAE2] px-4 py-3 font-dm text-sm text-muted rounded-sm cursor-not-allowed"
                 />
                 <p className="font-dm text-[10px] text-[#AAA] mt-1">El email no se puede modificar.</p>
               </div>
               <div className="flex gap-2 pt-2">
                 <button onClick={() => setEditingData(false)}
-                  className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] transition-colors">
+                  className="flex-1 border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#1C1916] transition-colors">
                   Cancelar
                 </button>
                 <button onClick={handleSave} disabled={saving}
                   className={`flex-1 font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm transition-all ${
-                    saved ? "bg-[#2A7D4F] text-white" : "bg-[#111] text-white hover:bg-[#333]"
+                    saved ? "bg-[#2A7D4F] text-white" : "bg-[#1C1916] text-white hover:bg-[#3A342E]"
                   } disabled:opacity-50`}>
                   {saved ? "✓ Guardado" : saving ? "Guardando..." : "Guardar"}
                 </button>

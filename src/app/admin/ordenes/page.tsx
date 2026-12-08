@@ -45,7 +45,7 @@ export default function AdminOrdersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-bebas text-4xl tracking-tight text-[#111]">ÓRDENES</h1>
+        <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916]">ÓRDENES</h1>
         <p className="font-dm text-sm text-muted mt-0.5">{orders.length} órdenes en total</p>
       </div>
 
@@ -56,12 +56,12 @@ export default function AdminOrdersPage() {
           placeholder="Buscar por producto, referencia o email..."
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="flex-1 min-w-[200px] border border-[#E5E5E5] bg-white px-4 py-2.5 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm"
+          className="flex-1 min-w-[200px] border border-[#E3DCD1] bg-white px-4 py-2.5 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm"
         />
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value)}
-          className="border border-[#E5E5E5] bg-white px-4 py-2.5 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm"
+          className="border border-[#E3DCD1] bg-white px-4 py-2.5 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm"
         >
           <option value="all">Todos los estados</option>
           <option value="approved">Pagados</option>
@@ -71,10 +71,10 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* Tabla */}
-      <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden">
+      <div className="bg-white border border-[#E3DCD1] rounded-sm overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-16">
-            <div className="w-6 h-6 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : filtered.length === 0 ? (
           <p className="font-dm text-sm text-muted text-center py-16">Sin órdenes</p>
@@ -82,7 +82,7 @@ export default function AdminOrdersPage() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#E5E5E5] bg-[#F5F5F5]">
+                <tr className="border-b border-[#E3DCD1] bg-[#EFEAE2]">
                   {["Referencia", "Producto", "Usuario", "Monto", "Estado", "Fecha", "Acción"].map(h => (
                     <th key={h} className="px-4 py-3 text-left font-dm text-xs text-muted uppercase tracking-wider font-semibold">
                       {h}
@@ -93,17 +93,17 @@ export default function AdminOrdersPage() {
               <tbody>
                 {filtered.map((order, i) => (
                   <tr key={order._id}
-                    className={`border-b border-[#F0F0F0] last:border-0 hover:bg-[#FAFAFA] transition-colors ${i % 2 === 0 ? "" : "bg-[#FCFCFC]"}`}>
+                    className={`border-b border-[#ECE6DD] last:border-0 hover:bg-[#F8F5F0] transition-colors ${i % 2 === 0 ? "" : "bg-[#FAF7F2]"}`}>
                     <td className="px-4 py-3 font-dm text-xs text-muted">
                       #{order.external_reference?.slice(-8)}
                     </td>
-                    <td className="px-4 py-3 font-dm text-sm text-[#111] max-w-[200px]">
+                    <td className="px-4 py-3 font-dm text-sm text-[#1C1916] max-w-[200px]">
                       <p className="truncate">{order.title}</p>
                     </td>
                     <td className="px-4 py-3 font-dm text-xs text-muted">
                       {order.userId?.email ?? "—"}
                     </td>
-                    <td className="px-4 py-3 font-dm text-sm font-bold text-[#111]">
+                    <td className="px-4 py-3 font-dm text-sm font-bold text-[#1C1916]">
                       ${order.amount?.toLocaleString("es-AR")}
                     </td>
                     <td className="px-4 py-3">
@@ -121,7 +121,7 @@ export default function AdminOrdersPage() {
                         value={order.status}
                         disabled={updatingId === order._id}
                         onChange={e => updateStatus(order._id, e.target.value)}
-                        className="border border-[#E5E5E5] bg-white px-2 py-1.5 font-dm text-xs text-[#111] focus:outline-none focus:border-[#111] rounded-sm disabled:opacity-50"
+                        className="border border-[#E3DCD1] bg-white px-2 py-1.5 font-dm text-xs text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm disabled:opacity-50"
                       >
                         <option value="pending">Pendiente</option>
                         <option value="approved">Pagado</option>

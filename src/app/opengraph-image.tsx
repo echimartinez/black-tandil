@@ -17,13 +17,13 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0A",
+          background: "#1C1916",
           color: "#fff",
         }}
       >
         <div style={{ fontSize: 40, letterSpacing: 24, color: "rgba(255,255,255,0.8)" }}>SOMOS</div>
         <div style={{ fontSize: 220, fontWeight: 900, letterSpacing: -4, lineHeight: 1 }}>BLACK</div>
-        <div style={{ width: 120, height: 6, background: "#E63A2E", marginTop: 28 }} />
+        <div style={{ width: 120, height: 6, background: "#C2532B", marginTop: 28 }} />
         <div style={{ fontSize: 30, marginTop: 28, color: "rgba(255,255,255,0.65)", letterSpacing: 4 }}>
           Ropa urbana · Envíos a todo el país
         </div>

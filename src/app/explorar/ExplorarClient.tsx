@@ -157,7 +157,7 @@ export default function ExplorarClient({ products }: { products: Product[] }) {
         }
       `}</style>
 
-      <div className="relative mx-auto h-full w-full max-w-[480px] overflow-hidden bg-[#111]">
+      <div className="relative mx-auto h-full w-full max-w-[480px] overflow-hidden bg-[#1C1916]">
         {/* Barra superior fija */}
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-4 pb-6 pt-[max(14px,env(safe-area-inset-top))] bg-gradient-to-b from-black/60 to-transparent">
           <button
@@ -191,7 +191,7 @@ export default function ExplorarClient({ products }: { products: Product[] }) {
               <path d="M16 10a4 4 0 01-8 0" />
             </svg>
             {totalItems > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E63A2E] px-1 font-dm text-[9px] font-bold text-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2532B] px-1 font-dm text-[9px] font-bold text-white">
                 {totalItems > 9 ? "9+" : totalItems}
               </span>
             )}
@@ -223,7 +223,7 @@ export default function ExplorarClient({ products }: { products: Product[] }) {
                 <section
                   key={id || i}
                   data-index={i}
-                  className={`relative h-[100dvh] snap-start snap-always overflow-hidden bg-[#111] ${isActive ? "ex-active" : ""}`}
+                  className={`relative h-[100dvh] snap-start snap-always overflow-hidden bg-[#1C1916] ${isActive ? "ex-active" : ""}`}
                 >
                   <SlideImages product={p} priority={i < 2} />
 
@@ -234,7 +234,7 @@ export default function ExplorarClient({ products }: { products: Product[] }) {
                   <div className="ex-info absolute inset-x-0 bottom-0 z-20 px-4 pb-[max(20px,env(safe-area-inset-bottom))]">
                     <div className="flex items-center gap-2">
                       {p.isNew && (
-                        <span className="rounded-sm bg-[#E63A2E] px-1.5 py-0.5 font-dm text-[9px] font-bold uppercase tracking-widest text-white">
+                        <span className="rounded-sm bg-[#C2532B] px-1.5 py-0.5 font-dm text-[9px] font-bold uppercase tracking-widest text-white">
                           Nuevo
                         </span>
                       )}
