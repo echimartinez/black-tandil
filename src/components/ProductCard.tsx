@@ -57,7 +57,7 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
       href={`/producto/${product._id ?? product.id}`}
       className={`group block text-left ${variant === "scroll" ? "flex-shrink-0 w-40" : "w-full"}`}
     >
-      <div className={`relative w-full overflow-hidden bg-surface ${variant === "bento" ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5]"}`}>
+      <div className={`relative w-full overflow-hidden bg-surface rounded-xl ${variant === "bento" ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/5]"}`}>
         {morph ? (
           <ViewTransition name={`product-image-${product._id ?? product.id}`}>
             {image}
@@ -78,8 +78,8 @@ export default function ProductCard({ product, index = 0, variant = "grid", morp
 
         {/* Etiqueta: una sola, rectangular y chica */}
         {(discount || product.isNew || sinStock) && (
-          <span className={`absolute top-2.5 left-2.5 font-dm text-[10px] font-semibold uppercase tracking-[0.08em] px-1.5 py-0.5 ${
-            sinStock ? "bg-white text-muted" : discount ? "bg-accent text-white" : "bg-white text-foreground"
+          <span className={`absolute top-2.5 left-2.5 font-dm text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full ${
+            sinStock ? "bg-background text-muted" : discount ? "bg-accent text-white" : "bg-background text-foreground"
           }`}>
             {sinStock ? "Sin stock" : discount ? `-${discount}%` : "Nuevo"}
           </span>

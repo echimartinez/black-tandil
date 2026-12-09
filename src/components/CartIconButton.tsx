@@ -13,7 +13,7 @@ export default function CartIconButton() {
         <path d="M16 10a4 4 0 01-8 0"/>
       </svg>
       {totalItems > 0 && (
-        <span className="absolute -top-1.5 -right-1.5 bg-[#E63A2E] text-white text-[9px] font-dm font-bold w-4 h-4 rounded-full flex items-center justify-center">
+        <span className="absolute -top-1.5 -right-1.5 bg-[#C2532B] text-white text-[9px] font-dm font-bold w-4 h-4 rounded-full flex items-center justify-center">
           {totalItems > 9 ? "9+" : totalItems}
         </span>
       )}

@@ -50,7 +50,7 @@ function SearchResults() {
       {/* Campo de búsqueda */}
       <form
         onSubmit={e => { e.preventDefault(); inputRef.current?.blur(); }}
-        className="px-4 py-3 border-b border-[#E5E5E5] bg-white"
+        className="px-4 py-3 border-b border-[#E3DCD1] bg-white"
         role="search"
       >
         <div className="relative">
@@ -65,14 +65,14 @@ function SearchResults() {
             placeholder="Buscá remeras, buzos, camisacos..."
             aria-label="Buscar productos"
             enterKeyHint="search"
-            className="w-full pl-9 pr-9 py-3 [&::-webkit-search-cancel-button]:appearance-none border border-[#E5E5E5] rounded-sm bg-[#F5F5F5] font-dm text-sm text-[#111] placeholder-[#AAA] focus:outline-none focus:border-[#111] focus:bg-white transition-colors"
+            className="w-full pl-9 pr-9 py-3 [&::-webkit-search-cancel-button]:appearance-none border border-[#E3DCD1] rounded-sm bg-[#EFEAE2] font-dm text-sm text-[#1C1916] placeholder-[#AAA] focus:outline-none focus:border-[#1C1916] focus:bg-white transition-colors"
           />
           {input && (
             <button
               type="button"
               onClick={() => { setInput(""); inputRef.current?.focus(); }}
               aria-label="Borrar búsqueda"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-[#111]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-[#1C1916]"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
@@ -81,14 +81,14 @@ function SearchResults() {
       </form>
 
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E5E5E5] mt-[1px]">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-[#E3DCD1] mt-[1px]">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="bg-[#F5F5F5] animate-pulse">
-              <div className="aspect-square bg-[#EEEEEE]" />
+            <div key={i} className="bg-[#EFEAE2] animate-pulse">
+              <div className="aspect-square bg-[#EAE4DA]" />
               <div className="p-3 space-y-2">
-                <div className="h-2 bg-[#E5E5E5] rounded w-1/3" />
-                <div className="h-3 bg-[#E5E5E5] rounded w-3/4" />
-                <div className="h-3 bg-[#E5E5E5] rounded w-1/4 mt-2" />
+                <div className="h-2 bg-[#E3DCD1] rounded w-1/3" />
+                <div className="h-3 bg-[#E3DCD1] rounded w-3/4" />
+                <div className="h-3 bg-[#E3DCD1] rounded w-1/4 mt-2" />
               </div>
             </div>
           ))}

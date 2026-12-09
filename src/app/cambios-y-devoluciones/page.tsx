@@ -33,7 +33,7 @@ export default function CambiosPage() {
         </p>
         <p>
           Lo pedís desde el{" "}
-          <Link href="/arrepentimiento" className="underline font-semibold text-[#111]">Botón de arrepentimiento</Link>,
+          <Link href="/arrepentimiento" className="underline font-semibold text-[#1C1916]">Botón de arrepentimiento</Link>,
           sin registrarte. Te mandamos un código de solicitud en el momento (y siempre dentro de las 24 h)
           y te devolvemos el dinero por el mismo medio de pago cuando recibimos el producto.
         </p>

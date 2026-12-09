@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  /* Sistema BLACK 2026 — blanco limpio, negro tinta, gris neutro y un rojo
-     que se usa poco (ofertas y alertas). */
-  --background: #FFFFFF;
-  --foreground: #0A0A0A;
-  --muted: #6B6B6B;
-  --line: #E5E5E5;
-  --surface: #F5F5F5;
-  --accent: #E63A2E;
+  /* Sistema BLACK — cálido: fondo hueso, negro tierra, arena y terracota
+     (el óxido del camisaco a cuadros) para ofertas, alertas y detalles. */
+  --background: #F7F3EC;
+  --foreground: #1C1916;
+  --muted: #6B635A;
+  --line: #E3DCD1;
+  --surface: #EAE4DA;
+  --accent: #C2532B;
 }
 
 @theme inline {
@@ -20,6 +20,7 @@
   --color-accent: var(--accent);
   --font-bebas: var(--font-bebas);
   --font-archivo: var(--font-archivo);
+  --font-serif: var(--font-serif);
 }
 
 body {
@@ -41,6 +42,15 @@ body {
   font-stretch: 68%;
   font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Acento: serif itálica para una palabra o frase con onda */
+.font-serif-it {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
   letter-spacing: -0.01em;
 }
 
@@ -169,7 +179,7 @@ body {
 .scroll-progress-bar {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #E63A2E, #111111);
+  background: linear-gradient(90deg, #C2532B, #1C1916);
   transform-origin: left;
   transform: scaleX(0);
 }
@@ -192,7 +202,7 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  background: #111111;
+  background: #1C1916;
   color: #fff;
   display: flex;
   align-items: center;
@@ -209,7 +219,7 @@ body {
   pointer-events: auto;
 }
 .back-to-top:hover {
-  background: #E63A2E;
+  background: #C2532B;
 }
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: opacity 0.2s ease; }
@@ -227,8 +237,8 @@ body {
   z-index: 30; /* debajo de los overlays de los drawers (z-40/z-50) */
   display: flex;
   align-items: stretch;
-  background: #fff;
-  border-top: 1px solid #E5E5E5;
+  background: rgba(247,243,236,0.96);
+  border-top: 1px solid #E3DCD1;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .bottom-nav-item {
@@ -239,8 +249,8 @@ body {
   justify-content: center;
   gap: 2px;
   padding: 8px 4px 7px;
-  color: #999;
-  font-family: var(--font-dm);
+  color: #8A8177;
+  font-family: var(--font-archivo);
   font-size: 10px;
   letter-spacing: 0.02em;
   transition: color 0.2s ease;
@@ -248,10 +258,10 @@ body {
   border: none;
 }
 .bottom-nav-item-active {
-  color: #111;
+  color: #1C1916;
 }
 .bottom-nav-item-active svg {
-  color: #E63A2E;
+  color: #C2532B;
 }
 .bottom-nav-cart-icon {
   position: relative;
@@ -261,7 +271,7 @@ body {
   position: absolute;
   top: -6px;
   right: -8px;
-  background: #E63A2E;
+  background: #C2532B;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
@@ -295,3 +305,8 @@ body {
 
 /* Splash ya visto en esta sesión: no se pinta (ver layout.tsx) */
 .splash-seen .sp-root { display: none !important; }
+
+/* Banda que corre en la home */
+.marquee { width: max-content; animation: marquee 28s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

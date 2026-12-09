@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { Product } from "@/types";
 import ProductCard from "@/components/ProductCard";
 import HeroCarousel from "@/components/HeroCarousel";
@@ -61,13 +63,13 @@ function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown
           <h2 className="font-bebas text-4xl md:text-6xl text-foreground leading-[0.9]">
             Sale
           </h2>
-          <span className="font-dm text-[10px] text-[#E63A2E] uppercase tracking-[0.2em] font-semibold">
+          <span className="font-dm text-[10px] text-[#C2532B] uppercase tracking-[0.2em] font-semibold">
             Ofertas
           </span>
         </div>
         <button
           onClick={() => router.push("/categoria/sale")}
-          className="font-dm text-[11px] text-muted hover:text-[#111] transition-colors underline underline-offset-4"
+          className="font-dm text-[11px] text-muted hover:text-[#1C1916] transition-colors underline underline-offset-4"
         >
           Ver todo
         </button>
@@ -84,6 +86,39 @@ function SaleRow({ products, alreadyShown }: { products: Product[]; alreadyShown
         ))}
       </div>
     </div>
+  );
+}
+
+// Sección de marca: quiénes somos, en la voz de BLACK, con foto y link a IG
+function BrandStory() {
+  const ref = useReveal<HTMLDivElement>();
+  return (
+    <section ref={ref} className="reveal mt-16 md:mt-24 px-3 md:px-8 md:max-w-7xl md:mx-auto">
+      <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-center bg-surface rounded-2xl overflow-hidden">
+        <div className="relative aspect-[4/5] md:aspect-auto md:h-full md:min-h-[520px]">
+          <Image src="/camisacos.png" alt="Camisacos BLACK" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="px-5 pb-8 md:p-12">
+          <p className="font-dm text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">Somos BLACK</p>
+          <h2 className="font-bebas text-5xl md:text-7xl leading-[0.9] text-foreground mt-3">
+            Nacida en la <span className="font-serif-it text-[3.4rem] md:text-[5rem]">sierra,</span><br />pensada para la calle
+          </h2>
+          <p className="font-dm text-base text-muted mt-5 max-w-md leading-relaxed">
+            Arrancamos en Tandil con una idea simple: ropa urbana cómoda, con onda y lista para el frío de la sierra.
+            Prendas que usás todos los días y van con todo.
+          </p>
+          <div className="flex flex-wrap gap-3 mt-7">
+            <Link href="/tienda" className="inline-flex items-center gap-2 bg-foreground text-background font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-6 rounded-full hover:bg-accent transition-colors">
+              Ver la tienda <span aria-hidden="true">→</span>
+            </Link>
+            <a href="https://instagram.com/somosblack.ar" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-foreground text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-6 rounded-full hover:bg-foreground hover:text-background transition-colors">
+              @somosblack.ar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -106,23 +141,23 @@ export default function HomeClient() {
 
       {/* Hero editorial: foto a sangre, texto abajo a la izquierda sobre un
           degradé suave. Así lo hacen las marcas de calle hoy. */}
-      <section className="relative w-full h-[78svh] min-h-[480px] max-h-[820px] bg-[#0A0A0A] overflow-hidden">
+      <section className="relative w-full h-[78svh] min-h-[480px] max-h-[820px] bg-[#1C1916] overflow-hidden">
         <HeroCarousel intervalMs={5000} />
-        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-[#1C1916]/80 via-[#1C1916]/15 to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 z-10 px-5 md:px-10 pb-10 md:pb-14 md:max-w-6xl md:mx-auto pointer-events-none">
           <p className="hero-enter font-dm text-[11px] uppercase tracking-[0.2em] text-white/80">
             Streetwear · Tandil
           </p>
           <h1 className="hero-enter font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2" style={{ animationDelay: "0.08s" }}>
-            Nueva<br />colección
+            Nueva<br /><span className="font-serif-it text-[17vw] md:text-[10rem] leading-[0.8]">colección</span>
           </h1>
           <p className="hero-enter font-dm text-sm md:text-base text-white/85 mt-4 max-w-sm" style={{ animationDelay: "0.16s" }}>
             Ropa urbana desde Tandil. Envíos a todo el país.
           </p>
           <button
             onClick={() => router.push("/tienda")}
-            className="hero-enter pointer-events-auto mt-6 inline-flex items-center gap-3 bg-white text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 hover:bg-white/90 transition-colors"
+            className="hero-enter pointer-events-auto mt-6 inline-flex items-center gap-3 bg-background text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 rounded-full hover:bg-accent hover:text-white transition-colors"
             style={{ animationDelay: "0.24s" }}
           >
             Ver la tienda
@@ -131,9 +166,22 @@ export default function HomeClient() {
         </div>
       </section>
 
+      {/* Banda que corre: le da ritmo y tono de marca */}
+      <div className="bg-accent text-white overflow-hidden py-2.5" aria-hidden="true">
+        <div className="marquee flex whitespace-nowrap font-dm text-[11px] font-semibold uppercase tracking-[0.18em]">
+          {[0, 1].map(k => (
+            <span key={k} className="flex shrink-0 gap-8 pr-8">
+              {["Ropa urbana desde Tandil", "Pagás con Mercado Pago", "Cambios de talle", "@somosblack.ar", "Va con todo"].map(t => (
+                <span key={t} className="flex items-center gap-8">{t}<span>✦</span></span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {loading ? (
         <div className="px-4 mt-10 space-y-4">
-          <div className="h-6 bg-[#E5E5E5] rounded w-32 animate-pulse" />
+          <div className="h-6 bg-[#E3DCD1] rounded w-32 animate-pulse" />
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2 aspect-[4/5] bg-surface animate-pulse" />
             <div className="aspect-[4/5] bg-surface animate-pulse" />
@@ -148,6 +196,8 @@ export default function HomeClient() {
             products={data?.sale ?? []}
             alreadyShown={new Set(featured.slice(0, 3).map(p => String(p._id ?? p.id)))}
           />
+
+          <BrandStory />
 
           {/* Mensaje si no hay nada cargado todavía */}
           {data && data.newest.length === 0 && data.sale.length === 0 && data.featured.length === 0 && (

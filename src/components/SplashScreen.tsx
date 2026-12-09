@@ -39,7 +39,7 @@ interface Spark {
   width: number;
 }
 
-const SPARK_COLORS = ["#ffffff", "#ffffff", "#ffffff", "#ff4a3a", "#E63A2E", "#ff8a2a"];
+const SPARK_COLORS = ["#ffffff", "#ffffff", "#ffffff", "#ff4a3a", "#C2532B", "#ff8a2a"];
 
 export default function SplashScreen() {
   const [phase, setPhase] = useState<Phase>("playing");
@@ -370,12 +370,12 @@ export default function SplashScreen() {
         .sp-impact .sp-ring-b{animation:spRing 1.1s .08s cubic-bezier(.1,.6,.3,1) both}
 
         .sp-sub{
-          margin-top:18px;font-family:var(--font-dm),system-ui,sans-serif;font-weight:600;
+          margin-top:18px;font-family:var(--font-archivo),system-ui,sans-serif;font-weight:600;
           font-size:12px;letter-spacing:.5em;padding-left:.5em;color:rgba(255,255,255,.75);
           animation:spFade .7s 1.9s both;
         }
         .sp-line{
-          margin-top:14px;height:2px;width:64px;background:#E63A2E;transform-origin:50% 50%;
+          margin-top:14px;height:2px;width:64px;background:#C2532B;transform-origin:50% 50%;
           animation:spLine .6s 2s cubic-bezier(.2,.8,.2,1) both;
         }
 
@@ -392,7 +392,7 @@ export default function SplashScreen() {
           100%{opacity:1;transform:scale(1);filter:none}
         }
         @keyframes spGlow{
-          0%{text-shadow:0 0 6px #fff,0 0 30px #ff3a2a,0 0 80px #E63A2E}
+          0%{text-shadow:0 0 6px #fff,0 0 30px #ff3a2a,0 0 80px #C2532B}
           100%{text-shadow:0 0 0 rgba(230,58,46,0),0 0 24px rgba(230,58,46,.35),0 0 60px rgba(230,58,46,.2)}
         }
         @keyframes spFlash{0%{opacity:1}100%{opacity:0}}
