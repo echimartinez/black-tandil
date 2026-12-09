@@ -35,16 +35,16 @@ export default function CartDrawer() {
 
       {/* Drawer — mismo ancho que NavDrawer pero desde la derecha */}
       <div role="dialog" aria-modal="true" aria-label="Carrito"
-        className={`fixed top-0 right-0 h-full w-[86%] max-w-[420px] bg-white z-50 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-[86%] max-w-[420px] bg-background z-50 flex flex-col shadow-2xl transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Header — fondo negro igual al NavDrawer */}
-        <div className="bg-[#111] px-5 py-5 border-b border-[#222] flex items-center justify-between flex-shrink-0">
+        <div className="bg-[#1C1916] px-5 py-5 border-b border-[#222] flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2">
             <span className="font-bebas text-2xl tracking-tight text-white leading-none">CARRITO</span>
             {totalItems > 0 && (
-              <span className="bg-[#E63A2E] text-white text-[9px] font-dm font-bold w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0">
+              <span className="bg-[#C2532B] text-white text-[9px] font-dm font-bold w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0">
                 {totalItems > 9 ? "9+" : totalItems}
               </span>
             )}
@@ -75,32 +75,32 @@ export default function CartDrawer() {
                 const atMax = item.quantity >= maxQty;
                 return (
                 <div key={`${item.product._id ?? item.product.id}-${item.size}`}
-                  className="flex gap-2.5 pb-4 border-b border-[#F0F0F0] last:border-0">
-                  <div className="relative w-16 h-16 bg-[#EEEEEE] rounded-sm overflow-hidden flex-shrink-0">
+                  className="flex gap-2.5 pb-4 border-b border-[#ECE6DD] last:border-0">
+                  <div className="relative w-16 h-16 bg-[#EAE4DA] rounded-sm overflow-hidden flex-shrink-0">
                     <Image src={item.product.image} alt={item.product.name} fill sizes="64px" className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-dm font-semibold text-xs text-[#111] leading-tight truncate">{item.product.name}</p>
+                    <p className="font-dm font-semibold text-xs text-[#1C1916] leading-tight truncate">{item.product.name}</p>
                     <p className="font-dm text-[10px] text-muted mt-0.5">Talle: {item.size}</p>
-                    <p className="font-dm font-bold text-xs text-[#111] mt-1">
+                    <p className="font-dm font-bold text-xs text-[#1C1916] mt-1">
                       ${(item.product.price * item.quantity).toLocaleString("es-AR")}
                     </p>
                     <div className="flex items-center gap-1.5 mt-2">
                       <button onClick={() => updateQuantity((item.product._id ?? item.product.id)!, item.size, item.quantity - 1)}
                         aria-label={`Restar una unidad de ${item.product.name}`}
-                        className="w-8 h-8 border border-[#E5E5E5] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F5F5] transition-colors text-xs font-bold">
+                        className="w-8 h-8 border border-[#E3DCD1] rounded-sm flex items-center justify-center text-[#1C1916] hover:bg-[#EFEAE2] transition-colors text-xs font-bold">
                         −
                       </button>
                       <span className="font-dm text-xs w-5 text-center" aria-live="polite">{item.quantity}</span>
                       <button onClick={() => updateQuantity((item.product._id ?? item.product.id)!, item.size, item.quantity + 1)}
                         disabled={atMax}
                         aria-label={`Sumar una unidad de ${item.product.name}`}
-                        className="w-8 h-8 border border-[#E5E5E5] rounded-sm flex items-center justify-center text-[#111] hover:bg-[#F5F5F5] transition-colors text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed">
+                        className="w-8 h-8 border border-[#E3DCD1] rounded-sm flex items-center justify-center text-[#1C1916] hover:bg-[#EFEAE2] transition-colors text-xs font-bold disabled:opacity-30 disabled:cursor-not-allowed">
                         +
                       </button>
                       <button onClick={() => removeItem((item.product._id ?? item.product.id)!, item.size)}
                         aria-label={`Quitar ${item.product.name} del carrito`}
-                        className="ml-auto p-2 text-[#AAA] hover:text-[#E63A2E] transition-colors">
+                        className="ml-auto p-2 text-[#AAA] hover:text-[#C2532B] transition-colors">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <polyline points="3 6 5 6 21 6"/>
                           <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
@@ -110,7 +110,7 @@ export default function CartDrawer() {
                       </button>
                     </div>
                     {atMax && maxQty < 99 && (
-                      <p className="font-dm text-[10px] text-[#E63A2E] mt-1">No hay más stock de este talle</p>
+                      <p className="font-dm text-[10px] text-[#C2532B] mt-1">No hay más stock de este talle</p>
                     )}
                   </div>
                 </div>
@@ -122,20 +122,20 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="px-4 py-4 border-t border-[#E5E5E5] bg-white flex-shrink-0">
+          <div className="px-4 py-4 border-t border-[#E3DCD1] bg-background flex-shrink-0">
             <div className="flex justify-between items-center mb-3">
               <span className="font-dm text-xs text-muted">Subtotal</span>
-              <span className="font-dm font-bold text-base text-[#111]">
+              <span className="font-dm font-bold text-base text-[#1C1916]">
                 ${totalPrice.toLocaleString("es-AR")}
               </span>
             </div>
             <p className="font-dm text-[10px] text-muted -mt-2 mb-3">El envío lo calculás en el próximo paso. Retiro en Tandil gratis.</p>
             <button onClick={handleCheckout}
-              className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
               Finalizar compra
             </button>
             <button onClick={clearCart}
-              className="w-full mt-2 text-[10px] font-dm text-[#AAA] hover:text-[#E63A2E] transition-colors py-1">
+              className="w-full mt-2 text-[10px] font-dm text-[#AAA] hover:text-[#C2532B] transition-colors py-1">
               Vaciar carrito
             </button>
           </div>

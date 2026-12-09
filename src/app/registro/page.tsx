@@ -55,10 +55,10 @@ export default function RegistroPage() {
     <div className="w-full min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
 
-        <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-1">CREAR CUENTA</h1>
+        <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916] mb-1">CREAR CUENTA</h1>
         <p className="font-dm text-sm text-muted mb-8">
           ¿Ya tenés cuenta?{" "}
-          <Link href="/login" className="text-[#111] font-semibold underline">
+          <Link href="/login" className="text-[#1C1916] font-semibold underline">
             Iniciá sesión
           </Link>
         </p>
@@ -67,7 +67,7 @@ export default function RegistroPage() {
         <button
           onClick={handleGoogle}
           disabled={googleLoading}
-          className="w-full flex items-center justify-center gap-3 border border-[#E5E5E5] bg-white py-3.5 rounded-sm font-dm text-sm font-medium text-[#111] hover:bg-[#F5F5F5] transition-colors disabled:opacity-50 mb-5"
+          className="w-full flex items-center justify-center gap-3 border border-[#E3DCD1] bg-white py-3.5 rounded-sm font-dm text-sm font-medium text-[#1C1916] hover:bg-[#EFEAE2] transition-colors disabled:opacity-50 mb-5"
         >
           <svg width="18" height="18" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -79,9 +79,9 @@ export default function RegistroPage() {
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className="flex-1 h-px bg-[#E5E5E5]" />
+          <div className="flex-1 h-px bg-[#E3DCD1]" />
           <span className="font-dm text-xs text-muted">o</span>
-          <div className="flex-1 h-px bg-[#E5E5E5]" />
+          <div className="flex-1 h-px bg-[#E3DCD1]" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -94,7 +94,7 @@ export default function RegistroPage() {
               onChange={handleChange}
               required
               placeholder="Tu nombre"
-              className="w-full border border-[#E5E5E5] bg-white px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors"
+              className="w-full border border-[#E3DCD1] bg-white px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors"
             />
           </div>
 
@@ -107,7 +107,7 @@ export default function RegistroPage() {
               onChange={handleChange}
               required
               placeholder="tu@email.com"
-              className="w-full border border-[#E5E5E5] bg-white px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors"
+              className="w-full border border-[#E3DCD1] bg-white px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors"
             />
           </div>
 
@@ -120,16 +120,16 @@ export default function RegistroPage() {
               onChange={handleChange}
               required
               placeholder="Mínimo 6 caracteres"
-              className="w-full border border-[#E5E5E5] bg-white px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm transition-colors"
+              className="w-full border border-[#E3DCD1] bg-white px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors"
             />
           </div>
 
-          {error && <p className="font-dm text-xs text-[#E63A2E]">{error}</p>}
+          {error && <p className="font-dm text-xs text-[#C2532B]">{error}</p>}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
           >
             {loading ? "Creando cuenta..." : "Crear cuenta"}
           </button>

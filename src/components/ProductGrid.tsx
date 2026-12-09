@@ -182,11 +182,11 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           </button>
 
           {sortOpen && (
-            <div className="absolute top-full right-0 mt-1 bg-white border border-[#E5E5E5] rounded-sm shadow-lg min-w-[160px] z-30 overflow-hidden">
+            <div className="absolute top-full right-0 mt-1 bg-white border border-[#E3DCD1] rounded-sm shadow-lg min-w-[160px] z-30 overflow-hidden">
               {(["nuevo", "precio-asc", "precio-desc"] as SortOption[]).map(opt => (
                 <button key={opt} onClick={() => { setSort(opt); setSortOpen(false); }}
                   className={`w-full text-left px-4 py-2.5 font-dm text-xs transition-colors ${
-                    sort === opt ? "bg-[#111] text-white" : "text-[#111] hover:bg-[#F5F5F5]"
+                    sort === opt ? "bg-[#1C1916] text-white" : "text-[#1C1916] hover:bg-[#EFEAE2]"
                   }`}>
                   {SORT_LABELS[opt]}
                 </button>
@@ -203,7 +203,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           </svg>
           <span>Filtrar</span>
           {activeFilterCount > 0 && (
-            <span className="bg-[#111] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="bg-[#1C1916] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
               {activeFilterCount}
             </span>
           )}
@@ -212,24 +212,24 @@ export default function ProductGrid({ productList }: ProductGridProps) {
 
       {/* Chips de filtros activos */}
       {activeFilterCount > 0 && (
-        <div className="px-4 py-2 flex gap-2 overflow-x-auto scrollbar-none bg-[#F5F5F5] border-b border-[#E5E5E5]">
+        <div className="px-4 py-2 flex gap-2 overflow-x-auto scrollbar-none bg-[#EFEAE2] border-b border-[#E3DCD1]">
           {filters.sizes.map(s => (
             <button key={s} onClick={() => setFilters(prev => ({ ...prev, sizes: prev.sizes.filter(x => x !== s) }))}
-              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold uppercase px-2.5 py-1 bg-[#111] text-white rounded-full">
+              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold uppercase px-2.5 py-1 bg-[#1C1916] text-white rounded-full">
               Talle {s}
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           ))}
           {(filters.priceMin !== null || filters.priceMax !== null) && (
             <button onClick={() => setFilters(prev => ({ ...prev, priceMin: null, priceMax: null }))}
-              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold px-2.5 py-1 bg-[#111] text-white rounded-full">
+              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold px-2.5 py-1 bg-[#1C1916] text-white rounded-full">
               ${filters.priceMin?.toLocaleString("es-AR") ?? "0"} – ${filters.priceMax?.toLocaleString("es-AR") ?? "∞"}
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           )}
           {filters.soloConStock && (
             <button onClick={() => setFilters(prev => ({ ...prev, soloConStock: false }))}
-              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold px-2.5 py-1 bg-[#111] text-white rounded-full">
+              className="flex-shrink-0 flex items-center gap-1 font-dm text-[10px] font-semibold px-2.5 py-1 bg-[#1C1916] text-white rounded-full">
               Con stock
               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
@@ -249,7 +249,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           <p className="font-bebas text-3xl text-[#CCC] mb-2">SIN RESULTADOS</p>
           <p className="font-dm text-sm text-muted mb-6">Probá con otros filtros.</p>
           <button onClick={clearFilters}
-            className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">
+            className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#1C1916] text-white rounded-sm hover:bg-[#3A342E] transition-colors">
             Limpiar filtros
           </button>
         </div>
@@ -276,12 +276,12 @@ export default function ProductGrid({ productList }: ProductGridProps) {
         style={{ maxHeight: "85vh", overflowY: "auto" }}
       >
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 bg-[#E5E5E5] rounded-full" />
+          <div className="w-10 h-1 bg-[#E3DCD1] rounded-full" />
         </div>
 
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5]">
-          <h2 className="font-bebas text-2xl tracking-tight text-[#111]">FILTRAR</h2>
-          <button onClick={() => setFilterOpen(false)} className="p-1 text-muted hover:text-[#111]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E3DCD1]">
+          <h2 className="font-bebas text-2xl tracking-tight text-[#1C1916]">FILTRAR</h2>
+          <button onClick={() => setFilterOpen(false)} className="p-1 text-muted hover:text-[#1C1916]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
@@ -301,9 +301,9 @@ export default function ProductGrid({ productList }: ProductGridProps) {
                 return (
                   <button key={size} onClick={() => !noStock && toggleTempSize(size)} disabled={noStock}
                     className={`relative font-dm text-sm font-semibold px-4 py-2 border rounded-sm transition-all ${
-                      selected ? "bg-[#111] text-white border-[#111]"
-                      : noStock ? "border-[#EBEBEB] text-[#CCC] cursor-not-allowed"
-                      : "border-[#E5E5E5] text-[#111] hover:border-[#111]"
+                      selected ? "bg-[#1C1916] text-white border-[#1C1916]"
+                      : noStock ? "border-[#E7E0D6] text-[#CCC] cursor-not-allowed"
+                      : "border-[#E3DCD1] text-[#1C1916] hover:border-[#1C1916]"
                     }`}>
                     {size}
                   </button>
@@ -331,7 +331,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
                         ...prev,
                         [field.key]: e.target.value === "" ? null : Number(e.target.value),
                       }))}
-                      className="w-full pl-6 pr-3 py-2.5 border border-[#E5E5E5] rounded-sm font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] transition-colors"
+                      className="w-full pl-6 pr-3 py-2.5 border border-[#E3DCD1] rounded-sm font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] transition-colors"
                     />
                   </div>
                 </div>
@@ -343,10 +343,10 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           <button onClick={() => setTempFilters(prev => ({ ...prev, soloConStock: !prev.soloConStock }))}
             className="flex items-center justify-between w-full">
             <div>
-              <p className="font-dm text-sm font-semibold text-[#111] text-left">Solo con stock disponible</p>
+              <p className="font-dm text-sm font-semibold text-[#1C1916] text-left">Solo con stock disponible</p>
               <p className="font-dm text-[10px] text-muted text-left mt-0.5">Oculta productos sin unidades</p>
             </div>
-            <div className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ml-4 ${tempFilters.soloConStock ? "bg-[#111]" : "bg-[#E5E5E5]"}`}>
+            <div className={`relative w-11 h-6 rounded-full transition-colors flex-shrink-0 ml-4 ${tempFilters.soloConStock ? "bg-[#1C1916]" : "bg-[#E3DCD1]"}`}>
               <div className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200 ${tempFilters.soloConStock ? "translate-x-5" : "translate-x-0.5"}`} />
             </div>
           </button>
@@ -354,13 +354,13 @@ export default function ProductGrid({ productList }: ProductGridProps) {
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 bg-white border-t border-[#E5E5E5] px-4 py-3 flex gap-2">
+        <div className="sticky bottom-0 bg-white border-t border-[#E3DCD1] px-4 py-3 flex gap-2">
           <button onClick={clearFilters}
-            className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors">
+            className="flex-1 border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#1C1916] hover:text-[#1C1916] transition-colors">
             Limpiar
           </button>
           <button onClick={applyFilters}
-            className="flex-[2] bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#333] transition-colors">
+            className="flex-[2] bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#3A342E] transition-colors">
             Ver {previewCount} productos
           </button>
         </div>

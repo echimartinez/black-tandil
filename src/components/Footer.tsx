@@ -11,10 +11,10 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111] text-white mt-12 pb-20 md:pb-0">
+    <footer className="bg-[#1C1916] text-white mt-12 pb-20 md:pb-0">
       <div className="w-full max-w-6xl mx-auto px-4 py-8">
         <p className="font-logo text-3xl mb-1">SOMOSBLACK.AR</p>
-        <p className="font-dm text-xs text-muted tracking-wide">
+        <p className="font-dm text-xs text-white/60 tracking-wide">
           Ropa urbana de Tandil · Envíos a todo el país ·{" "}
           <a href="https://instagram.com/somosblack.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
             @somosblack.ar
@@ -23,7 +23,7 @@ export default function Footer() {
 
         <Link
           href="/arrepentimiento"
-          className="mt-6 inline-flex items-center justify-center border border-white text-white font-dm font-bold text-[11px] uppercase tracking-widest px-5 py-3 rounded-sm hover:bg-white hover:text-[#111] transition-colors"
+          className="mt-6 inline-flex items-center justify-center border border-white text-white font-dm font-bold text-[11px] uppercase tracking-widest px-5 py-3 rounded-sm hover:bg-white hover:text-[#1C1916] transition-colors"
         >
           Botón de arrepentimiento
         </Link>
@@ -43,7 +43,7 @@ export default function Footer() {
           <SellerData dark />
         </div>
 
-        <div className="border-t border-[#333] mt-6 pt-4 text-xs text-[#777] font-dm">
+        <div className="border-t border-[#3A342E] mt-6 pt-4 text-xs text-[#777] font-dm">
           © {new Date().getFullYear()} BLACK. Todos los derechos reservados.
         </div>
       </div>

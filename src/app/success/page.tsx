@@ -66,7 +66,7 @@ function SuccessContent() {
   if (estado === "cargando") {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
-        <div className="w-8 h-8 border-2 border-[#111] border-t-transparent rounded-full animate-spin mb-6" />
+        <div className="w-8 h-8 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin mb-6" />
         <p className="font-dm text-sm text-muted">Confirmando tu pago...</p>
       </div>
     );
@@ -81,7 +81,7 @@ function SuccessContent() {
           </svg>
         </div>
 
-        <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-2">¡PAGO CONFIRMADO!</h1>
+        <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916] mb-2">¡PAGO CONFIRMADO!</h1>
         <p className="font-dm text-sm text-muted mb-8 max-w-xs">
           Tu compra fue procesada con éxito. Te mandamos el detalle por email y lo podés ver en tu perfil.
         </p>
@@ -89,13 +89,13 @@ function SuccessContent() {
         <div className="flex flex-col gap-3 w-full max-w-xs">
           <button
             onClick={() => router.push("/perfil")}
-            className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors"
+            className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors"
           >
             Ver mis pedidos
           </button>
           <button
             onClick={() => router.push("/")}
-            className="w-full border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors"
+            className="w-full border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#1C1916] hover:text-[#1C1916] transition-colors"
           >
             Seguir comprando
           </button>
@@ -108,12 +108,12 @@ function SuccessContent() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
         <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mb-6">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E63A2E" strokeWidth="2.5">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C2532B" strokeWidth="2.5">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </div>
 
-        <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-2">EL PAGO NO SE COMPLETÓ</h1>
+        <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916] mb-2">EL PAGO NO SE COMPLETÓ</h1>
         <p className="font-dm text-sm text-muted mb-8 max-w-xs">
           No se realizó ningún cobro. Tu carrito sigue guardado: podés intentarlo de nuevo con otro medio de pago.
         </p>
@@ -121,13 +121,13 @@ function SuccessContent() {
         <div className="flex flex-col gap-3 w-full max-w-xs">
           <button
             onClick={() => { router.push("/tienda"); openCart(); }}
-            className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors"
+            className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors"
           >
             Volver al carrito
           </button>
           <button
             onClick={() => router.push("/")}
-            className="w-full border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors"
+            className="w-full border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#1C1916] hover:text-[#1C1916] transition-colors"
           >
             Volver al inicio
           </button>
@@ -146,7 +146,7 @@ function SuccessContent() {
         </svg>
       </div>
 
-      <h1 className="font-bebas text-4xl tracking-tight text-[#111] mb-2">PAGO EN PROCESO</h1>
+      <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916] mb-2">PAGO EN PROCESO</h1>
       <p className="font-dm text-sm text-muted mb-8 max-w-xs">
         Tu pago está siendo procesado. Te avisaremos cuando se confirme. Podés revisar el estado en tu perfil.
       </p>
@@ -154,13 +154,13 @@ function SuccessContent() {
       <div className="flex flex-col gap-3 w-full max-w-xs">
         <button
           onClick={() => router.push("/perfil")}
-          className="w-full bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#333] transition-colors"
+          className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors"
         >
           Ver mis pedidos
         </button>
         <button
           onClick={() => router.push("/")}
-          className="w-full border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#111] hover:text-[#111] transition-colors"
+          className="w-full border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:border-[#1C1916] hover:text-[#1C1916] transition-colors"
         >
           Volver al inicio
         </button>
@@ -173,7 +173,7 @@ export default function SuccessPage() {
   return (
     <Suspense fallback={
       <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#111] border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <SuccessContent />

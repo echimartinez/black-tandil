@@ -96,18 +96,18 @@ export default function ProductClient({ product }: { product: Product }) {
 
       <nav
         aria-label="Breadcrumb"
-        className="px-4 py-3 border-b border-[#E5E5E5] bg-white font-dm text-xs text-muted"
+        className="px-4 py-3 border-b border-[#E3DCD1] font-dm text-xs text-muted"
       >
         <ol className="flex items-center gap-1 min-w-0">
           {crumbs.map(c => (
             <li key={c.href} className="flex items-center gap-1 shrink-0">
-              <Link href={c.href} className="hover:text-[#111] transition-colors">
+              <Link href={c.href} className="hover:text-[#1C1916] transition-colors">
                 {c.label}
               </Link>
               <span aria-hidden="true">›</span>
             </li>
           ))}
-          <li className="min-w-0 truncate text-[#111] font-medium" aria-current="page">
+          <li className="min-w-0 truncate text-[#1C1916] font-medium" aria-current="page">
             {product.name}
           </li>
         </ol>
@@ -118,7 +118,7 @@ export default function ProductClient({ product }: { product: Product }) {
       <div className="md:sticky md:top-20 md:self-start">
       {/* Galería con swipe */}
       <div
-        className="relative w-full aspect-[4/5] bg-surface overflow-hidden"
+        className="relative w-full aspect-[4/5] bg-surface overflow-hidden md:rounded-2xl"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -153,8 +153,8 @@ export default function ProductClient({ product }: { product: Product }) {
               key={i}
               onClick={() => setSelectedImage(i)}
               aria-label={`Ver foto ${i + 1}`}
-              className={`flex-shrink-0 w-16 aspect-[4/5] overflow-hidden border transition-all ${
-                i === selectedImage ? "border-[#111]" : "border-transparent opacity-50"
+              className={`flex-shrink-0 w-16 aspect-[4/5] overflow-hidden rounded-lg border transition-all ${
+                i === selectedImage ? "border-[#1C1916]" : "border-transparent opacity-50"
               }`}
             >
               <div className="relative w-full h-full">
@@ -187,7 +187,7 @@ export default function ProductClient({ product }: { product: Product }) {
       {/* Talles */}
       <div ref={sizesRef} className="px-4 mt-6 scroll-mt-20">
         <div className="flex items-center justify-between mb-3">
-          <p className={`font-dm text-xs uppercase tracking-widest font-semibold transition-colors ${sizeError ? "text-[#E63A2E]" : "text-muted"}`}>
+          <p className={`font-dm text-xs uppercase tracking-widest font-semibold transition-colors ${sizeError ? "text-[#C2532B]" : "text-muted"}`}>
             {sizeError ? "⚠ Seleccioná un talle" : "Talles"}
           </p>
         </div>
@@ -201,10 +201,10 @@ export default function ProductClient({ product }: { product: Product }) {
                 disabled={outOfStock}
                 aria-pressed={selectedSize === size}
                 aria-label={outOfStock ? `Talle ${size}, sin stock` : `Talle ${size}`}
-                className={`h-12 border font-dm font-medium text-sm transition-colors relative ${
-                  selectedSize === size ? "bg-[#111] text-white border-[#111]"
-                  : outOfStock ? "bg-[#F5F5F5] text-[#CCC] border-[#E5E5E5] cursor-not-allowed line-through"
-                  : "bg-white text-[#111] border-[#E5E5E5] hover:border-[#111]"
+                className={`h-12 border rounded-lg font-dm font-medium text-sm transition-colors relative ${
+                  selectedSize === size ? "bg-[#1C1916] text-white border-[#1C1916]"
+                  : outOfStock ? "bg-[#EFEAE2] text-[#CCC] border-[#E3DCD1] cursor-not-allowed line-through"
+                  : "bg-white text-[#1C1916] border-[#E3DCD1] hover:border-[#1C1916]"
                 }`}>
                 {size}
               </button>
@@ -212,15 +212,15 @@ export default function ProductClient({ product }: { product: Product }) {
           })}
         </div>
         {selectedSize && stockForSize !== null && stockForSize !== undefined && stockForSize <= 5 && (
-          <p className="font-dm text-xs text-[#E63A2E] mt-2">Quedan {stockForSize} en este talle</p>
+          <p className="font-dm text-xs text-[#C2532B] mt-2">Quedan {stockForSize} en este talle</p>
         )}
       </div>
 
       {/* Botón agregar al carrito */}
       <div className="px-4 mt-5">
         <button onClick={handleAddToCart}
-          className={`w-full h-14 font-dm font-semibold text-xs uppercase tracking-[0.14em] transition-colors ${
-            added ? "bg-[#2A7D4F] text-white" : "bg-[#111] text-white hover:bg-[#333]"
+          className={`w-full h-14 rounded-full font-dm font-semibold text-xs uppercase tracking-[0.14em] transition-colors ${
+            added ? "bg-[#2A7D4F] text-white" : "bg-[#1C1916] text-white hover:bg-[#3A342E]"
           }`}>
           {added ? "✓ Agregado al carrito" : "Agregar al carrito"}
         </button>
@@ -228,7 +228,7 @@ export default function ProductClient({ product }: { product: Product }) {
 
       {product.longDescription && (
         <div className="px-4 mt-6">
-          <p className="font-dm text-sm text-[#444] leading-relaxed">{product.longDescription}</p>
+          <p className="font-dm text-sm text-[#4A433C] leading-relaxed">{product.longDescription}</p>
         </div>
       )}
 
@@ -237,8 +237,8 @@ export default function ProductClient({ product }: { product: Product }) {
           <p className="font-dm text-xs text-muted uppercase tracking-widest font-semibold mb-3">Beneficios</p>
           <ul className="space-y-2">
             {product.benefits.map((b, i) => (
-              <li key={i} className="flex items-center gap-2 font-dm text-sm text-[#444]">
-                <span className="w-1 h-1 bg-[#E63A2E] rounded-full flex-shrink-0" />
+              <li key={i} className="flex items-center gap-2 font-dm text-sm text-[#4A433C]">
+                <span className="w-1 h-1 bg-[#C2532B] rounded-full flex-shrink-0" />
                 {b}
               </li>
             ))}
@@ -249,22 +249,22 @@ export default function ProductClient({ product }: { product: Product }) {
       {product.details && product.details.length > 0 && (
         <div className="px-4 mt-5">
           {product.details.map((d, i) => (
-            <div key={i} className="flex justify-between py-2.5 border-b border-[#F0F0F0]">
+            <div key={i} className="flex justify-between py-2.5 border-b border-[#ECE6DD]">
               <span className="font-dm text-xs text-muted">{d.label}</span>
-              <span className="font-dm text-xs text-[#111] font-medium">{d.value}</span>
+              <span className="font-dm text-xs text-[#1C1916] font-medium">{d.value}</span>
             </div>
           ))}
         </div>
       )}
 
-      <div className="px-4 mt-6 border-t border-[#E5E5E5]">
+      <div className="px-4 mt-6 border-t border-[#E3DCD1]">
         {[
           { key: "envios", title: "Envíos, cambios y devoluciones", content: (
             <>
               Enviamos a todo el país con tarifa fija por zona, y en Tandil podés retirar gratis. El costo lo
               ves antes de pagar. Si el talle no te va, lo
               cambiamos. Y tenés 10 días corridos para arrepentirte de la compra, sin costo.{" "}
-              <Link href="/cambios-y-devoluciones" className="underline text-[#111]">Ver cómo</Link>
+              <Link href="/cambios-y-devoluciones" className="underline text-[#1C1916]">Ver cómo</Link>
             </>
           ) },
           { key: "pagos", title: "Métodos de pago", content: (
@@ -274,9 +274,9 @@ export default function ProductClient({ product }: { product: Product }) {
             </>
           ) },
         ].map(({ key, title, content }) => (
-          <div key={key} className="border-b border-[#E5E5E5]">
+          <div key={key} className="border-b border-[#E3DCD1]">
             <button onClick={() => toggleSection(key)}
-              className="w-full flex items-center justify-between py-4 font-dm font-semibold text-sm text-[#111]">
+              className="w-full flex items-center justify-between py-4 font-dm font-semibold text-sm text-[#1C1916]">
               {title}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                 className={`transition-transform duration-200 ${openSection === key ? "rotate-180" : ""}`}>

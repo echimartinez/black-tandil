@@ -141,15 +141,15 @@ export default function AdminGastosPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-bebas text-4xl tracking-tight text-[#111]">GASTOS Y COSTOS</h1>
+          <h1 className="font-bebas text-4xl tracking-tight text-[#1C1916]">GASTOS Y COSTOS</h1>
           <p className="font-dm text-sm text-muted mt-0.5">Gastos fijos del negocio y costos de producción</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={openCreateFijo} className="flex items-center gap-2 bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm hover:bg-[#333] transition-colors">
+          <button onClick={openCreateFijo} className="flex items-center gap-2 bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm hover:bg-[#3A342E] transition-colors">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
             Gasto fijo
           </button>
-          <button onClick={openCreateProd} className="flex items-center gap-2 border border-[#111] text-[#111] font-dm font-semibold text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm hover:bg-[#111] hover:text-white transition-colors">
+          <button onClick={openCreateProd} className="flex items-center gap-2 border border-[#1C1916] text-[#1C1916] font-dm font-semibold text-xs uppercase tracking-widest px-4 py-2.5 rounded-sm hover:bg-[#1C1916] hover:text-white transition-colors">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
             Costo producción
           </button>
@@ -159,12 +159,12 @@ export default function AdminGastosPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Gastos fijos / mes", value: fmt(totalMensualFixed), color: "text-[#E63A2E]" },
-          { label: "Gastos fijos / año", value: fmt(totalAnual), color: "text-[#111]" },
+          { label: "Gastos fijos / mes", value: fmt(totalMensualFixed), color: "text-[#C2532B]" },
+          { label: "Gastos fijos / año", value: fmt(totalAnual), color: "text-[#1C1916]" },
           { label: "Productos costeados", value: String(costosProd.length), color: "text-[#2A7D4F]" },
-          { label: "Costo prom. por producto", value: costosProd.length ? fmt(costosProd.reduce((a, e) => a + e.amount, 0) / costosProd.length) : "$0", color: "text-[#111]" },
+          { label: "Costo prom. por producto", value: costosProd.length ? fmt(costosProd.reduce((a, e) => a + e.amount, 0) / costosProd.length) : "$0", color: "text-[#1C1916]" },
         ].map(card => (
-          <div key={card.label} className="bg-white border border-[#E5E5E5] rounded-sm p-4">
+          <div key={card.label} className="bg-white border border-[#E3DCD1] rounded-sm p-4">
             <p className="font-dm text-xs text-muted uppercase tracking-wider mb-2">{card.label}</p>
             <p className={`font-bebas text-3xl tracking-tight ${card.color}`}>{card.value}</p>
           </div>
@@ -172,58 +172,58 @@ export default function AdminGastosPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-[#E5E5E5]">
+      <div className="flex border-b border-[#E3DCD1]">
         {(["gastos_fijos", "costos_prod"] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
-            className={`font-dm text-sm font-semibold px-5 py-3 border-b-2 transition-colors ${tab === t ? "border-[#111] text-[#111]" : "border-transparent text-muted hover:text-[#111]"}`}>
+            className={`font-dm text-sm font-semibold px-5 py-3 border-b-2 transition-colors ${tab === t ? "border-[#1C1916] text-[#1C1916]" : "border-transparent text-muted hover:text-[#1C1916]"}`}>
             {t === "gastos_fijos" ? `Gastos Fijos (${gastosFijos.length})` : `Costos de Producción (${costosProd.length})`}
           </button>
         ))}
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16"><div className="w-6 h-6 border-2 border-[#111] border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex justify-center py-16"><div className="w-6 h-6 border-2 border-[#1C1916] border-t-transparent rounded-full animate-spin" /></div>
       ) : tab === "gastos_fijos" ? (
         gastosFijos.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-[#E5E5E5] rounded-sm">
+          <div className="text-center py-16 bg-white border border-[#E3DCD1] rounded-sm">
             <p className="font-bebas text-2xl text-[#CCC] mb-2">SIN GASTOS FIJOS</p>
             <p className="font-dm text-sm text-muted mb-4">Registrá los gastos fijos del negocio.</p>
-            <button onClick={openCreateFijo} className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">Agregar gasto</button>
+            <button onClick={openCreateFijo} className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#1C1916] text-white rounded-sm hover:bg-[#3A342E] transition-colors">Agregar gasto</button>
           </div>
         ) : (
-          <div className="bg-white border border-[#E5E5E5] rounded-sm overflow-hidden">
+          <div className="bg-white border border-[#E3DCD1] rounded-sm overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#E5E5E5]">
+                <tr className="border-b border-[#E3DCD1]">
                   {["Categoría", "Descripción", "Frecuencia", "Monto", "Mensual equiv.", ""].map(h => (
                     <th key={h} className="text-left font-dm text-xs text-muted uppercase tracking-wider px-4 py-3">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F5F5F5]">
+              <tbody className="divide-y divide-[#EFEAE2]">
                 {gastosFijos.map(e => {
                   const perMonth = e.frequency === "mensual" ? e.amount
                     : e.frequency === "trimestral" ? e.amount / 3
                     : e.frequency === "semestral" ? e.amount / 6
                     : e.amount / 12;
                   return (
-                    <tr key={e._id} className="hover:bg-[#FAFAFA] transition-colors">
+                    <tr key={e._id} className="hover:bg-[#F8F5F0] transition-colors">
                       <td className="px-4 py-3">
-                        <span className="font-dm text-xs font-semibold uppercase tracking-wider text-[#E63A2E]">{e.category}</span>
+                        <span className="font-dm text-xs font-semibold uppercase tracking-wider text-[#C2532B]">{e.category}</span>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-dm text-sm text-[#111]">{e.description}</p>
+                        <p className="font-dm text-sm text-[#1C1916]">{e.description}</p>
                         {e.notes && <p className="font-dm text-xs text-[#AAA] mt-0.5">{e.notes}</p>}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="font-dm text-xs capitalize text-[#666] border border-[#E5E5E5] px-2 py-0.5 rounded-full">{e.frequency}</span>
+                        <span className="font-dm text-xs capitalize text-[#666] border border-[#E3DCD1] px-2 py-0.5 rounded-full">{e.frequency}</span>
                       </td>
-                      <td className="px-4 py-3 font-dm text-sm font-bold text-[#111]">{fmt(e.amount)}</td>
-                      <td className="px-4 py-3 font-dm text-sm text-[#E63A2E] font-semibold">{fmt(perMonth)}</td>
+                      <td className="px-4 py-3 font-dm text-sm font-bold text-[#1C1916]">{fmt(e.amount)}</td>
+                      <td className="px-4 py-3 font-dm text-sm text-[#C2532B] font-semibold">{fmt(perMonth)}</td>
                       <td className="px-4 py-3">
                         <div className="flex gap-2 justify-end">
-                          <button onClick={() => openEdit(e)} className="font-dm text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-[#E5E5E5] text-[#666] hover:border-[#111] hover:text-[#111] rounded-sm transition-colors">Editar</button>
-                          <button onClick={() => setConfirmDelete(e._id)} className="font-dm text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-[#E63A2E] text-[#E63A2E] hover:bg-[#E63A2E] hover:text-white rounded-sm transition-colors">Borrar</button>
+                          <button onClick={() => openEdit(e)} className="font-dm text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-[#E3DCD1] text-[#666] hover:border-[#1C1916] hover:text-[#1C1916] rounded-sm transition-colors">Editar</button>
+                          <button onClick={() => setConfirmDelete(e._id)} className="font-dm text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-[#C2532B] text-[#C2532B] hover:bg-[#C2532B] hover:text-white rounded-sm transition-colors">Borrar</button>
                         </div>
                       </td>
                     </tr>
@@ -231,10 +231,10 @@ export default function AdminGastosPage() {
                 })}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-[#111] bg-[#FAFAFA]">
+                <tr className="border-t-2 border-[#1C1916] bg-[#F8F5F0]">
                   <td colSpan={3} className="px-4 py-3 font-dm text-xs font-bold uppercase tracking-wider text-muted">Total mensual estimado</td>
                   <td className="px-4 py-3"></td>
-                  <td className="px-4 py-3 font-bebas text-xl text-[#E63A2E]">{fmt(totalMensualFixed)}</td>
+                  <td className="px-4 py-3 font-bebas text-xl text-[#C2532B]">{fmt(totalMensualFixed)}</td>
                   <td></td>
                 </tr>
               </tfoot>
@@ -243,10 +243,10 @@ export default function AdminGastosPage() {
         )
       ) : (
         costosProd.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-[#E5E5E5] rounded-sm">
+          <div className="text-center py-16 bg-white border border-[#E3DCD1] rounded-sm">
             <p className="font-bebas text-2xl text-[#CCC] mb-2">SIN COSTOS DE PRODUCCIÓN</p>
             <p className="font-dm text-sm text-muted mb-4">Registrá cuánto te cuesta producir cada prenda.</p>
-            <button onClick={openCreateProd} className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#111] text-white rounded-sm hover:bg-[#333] transition-colors">Agregar costo</button>
+            <button onClick={openCreateProd} className="font-dm text-xs font-semibold uppercase tracking-widest px-6 py-3 bg-[#1C1916] text-white rounded-sm hover:bg-[#3A342E] transition-colors">Agregar costo</button>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -264,10 +264,10 @@ export default function AdminGastosPage() {
                 })),
               ].filter(i => i.val > 0);
               return (
-                <div key={e._id} className="bg-white border border-[#E5E5E5] rounded-sm p-4 space-y-3">
+                <div key={e._id} className="bg-white border border-[#E3DCD1] rounded-sm p-4 space-y-3">
                   <div>
-                    <span className="font-dm text-[10px] font-semibold uppercase tracking-wider text-[#E63A2E]">{e.category}</span>
-                    <h3 className="font-dm font-bold text-sm text-[#111] mt-0.5">{e.productName || e.description}</h3>
+                    <span className="font-dm text-[10px] font-semibold uppercase tracking-wider text-[#C2532B]">{e.category}</span>
+                    <h3 className="font-dm font-bold text-sm text-[#1C1916] mt-0.5">{e.productName || e.description}</h3>
                     {e.notes && <p className="font-dm text-xs text-[#AAA] mt-0.5">{e.notes}</p>}
                   </div>
                   {items.length > 0 && (
@@ -275,22 +275,22 @@ export default function AdminGastosPage() {
                       {items.map(i => (
                         <div key={i.label} className="flex justify-between items-center">
                           <span className="font-dm text-xs text-muted">{i.label}</span>
-                          <span className="font-dm text-xs font-semibold text-[#111]">{fmt(i.val)}</span>
+                          <span className="font-dm text-xs font-semibold text-[#1C1916]">{fmt(i.val)}</span>
                         </div>
                       ))}
-                      <div className="border-t border-[#E5E5E5] pt-1.5 flex justify-between items-center">
-                        <span className="font-dm text-xs font-bold text-[#111] uppercase tracking-wider">Costo total</span>
-                        <span className="font-dm text-sm font-bold text-[#E63A2E]">{fmt(total)}</span>
+                      <div className="border-t border-[#E3DCD1] pt-1.5 flex justify-between items-center">
+                        <span className="font-dm text-xs font-bold text-[#1C1916] uppercase tracking-wider">Costo total</span>
+                        <span className="font-dm text-sm font-bold text-[#C2532B]">{fmt(total)}</span>
                       </div>
                     </div>
                   )}
-                  <div className="bg-[#F5F5F5] rounded-sm p-2.5 flex justify-between items-center">
+                  <div className="bg-[#EFEAE2] rounded-sm p-2.5 flex justify-between items-center">
                     <span className="font-dm text-xs text-muted">Precio sugerido (×2.5)</span>
                     <span className="font-dm text-sm font-bold text-[#2A7D4F]">{fmt(suggested)}</span>
                   </div>
                   <div className="flex gap-2 pt-1">
-                    <button onClick={() => openEdit(e)} className="flex-1 font-dm text-xs font-semibold uppercase tracking-wider py-2 border border-[#111] text-[#111] hover:bg-[#111] hover:text-white transition-colors rounded-sm">Editar</button>
-                    <button onClick={() => setConfirmDelete(e._id)} className="flex-1 font-dm text-xs font-semibold uppercase tracking-wider py-2 border border-[#E63A2E] text-[#E63A2E] hover:bg-[#E63A2E] hover:text-white transition-colors rounded-sm">Borrar</button>
+                    <button onClick={() => openEdit(e)} className="flex-1 font-dm text-xs font-semibold uppercase tracking-wider py-2 border border-[#1C1916] text-[#1C1916] hover:bg-[#1C1916] hover:text-white transition-colors rounded-sm">Editar</button>
+                    <button onClick={() => setConfirmDelete(e._id)} className="flex-1 font-dm text-xs font-semibold uppercase tracking-wider py-2 border border-[#C2532B] text-[#C2532B] hover:bg-[#C2532B] hover:text-white transition-colors rounded-sm">Borrar</button>
                   </div>
                 </div>
               );
@@ -304,11 +304,11 @@ export default function AdminGastosPage() {
         <>
           <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setConfirmDelete(null)} />
           <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-white rounded-sm shadow-2xl p-6 w-full max-w-sm mx-4">
-            <h3 className="font-bebas text-2xl text-[#111] mb-1">ELIMINAR</h3>
+            <h3 className="font-bebas text-2xl text-[#1C1916] mb-1">ELIMINAR</h3>
             <p className="font-dm text-sm text-muted mb-5">Esta acción no se puede deshacer.</p>
             <div className="flex gap-2">
-              <button onClick={() => setConfirmDelete(null)} className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
-              <button onClick={() => handleDelete(confirmDelete)} disabled={deletingId === confirmDelete} className="flex-1 bg-[#E63A2E] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:bg-red-700 transition-colors disabled:opacity-50">
+              <button onClick={() => setConfirmDelete(null)} className="flex-1 border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:border-[#1C1916] transition-colors">Cancelar</button>
+              <button onClick={() => handleDelete(confirmDelete)} disabled={deletingId === confirmDelete} className="flex-1 bg-[#C2532B] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3 rounded-sm hover:bg-red-700 transition-colors disabled:opacity-50">
                 {deletingId === confirmDelete ? "Eliminando..." : "Eliminar"}
               </button>
             </div>
@@ -321,11 +321,11 @@ export default function AdminGastosPage() {
         <>
           <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setShowForm(false)} />
           <div className="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-2xl overflow-y-auto">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5E5E5] sticky top-0 bg-white">
-              <h2 className="font-bebas text-2xl tracking-tight text-[#111]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E3DCD1] sticky top-0 bg-white">
+              <h2 className="font-bebas text-2xl tracking-tight text-[#1C1916]">
                 {editing ? "EDITAR" : formType === "gasto_fijo" ? "NUEVO GASTO FIJO" : "NUEVO COSTO DE PRODUCCIÓN"}
               </h2>
-              <button onClick={() => setShowForm(false)} className="text-muted hover:text-[#111] p-1">
+              <button onClick={() => setShowForm(false)} className="text-muted hover:text-[#1C1916] p-1">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
             </div>
@@ -336,7 +336,7 @@ export default function AdminGastosPage() {
                   <div>
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Categoría</label>
                     <select value={formFijo.category} onChange={e => setFormFijo((p: any) => ({ ...p, category: e.target.value }))}
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm bg-white">
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm bg-white">
                       <option value="">Seleccioná una categoría</option>
                       {CATEGORIAS_FIJOS.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
@@ -345,14 +345,14 @@ export default function AdminGastosPage() {
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Descripción</label>
                     <input type="text" value={formFijo.description} onChange={e => setFormFijo((p: any) => ({ ...p, description: e.target.value }))}
                       placeholder="Ej: Andreani envíos"
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                   </div>
                   <div>
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Frecuencia de pago</label>
                     <div className="grid grid-cols-2 gap-2">
                       {FRECUENCIAS.map(f => (
                         <button key={f} type="button" onClick={() => setFormFijo((p: any) => ({ ...p, frequency: f }))}
-                          className={`font-dm text-sm capitalize py-2.5 border rounded-sm transition-all ${formFijo.frequency === f ? "bg-[#111] text-white border-[#111]" : "border-[#E5E5E5] text-muted hover:border-[#111]"}`}>
+                          className={`font-dm text-sm capitalize py-2.5 border rounded-sm transition-all ${formFijo.frequency === f ? "bg-[#1C1916] text-white border-[#1C1916]" : "border-[#E3DCD1] text-muted hover:border-[#1C1916]"}`}>
                           {f}
                         </button>
                       ))}
@@ -364,7 +364,7 @@ export default function AdminGastosPage() {
                     </label>
                     <input type="number" value={formFijo.amount} onChange={e => setFormFijo((p: any) => ({ ...p, amount: e.target.value }))}
                       placeholder="Ej: 5000"
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                     {formFijo.amount && (
                       <p className="font-dm text-xs text-muted mt-1">
                         ≈ {fmt((formFijo.frequency === "mensual" ? Number(formFijo.amount)
@@ -378,7 +378,7 @@ export default function AdminGastosPage() {
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Notas (opcional)</label>
                     <input type="text" value={formFijo.notes} onChange={e => setFormFijo((p: any) => ({ ...p, notes: e.target.value }))}
                       placeholder="Ej: Varía según volumen de envíos"
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                   </div>
                 </>
               ) : (
@@ -386,7 +386,7 @@ export default function AdminGastosPage() {
                   <div>
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Categoría de producto</label>
                     <select value={formProd.category} onChange={e => setFormProd((p: any) => ({ ...p, category: e.target.value }))}
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm bg-white">
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm bg-white">
                       <option value="">Seleccioná una categoría</option>
                       {CATEGORIAS_PROD.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
@@ -395,7 +395,7 @@ export default function AdminGastosPage() {
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Nombre del producto</label>
                     <input type="text" value={formProd.productName} onChange={e => setFormProd((p: any) => ({ ...p, productName: e.target.value }))}
                       placeholder="Ej: Remera oversize negra"
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                   </div>
                   <div>
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-2">Costos (ARS)</label>
@@ -406,7 +406,7 @@ export default function AdminGastosPage() {
                         <input type="number" min="0" value={formProd.costBreakdown.costoLocal}
                           onChange={e => setFormProd((p: any) => ({ ...p, costBreakdown: { ...p.costBreakdown, costoLocal: e.target.value } }))}
                           placeholder="0"
-                          className="flex-1 border border-[#E5E5E5] px-3 py-2.5 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm" />
+                          className="flex-1 border border-[#E3DCD1] px-3 py-2.5 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                       </div>
                       {/* Packaging — fijo */}
                       <div className="flex items-center gap-3">
@@ -414,7 +414,7 @@ export default function AdminGastosPage() {
                         <input type="number" min="0" value={formProd.costBreakdown.packaging}
                           onChange={e => setFormProd((p: any) => ({ ...p, costBreakdown: { ...p.costBreakdown, packaging: e.target.value } }))}
                           placeholder="0"
-                          className="flex-1 border border-[#E5E5E5] px-3 py-2.5 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm" />
+                          className="flex-1 border border-[#E3DCD1] px-3 py-2.5 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                       </div>
                       {/* Campos personalizados */}
                       {(formProd.customFields as { label: string; value: string }[]).map((field, idx) => (
@@ -426,7 +426,7 @@ export default function AdminGastosPage() {
                               return { ...p, customFields: cf };
                             })}
                             placeholder="Nombre del costo"
-                            className="w-36 shrink-0 border border-[#E5E5E5] px-3 py-2.5 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                            className="w-36 shrink-0 border border-[#E3DCD1] px-3 py-2.5 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                           <input type="number" min="0" value={field.value}
                             onChange={e => setFormProd((p: any) => {
                               const cf = [...p.customFields];
@@ -434,9 +434,9 @@ export default function AdminGastosPage() {
                               return { ...p, customFields: cf };
                             })}
                             placeholder="0"
-                            className="flex-1 border border-[#E5E5E5] px-3 py-2.5 font-dm text-sm text-[#111] focus:outline-none focus:border-[#111] rounded-sm" />
+                            className="flex-1 border border-[#E3DCD1] px-3 py-2.5 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                           <button type="button" onClick={() => setFormProd((p: any) => ({ ...p, customFields: p.customFields.filter((_: any, i: number) => i !== idx) }))}
-                            className="text-[#CCC] hover:text-[#E63A2E] transition-colors p-1 shrink-0">
+                            className="text-[#CCC] hover:text-[#C2532B] transition-colors p-1 shrink-0">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
                           </button>
                         </div>
@@ -444,16 +444,16 @@ export default function AdminGastosPage() {
                       {/* Botón agregar campo */}
                       <button type="button"
                         onClick={() => setFormProd((p: any) => ({ ...p, customFields: [...p.customFields, { label: "", value: "" }] }))}
-                        className="flex items-center gap-1.5 font-dm text-xs text-muted hover:text-[#111] transition-colors mt-1">
+                        className="flex items-center gap-1.5 font-dm text-xs text-muted hover:text-[#1C1916] transition-colors mt-1">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>
                         Agregar otro costo
                       </button>
                     </div>
                     {calcTotalProd(formProd.costBreakdown, formProd.customFields) > 0 && (
-                      <div className="mt-3 bg-[#F5F5F5] rounded-sm p-3 space-y-1">
+                      <div className="mt-3 bg-[#EFEAE2] rounded-sm p-3 space-y-1">
                         <div className="flex justify-between">
-                          <span className="font-dm text-xs font-bold text-[#111] uppercase tracking-wider">Costo total</span>
-                          <span className="font-dm text-sm font-bold text-[#E63A2E]">{fmt(calcTotalProd(formProd.costBreakdown, formProd.customFields))}</span>
+                          <span className="font-dm text-xs font-bold text-[#1C1916] uppercase tracking-wider">Costo total</span>
+                          <span className="font-dm text-sm font-bold text-[#C2532B]">{fmt(calcTotalProd(formProd.costBreakdown, formProd.customFields))}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="font-dm text-xs text-muted">Precio sugerido (×2.5)</span>
@@ -466,15 +466,15 @@ export default function AdminGastosPage() {
                     <label className="font-dm text-xs text-muted uppercase tracking-wider block mb-1.5">Notas (opcional)</label>
                     <input type="text" value={formProd.notes} onChange={e => setFormProd((p: any) => ({ ...p, notes: e.target.value }))}
                       placeholder="Ej: Precio varía según proveedor"
-                      className="w-full border border-[#E5E5E5] px-4 py-3 font-dm text-sm text-[#111] placeholder-[#CCC] focus:outline-none focus:border-[#111] rounded-sm" />
+                      className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] placeholder-[#CCC] focus:outline-none focus:border-[#1C1916] rounded-sm" />
                   </div>
                 </>
               )}
             </div>
 
-            <div className="px-5 py-4 border-t border-[#E5E5E5] sticky bottom-0 bg-white flex gap-2">
-              <button onClick={() => setShowForm(false)} className="flex-1 border border-[#E5E5E5] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#111] transition-colors">Cancelar</button>
-              <button onClick={handleSave} disabled={saving} className="flex-[2] bg-[#111] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#333] transition-colors disabled:opacity-50">
+            <div className="px-5 py-4 border-t border-[#E3DCD1] sticky bottom-0 bg-white flex gap-2">
+              <button onClick={() => setShowForm(false)} className="flex-1 border border-[#E3DCD1] text-muted font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:border-[#1C1916] transition-colors">Cancelar</button>
+              <button onClick={handleSave} disabled={saving} className="flex-[2] bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-3.5 rounded-sm hover:bg-[#3A342E] transition-colors disabled:opacity-50">
                 {saving ? "Guardando..." : editing ? "Guardar cambios" : "Crear"}
               </button>
             </div>

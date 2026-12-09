@@ -69,16 +69,16 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <div className="w-full">
       <nav aria-label="Breadcrumb" className="px-3 md:px-8 pt-5 flex items-center gap-1 text-xs font-dm text-muted">
-        <Link href="/" className="hover:text-[#111] transition-colors">Inicio</Link>
+        <Link href="/" className="hover:text-[#1C1916] transition-colors">Inicio</Link>
         <span aria-hidden="true">›</span>
         {d.sub ? (
           <>
-            <Link href={`/categoria/${d.mainSlug}`} className="hover:text-[#111] transition-colors">{d.category?.name}</Link>
+            <Link href={`/categoria/${d.mainSlug}`} className="hover:text-[#1C1916] transition-colors">{d.category?.name}</Link>
             <span aria-hidden="true">›</span>
-            <span className="text-[#111] font-medium" aria-current="page">{d.sub.name}</span>
+            <span className="text-[#1C1916] font-medium" aria-current="page">{d.sub.name}</span>
           </>
         ) : (
-          <span className="text-[#111] font-medium" aria-current="page">{pageTitle}</span>
+          <span className="text-[#1C1916] font-medium" aria-current="page">{pageTitle}</span>
         )}
       </nav>
 
