@@ -10,6 +10,7 @@ import ScrollUtils from "@/components/ScrollUtils";
 import BottomNav from "@/components/BottomNav";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const bebas = Bebas_Neue({
   weight: "400",
@@ -99,6 +100,7 @@ export default function RootLayout({
             <Footer />
             <CartDrawer />
             <BottomNav />
+            <WhatsAppButton />
           </CartProvider>
         </AuthProvider>
       </body>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Section } from "@/components/legal/LegalPage";
 import SellerData from "@/components/legal/SellerData";
-import { SELLER } from "@/lib/seller";
+import { SELLER, whatsappLink } from "@/lib/seller";
 
 export const metadata: Metadata = {
   title: "Cambios y devoluciones",
@@ -19,7 +19,12 @@ export default function CambiosPage() {
           recibís el pedido para pedir el cambio, con la prenda sin uso, sin lavar y con sus etiquetas.
         </p>
         <p>
-          Escribinos con tu número de pedido y te decimos cómo seguir. El cambio queda sujeto al stock
+          {whatsappLink() ? (
+            <a href={whatsappLink("¡Hola BLACK! Quiero cambiar un producto de mi pedido #")!} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#1C1916]">
+              Escribinos por WhatsApp
+            </a>
+          ) : "Escribinos"}{" "}
+          con tu número de pedido y te decimos cómo seguir. El cambio queda sujeto al stock
           del talle o modelo que elijas.
         </p>
       </Section>
