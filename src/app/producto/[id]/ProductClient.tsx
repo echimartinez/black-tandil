@@ -272,8 +272,9 @@ export default function ProductClient({ product }: { product: Product }) {
         {[
           { key: "envios", title: "Envíos, cambios y devoluciones", content: (
             <>
-              Enviamos a todo el país; el costo y el plazo los ves antes de pagar. Si el talle no te va, lo
-              cambiamos. Y tenés 10 días corridos para arrepentirte de la compra, sin costo.{" "}
+              Por ahora coordinamos la entrega por WhatsApp: después de pagar, escribinos con tu número de
+              pedido. En Tandil lo retirás o te lo llevamos; al resto del país lo mandamos por correo y te
+              pasamos el costo antes de despachar. Si el talle no te va, lo cambiamos. Y tenés 10 días corridos para arrepentirte de la compra, sin costo.{" "}
               <Link href="/cambios-y-devoluciones" className="underline text-[#1C1916]">Ver cómo</Link>
             </>
           ) },

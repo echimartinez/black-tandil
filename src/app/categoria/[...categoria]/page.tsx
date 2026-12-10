@@ -5,6 +5,7 @@ import ProductModel from "@/model/Product";
 import CategoryModel from "@/model/Category";
 import ProductGrid from "@/components/ProductGrid";
 import { Product } from "@/types";
+import { matchesCategory, isRealSale } from "@/lib/categories";
 
 // Server Component: Google recibe el HTML con título, subcategorías y
 // productos ya cargados (antes todo se armaba en el navegador).
@@ -25,12 +26,8 @@ async function load(slugParts: string[]) {
     const all = JSON.parse(JSON.stringify(raw)) as (Product & { _id: string })[];
     const products: Product[] = all
       .filter(p => {
-        if (!subSlug && mainSlug === "sale") return p.sale === true;
-        if (!p.category) return false;
-        const catLower = p.category.toLowerCase();
-        return subSlug
-          ? catLower.includes(subSlug.replace(/-/g, " "))
-          : catLower.includes(mainSlug.replace(/-/g, " "));
+        if (!subSlug && mainSlug === "sale") return isRealSale(p);
+        return matchesCategory(p.category, mainSlug, subSlug);
       })
       .map(p => ({ ...p, id: p._id }));
     const category = cat ? (JSON.parse(JSON.stringify(cat)) as Category) : null;
