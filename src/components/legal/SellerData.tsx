@@ -1,4 +1,4 @@
-import { SELLER } from "@/lib/seller";
+import { SELLER, whatsappLink, mailLink } from "@/lib/seller";
 
 // Muestra solo los datos que estén cargados en src/lib/seller.ts
 export default function SellerData({ dark = false }: { dark?: boolean }) {
@@ -16,7 +16,13 @@ export default function SellerData({ dark = false }: { dark?: boolean }) {
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className={dark ? "text-[#666]" : "text-muted"}>{k}</dt>
-          <dd>{v}</dd>
+          <dd>
+            {k === "Email" && mailLink() ? (
+              <a href={mailLink()!} className="underline hover:text-[#C2532B]">{v}</a>
+            ) : k === "WhatsApp" && whatsappLink() ? (
+              <a href={whatsappLink()!} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#C2532B]">{v}</a>
+            ) : v}
+          </dd>
         </div>
       ))}
     </dl>

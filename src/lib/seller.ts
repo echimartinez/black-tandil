@@ -20,3 +20,17 @@ export const DEFENSA_CONSUMIDOR = {
   nacional: "https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario",
   provincia: "https://www.gba.gob.ar/consumidor",
 };
+
+// Link de WhatsApp (wa.me) con un mensaje ya escrito. Devuelve null si
+// todavía no se cargó el número, así los botones no se muestran.
+export function whatsappLink(text?: string): string | null {
+  const digits = SELLER.whatsapp.replace(/\D/g, "");
+  if (digits.length < 10) return null;
+  const base = `https://wa.me/${digits}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
+export function mailLink(subject?: string): string | null {
+  if (!SELLER.email) return null;
+  return subject ? `mailto:${SELLER.email}?subject=${encodeURIComponent(subject)}` : `mailto:${SELLER.email}`;
+}
