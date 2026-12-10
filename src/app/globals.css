@@ -227,60 +227,126 @@ body {
 }
 
 /* ============================================
-   BOTTOM NAV — barra inferior mobile (thumb nav)
+   BOTTOM NAV — pastilla negra flotante (mobile)
    ============================================ */
 .bottom-nav {
+  --bn-h: 62px;          /* alto de la pastilla */
+  --bn-gap: 12px;        /* separación con el borde de la pantalla */
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 30; /* debajo de los overlays de los drawers (z-40/z-50) */
-  display: flex;
-  align-items: stretch;
-  background: rgba(247,243,236,0.96);
-  border-top: 1px solid #E3DCD1;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding: 0 14px calc(var(--bn-gap) + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;  /* solo la pastilla recibe toques */
+}
+.bottom-nav-bar {
+  pointer-events: auto;
+  position: relative;
+  max-width: 440px;
+  height: var(--bn-h);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  background: #121110;
+  border: 1px solid rgba(255, 255, 255, 0.08); /* se despega del footer oscuro */
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(18, 17, 16, 0.28), 0 2px 6px rgba(18, 17, 16, 0.18);
 }
 .bottom-nav-item {
-  flex: 1;
+  position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 8px 4px 7px;
-  color: #8A8177;
+  gap: 4px;
+  color: #8E8A85;
   font-family: var(--font-archivo);
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: 11px;
+  letter-spacing: 0.01em;
   transition: color 0.2s ease;
-  background: transparent;
-  border: none;
+  -webkit-tap-highlight-color: transparent;
 }
+.bottom-nav-item:active { color: #D9D5CF; }
 .bottom-nav-item-active {
-  color: #1C1916;
-}
-.bottom-nav-item-active svg {
-  color: #C2532B;
-}
-.bottom-nav-cart-icon {
-  position: relative;
-  display: inline-flex;
-}
-.bottom-nav-badge {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  background: #C2532B;
   color: #fff;
-  font-size: 9px;
-  font-weight: 700;
-  width: 15px;
-  height: 15px;
+  font-weight: 600;
+}
+/* puntito arriba del ítem activo */
+.bottom-nav-item-active::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+.bottom-nav-item:focus-visible,
+.bottom-nav-cart:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+/* Carrito: círculo blanco brillante que sobresale de la barra */
+.bottom-nav-cart-slot {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+}
+.bottom-nav-cart {
+  position: absolute;
+  top: -24px;
+  width: 64px;
+  height: 64px;
   border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #121110;
+  /* brillo: luz arriba a la izquierda sobre blanco */
+  background:
+    radial-gradient(circle at 32% 24%, #fff 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(160deg, #FFFFFF 0%, #EDEBE8 55%, #D6D3CF 100%);
+  border: 4px solid #121110;
+  box-shadow:
+    0 0 0 3px #F7F3EC,                       /* aro del color del fondo, como en la referencia */
+    0 8px 18px rgba(18, 17, 16, 0.35),
+    inset 0 -3px 6px rgba(18, 17, 16, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bottom-nav-cart:active { transform: scale(0.94); }
+.bottom-nav-cart svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.bottom-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #121110;
+  color: #fff;
+  border: 2px solid #fff;
+  font-family: var(--font-archivo);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-cart, .bottom-nav-item { transition: none; }
 }
 
 /* WhatsApp flotante — abajo a la izquierda, del otro lado de "volver arriba" */
@@ -304,9 +370,9 @@ body {
 
 /* Que el contenido y los botones flotantes no queden tapados por la barra */
 @media (max-width: 767px) {
-  body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
-  .back-to-top { bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 14px); }
-  .whatsapp-float { bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 14px); }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
+  .whatsapp-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
 }
 @media (min-width: 768px) {
   .bottom-nav { display: none; }

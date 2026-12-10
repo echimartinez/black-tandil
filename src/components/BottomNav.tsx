@@ -55,9 +55,9 @@ function TabIcon({ name }: { name: string }) {
   }
 }
 
-// Barra inferior fija para mobile — los 5 destinos clave a un toque del
-// pulgar. Se oculta en admin (tiene su propia navegación) y en desktop
-// (el header ya cubre todo eso ahí).
+// Barra inferior mobile: pastilla negra flotante con el carrito en un
+// círculo central que sobresale. Se oculta en admin (tiene su propia
+// navegación) y en desktop (el header ya cubre todo eso ahí).
 export default function BottomNav() {
   const pathname = usePathname();
   const { openCart, totalItems } = useCart();
@@ -67,39 +67,44 @@ export default function BottomNav() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : !!pathname?.startsWith(href);
 
+  const renderTab = (tab: (typeof TABS)[number]) => {
+    const active = isActive(tab.href);
+    return (
+      <Link
+        key={tab.href}
+        href={tab.href}
+        aria-current={active ? "page" : undefined}
+        className={`bottom-nav-item ${active ? "bottom-nav-item-active" : ""}`}
+      >
+        <TabIcon name={tab.icon} />
+        <span>{tab.label}</span>
+      </Link>
+    );
+  };
+
   return (
     <nav className="bottom-nav" aria-label="Navegación principal">
-      {TABS.slice(0, 2).map((tab) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          className={`bottom-nav-item ${isActive(tab.href) ? "bottom-nav-item-active" : ""}`}
-        >
-          <TabIcon name={tab.icon} />
-          <span>{tab.label}</span>
-        </Link>
-      ))}
+      <div className="bottom-nav-bar">
+        {TABS.slice(0, 2).map(renderTab)}
 
-      <button onClick={openCart} className="bottom-nav-item" aria-label="Abrir carrito">
-        <span className="bottom-nav-cart-icon">
-          <TabIcon name="cart" />
-          {totalItems > 0 && (
-            <span className="bottom-nav-badge">{totalItems > 9 ? "9+" : totalItems}</span>
-          )}
-        </span>
-        <span>Carrito</span>
-      </button>
+        <div className="bottom-nav-cart-slot">
+          <button
+            type="button"
+            onClick={openCart}
+            className="bottom-nav-cart"
+            aria-label={totalItems > 0 ? `Abrir carrito (${totalItems} productos)` : "Abrir carrito"}
+          >
+            <TabIcon name="cart" />
+            {totalItems > 0 && (
+              <span className="bottom-nav-badge" aria-hidden="true">
+                {totalItems > 9 ? "9+" : totalItems}
+              </span>
+            )}
+          </button>
+        </div>
 
-      {TABS.slice(2).map((tab) => (
-        <Link
-          key={tab.href}
-          href={tab.href}
-          className={`bottom-nav-item ${isActive(tab.href) ? "bottom-nav-item-active" : ""}`}
-        >
-          <TabIcon name={tab.icon} />
-          <span>{tab.label}</span>
-        </Link>
-      ))}
+        {TABS.slice(2).map(renderTab)}
+      </div>
     </nav>
   );
 }
