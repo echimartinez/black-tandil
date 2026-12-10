@@ -136,7 +136,9 @@ export default function CartDrawer() {
                       </button>
                     </div>
                     {atMax && maxQty < 99 && (
-                      <p className="font-dm text-[10px] text-[#C2532B] mt-1">No hay más stock de este talle</p>
+                      <p className="font-dm text-[10px] text-muted mt-1">
+                        {maxQty === 1 ? "Es la última de este talle" : `Te llevás las últimas ${maxQty} de este talle`}
+                      </p>
                     )}
                   </div>
                 </div>

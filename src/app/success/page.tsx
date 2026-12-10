@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { GA } from "@/components/GoogleAnalytics";
+import { whatsappLink } from "@/lib/seller";
 
 type Estado = "cargando" | "aprobado" | "pendiente" | "rechazado";
 
@@ -87,6 +88,16 @@ function SuccessContent() {
         </p>
 
         <div className="flex flex-col gap-3 w-full max-w-xs">
+          {whatsappLink() && (
+            <a
+              href={whatsappLink(`¡Hola BLACK! Ya pagué el pedido #${(external_reference ?? "").slice(-8)}. Quiero coordinar la entrega. Mi nombre y dirección: `)!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-[#25D366] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:opacity-90 transition-opacity"
+            >
+              Coordinar la entrega por WhatsApp
+            </a>
+          )}
           <button
             onClick={() => router.push("/perfil")}
             className="w-full bg-[#1C1916] text-white font-dm font-semibold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#3A342E] transition-colors"
