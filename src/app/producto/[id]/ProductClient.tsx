@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { Product } from "@/types";
 import { GA } from "@/components/GoogleAnalytics";
+import { whatsappLink } from "@/lib/seller";
 
 // Mismo criterio que usa el admin de categorías para armar los slugs
 // (minúsculas, sin tildes, guiones), así los links del breadcrumb coinciden
@@ -224,6 +225,16 @@ export default function ProductClient({ product }: { product: Product }) {
           }`}>
           {added ? "✓ Agregado al carrito" : "Agregar al carrito"}
         </button>
+        {whatsappLink() && (
+          <a
+            href={whatsappLink(`¡Hola BLACK! Tengo una duda con el ${product.name}${selectedSize ? ` talle ${selectedSize}` : ""}: `)!}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex items-center justify-center gap-2 font-dm text-xs text-[#4A433C] underline underline-offset-4 hover:text-[#C2532B]"
+          >
+            ¿Dudas con el talle? Escribinos por WhatsApp
+          </a>
+        )}
       </div>
 
       {product.longDescription && (
