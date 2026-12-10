@@ -6,8 +6,8 @@ export const SELLER = {
   razonSocial: "", // Nombre y apellido o razón social, como figura en ARCA
   cuit: "", // 20-12345678-9
   domicilio: "", // Domicilio legal / comercial (calle, número, Tandil, Buenos Aires)
-  email: "", // Mail de atención al cliente
-  whatsapp: "", // Ej: +54 9 249 123-4567
+  email: "somosblack01@gmail.com", // Mail de atención al cliente
+  whatsapp: "+54 9 249 420-8283", // Ej: +54 9 249 123-4567
   // Días para pedir un cambio de talle/modelo (política propia, la ley no la fija).
   // Hoy la ficha dice 10; ampliarlo a 30 suele bajar el miedo a comprar talle.
   diasCambio: 10,
