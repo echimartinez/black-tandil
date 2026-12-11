@@ -135,47 +135,50 @@ body {
   will-change: transform;
 }
 .header-hidden {
-  transform: translateY(calc(-100% - 8px));
+  transform: translateY(-100%);
 }
 
-/* Header: pastilla negra flotante (hermana de la barra inferior) */
+/* Header: barra negra a todo el ancho (mismos colores que la barra inferior) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 0;
-  pointer-events: none; /* solo la pastilla recibe toques */
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #121110;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+/* Inicio: el hero arranca detrás del header */
+.site-header-home { margin-bottom: calc(-56px - env(safe-area-inset-top, 0px)); }
+.site-header-clear {
+  background: linear-gradient(to bottom, rgba(18, 17, 16, 0.55), rgba(18, 17, 16, 0));
+  border-bottom-color: transparent;
 }
 .site-header-bar {
-  pointer-events: auto;
   position: relative;
-  max-width: 1200px;
+  max-width: 1280px;
   height: 56px;
   margin: 0 auto;
-  padding: 0 8px;
+  padding: 0 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #121110;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(18, 17, 16, 0.22), 0 2px 6px rgba(18, 17, 16, 0.16);
 }
 .site-header-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   transition: background 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .site-header-btn:hover,
-.site-header-btn:active { background: rgba(255, 255, 255, 0.16); }
+.site-header-btn:active { background: rgba(255, 255, 255, 0.1); }
 .site-header-logo {
   position: absolute;
   left: 50%;
@@ -207,8 +210,8 @@ body {
   border-radius: 999px;
 }
 @media (min-width: 768px) {
-  .site-header { padding: 14px 24px 0; }
-  .site-header-bar { height: 60px; padding: 0 12px 0 20px; }
+  .site-header-home { margin-bottom: -64px; }
+  .site-header-bar { height: 64px; padding: 0 20px; }
   .site-header-logo { font-size: 36px; }
   .site-header-only-mobile { display: none; }
 }
