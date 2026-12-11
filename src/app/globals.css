@@ -147,13 +147,7 @@ body {
   background: #121110;
   color: #fff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
-}
-/* Inicio: el hero arranca detrás del header */
-.site-header-home { margin-bottom: calc(-56px - env(safe-area-inset-top, 0px)); }
-.site-header-clear {
-  background: linear-gradient(to bottom, rgba(18, 17, 16, 0.55), rgba(18, 17, 16, 0));
-  border-bottom-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-header-bar {
   position: relative;
@@ -210,7 +204,6 @@ body {
   border-radius: 999px;
 }
 @media (min-width: 768px) {
-  .site-header-home { margin-bottom: -64px; }
   .site-header-bar { height: 64px; padding: 0 20px; }
   .site-header-logo { font-size: 36px; }
   .site-header-only-mobile { display: none; }

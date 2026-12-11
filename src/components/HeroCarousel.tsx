@@ -83,7 +83,7 @@ export default function HeroCarousel({
       ))}
 
       {slides.length > 1 && (
-        <div className="absolute top-[calc(64px+env(safe-area-inset-top,0px))] md:top-[76px] left-4 right-4 flex gap-1.5 z-10">
+        <div className="absolute top-2 left-4 right-4 flex gap-1.5 z-10">
           {slides.map((_, i) => (
             <button
               key={i}

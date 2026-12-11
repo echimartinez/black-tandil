@@ -2,16 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import CartIconButton from "@/components/CartIconButton";
 import NavDrawer from "@/components/NavDrawer";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [atTop, setAtTop] = useState(true);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const lastY = useRef(0);
   const ticking = useRef(false);
 
@@ -29,7 +25,6 @@ export default function Header() {
         const pastTop = y > 80; // nunca ocultar cerca del inicio de la página
         if (pastTop && goingDown) setHidden(true);
         else if (goingUp || y <= 80) setHidden(false);
-        setAtTop(y < 24);
         lastY.current = y;
         ticking.current = false;
       });
@@ -43,13 +38,8 @@ export default function Header() {
 
   return (
     <>
-      {/* Barra negra a todo el ancho. En el inicio arranca transparente
-          sobre la foto del hero y se vuelve sólida apenas scrolleás. */}
-      <header
-        className={`header-smart site-header ${isHome ? "site-header-home" : ""} ${
-          isHome && atTop && !menuOpen ? "site-header-clear" : ""
-        } ${isHidden ? "header-hidden" : ""}`}
-      >
+      {/* Barra negra a todo el ancho, mismos colores que la barra inferior */}
+      <header className={`header-smart site-header ${isHidden ? "header-hidden" : ""}`}>
         <div className="site-header-bar">
 
           {/* Izquierda: menú (+ links en desktop) */}
