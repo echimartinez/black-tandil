@@ -6,9 +6,9 @@
 //   node --env-file=.env.local scripts/seed-demo.mjs --cargar -> borra la muestra anterior y carga la nueva
 //   node --env-file=.env.local scripts/seed-demo.mjs --borrar -> borra solo los productos de muestra
 //
-// No toca productos reales (los que no tienen demo: true) ni las categorías: usa las de
-// Hombre que ya existen ("Hombre / Buzos", etc.). Si una subcategoría no existe en el
-// admin, el producto igual aparece en la tienda pero no en el menú.
+// No toca productos reales (los que no tienen demo: true) ni las categorías: usa las que
+// ya existen en el admin (Remeras, Buzos, Camisacos, Pantalones). Si una no existe, el
+// producto igual aparece en la tienda pero no en el menú.
 // Las fotos son generadas con IA y están en Cloudinary, carpeta demo/.
 
 import mongoose from 'mongoose';
@@ -23,7 +23,7 @@ export const DEMO_PRODUCTS = [
     name: 'Buzo oversize negro',
     price: 54900,
     image: `${IMG}/buzo-oversize-negro.jpg`,
-    category: 'Hombre / Buzos',
+    category: 'Buzos',
     description: 'Pesado, holgado y listo para el frío de Tandil. Va con todo.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(3, 5, 4, 2),
@@ -36,7 +36,7 @@ export const DEMO_PRODUCTS = [
     originalPrice: 58900,
     sale: true,
     image: `${IMG}/buzo-canguro-gris.jpg`,
-    category: 'Hombre / Buzos',
+    category: 'Buzos',
     description: 'El de todos los días. Bolsillo canguro, capucha y gris que combina con cualquier cosa.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(2, 4, 3, 1),
@@ -46,7 +46,7 @@ export const DEMO_PRODUCTS = [
     name: 'Remera oversize negra',
     price: 27900,
     image: `${IMG}/remera-oversize-negra.jpg`,
-    category: 'Hombre / Remeras',
+    category: 'Remeras',
     description: 'Hombro caído, calce suelto. La base de cualquier look.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(6, 8, 6, 3),
@@ -57,7 +57,7 @@ export const DEMO_PRODUCTS = [
     name: 'Remera boxy blanca',
     price: 25900,
     image: `${IMG}/remera-boxy-blanca.jpg`,
-    category: 'Hombre / Remeras',
+    category: 'Remeras',
     description: 'Corte cuadrado y corto. Blanca, limpia, para tirarle cualquier cosa arriba.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(4, 6, 5, 2),
@@ -68,7 +68,7 @@ export const DEMO_PRODUCTS = [
     originalPrice: 29900,
     sale: true,
     image: `${IMG}/remera-oversize-terracota.jpg`,
-    category: 'Hombre / Remeras',
+    category: 'Remeras',
     description: 'Color tierra lavado. Para salir del negro sin perder la onda.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(2, 3, 1, 0),
@@ -78,7 +78,7 @@ export const DEMO_PRODUCTS = [
     name: 'Camisaco escocés',
     price: 64900,
     image: `${IMG}/camisaco-escoces.jpg`,
-    category: 'Hombre / Camisacos',
+    category: 'Camisacos',
     description: 'Cuadros negro y gris. Abierto como campera o cerrado como camisa.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(2, 3, 3, 1),
@@ -88,7 +88,7 @@ export const DEMO_PRODUCTS = [
     name: 'Camisaco gabardina tierra',
     price: 67900,
     image: `${IMG}/camisaco-gabardina-tierra.jpg`,
-    category: 'Hombre / Camisacos',
+    category: 'Camisacos',
     description: 'Gabardina marrón con bolsillos al pecho. Entre camisa y campera, para el entretiempo.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(1, 3, 2, 1),
@@ -99,7 +99,7 @@ export const DEMO_PRODUCTS = [
     name: 'Cargo negro',
     price: 52900,
     image: `${IMG}/cargo-negro.jpg`,
-    category: 'Hombre / Pantalones',
+    category: 'Pantalones',
     description: 'Calce relajado y bolsillos laterales. Aguanta todo el día.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(3, 4, 4, 2),
@@ -111,7 +111,7 @@ export const DEMO_PRODUCTS = [
     originalPrice: 52900,
     sale: true,
     image: `${IMG}/jogger-gris.jpg`,
-    category: 'Hombre / Pantalones',
+    category: 'Pantalones',
     description: 'Frisa, cordón y puño. Para la casa, la calle o el viaje.',
     sizes: ['S', 'M', 'L', 'XL'],
     stockBySize: stock(2, 3, 2, 0),

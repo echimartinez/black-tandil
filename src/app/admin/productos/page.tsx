@@ -370,9 +370,11 @@ export default function AdminProductsPage() {
                 <select value={form.category} onChange={e => setForm(prev => ({ ...prev, category: e.target.value }))} className="w-full border border-[#E3DCD1] px-4 py-3 font-dm text-sm text-[#1C1916] focus:outline-none focus:border-[#1C1916] rounded-sm transition-colors bg-white">
                   <option value="">Seleccioná una categoría</option>
                   {categories.map(cat =>
-                    cat.subcategories?.map((sub: any) => (
-                      <option key={sub.slug} value={`${cat.name} / ${sub.name}`}>{cat.name} / {sub.name}</option>
-                    ))
+                    cat.subcategories?.length
+                      ? cat.subcategories.map((sub: any) => (
+                          <option key={sub.slug} value={`${cat.name} / ${sub.name}`}>{cat.name} / {sub.name}</option>
+                        ))
+                      : <option key={cat.slug} value={cat.name}>{cat.name}</option>
                   )}
                 </select>
               </div>

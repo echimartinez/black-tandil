@@ -33,7 +33,7 @@ describe('productos de muestra', () => {
 
   it('cada producto cae en una de las categorías de la tienda', () => {
     const slugs = ['remeras', 'buzos', 'camisacos', 'pantalones'];
-    for (const p of products) expect(p.category).toMatch(/^Hombre \/ /);
+    for (const p of products) expect(p.category).not.toContain('/');
     for (const p of products) expect(slugs.some(s => matchesCategory(p.category, s))).toBe(true);
   });
 
