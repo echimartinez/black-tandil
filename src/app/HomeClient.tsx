@@ -7,12 +7,14 @@ import Link from "next/link";
 import { Product } from "@/types";
 import ProductCard from "@/components/ProductCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import Carousel3D from "@/components/Carousel3D";
 import { useReveal } from "@/hooks/useReveal";
 
 interface HomeData {
   featured: Product[];
   sale: Product[];
   newest: Product[];
+  carousel?: Product[];
 }
 
 // Grilla bento editorial: 1 producto grande + 2 chicos.
@@ -193,6 +195,8 @@ export default function HomeClient() {
         </div>
       ) : (
         <>
+          <Carousel3D products={data?.carousel ?? []} />
+
           <BentoGrid products={featured} />
 
           <SaleRow
