@@ -141,7 +141,9 @@ export default function HomeClient() {
 
       {/* Hero editorial: foto a sangre, texto abajo a la izquierda sobre un
           degradé suave. Así lo hacen las marcas de calle hoy. */}
-      <section className="relative w-full h-[78svh] min-h-[480px] max-h-[820px] bg-[#1C1916] overflow-hidden">
+      {/* En el celu el hero deja ver la banda arriba del menú inferior:
+          pantalla - header (56) - menú (86) - banda (36) */}
+      <section className="relative w-full h-[calc(100svh-178px)] min-h-[440px] md:h-[78svh] md:min-h-[480px] max-h-[820px] bg-[#1C1916] overflow-hidden">
         <HeroCarousel intervalMs={5000} />
         <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-[#1C1916]/80 via-[#1C1916]/15 to-transparent" />
 

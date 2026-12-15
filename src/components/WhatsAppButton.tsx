@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import { whatsappLink } from "@/lib/seller";
 
-// Botón flotante de WhatsApp, abajo a la izquierda (a la derecha está
-// "volver arriba"). No aparece si el número no está cargado en
-// src/lib/seller.ts, ni dentro del admin.
+// Botón flotante de WhatsApp: abajo a la izquierda en escritorio y a la
+// derecha en el celu, arriba del menú inferior (ver globals.css).
+// No aparece si el número no está cargado en src/lib/seller.ts, ni dentro
+// del admin.
 export default function WhatsAppButton() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin")) return null;
