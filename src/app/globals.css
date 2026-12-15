@@ -690,3 +690,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .shop-seal-ring, .shop-dot { animation: none; }
 }
+
+/* Ficha de producto en celular: barra de compra fija, encima del menú inferior */
+.buy-bar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 999px;
+  background: #1C1916;
+  box-shadow: 0 12px 28px -10px rgba(28, 25, 22, 0.55);
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.buy-bar-on { transform: none; opacity: 1; pointer-events: auto; }
+@media (max-width: 767px) {
+  body.has-buy-bar .whatsapp-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 86px); }
+  body.has-buy-bar .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 86px + 52px + 12px); }
+}
+@media (prefers-reduced-motion: reduce) { .buy-bar { transition: none; } }

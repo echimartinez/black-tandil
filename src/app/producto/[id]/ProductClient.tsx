@@ -32,6 +32,26 @@ export default function ProductClient({ product }: { product: Product }) {
 
   const touchStartX = useRef<number | null>(null);
   const sizesRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLButtonElement>(null);
+  const [showBuyBar, setShowBuyBar] = useState(false);
+
+  // La barra fija aparece cuando el botón "Comprar" ya pasó para arriba
+  // (no antes: arriba de todo el botón está a la vista).
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowBuyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Con la barra a la vista, WhatsApp y "volver arriba" suben para no taparla
+  useEffect(() => {
+    document.body.classList.toggle("has-buy-bar", showBuyBar);
+    return () => document.body.classList.remove("has-buy-bar");
+  }, [showBuyBar]);
 
   const images = product.images?.length ? product.images : [product.image];
   const sizes = product.sizes ?? ["S", "M", "L", "XL"];
@@ -44,7 +64,7 @@ export default function ProductClient({ product }: { product: Product }) {
   const handleAddToCart = () => {
     if (!selectedSize) {
       setSizeError(true);
-      sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     addItem(product, selectedSize);
@@ -173,7 +193,8 @@ export default function ProductClient({ product }: { product: Product }) {
       </div>
 
       <div className="md:pt-2">
-      {/* Info: categoría en pastilla, nombre grande, bajada en serif y precio en tarjeta */}
+      {/* Info: el precio manda. Nombre chico arriba, precio gigante,
+          y talles + botón en la misma tarjeta para comprar sin vueltas. */}
       <div className="px-4 pt-5">
         <div className="flex flex-wrap items-center gap-1.5">
           {catMain && mainSlug ? (
@@ -190,43 +211,88 @@ export default function ProductClient({ product }: { product: Product }) {
               Recién llegado
             </span>
           )}
-          {discount > 0 && (
-            <span className="rounded-full bg-accent text-background px-2.5 py-1.5 font-dm text-[10px] font-bold uppercase tracking-[0.12em]">
-              {discount}% off
-            </span>
-          )}
         </div>
 
-        <h1 className="font-bebas text-[3.4rem] md:text-7xl text-foreground mt-3 leading-[0.86]">{product.name}</h1>
+        <h1 className="font-bebas text-[1.9rem] md:text-[2.4rem] text-foreground mt-2.5 leading-[0.95] tracking-[0.005em]">
+          {product.name}
+        </h1>
 
-        {product.description && (
-          <p className="font-serif-it text-[1.35rem] md:text-[1.6rem] leading-[1.2] text-[#3A342E] mt-2.5">
-            {product.description}
-          </p>
-        )}
-
-        {/* Precio + cómo pagás */}
-        <div className="mt-5 rounded-2xl bg-white/75 ring-1 ring-line shadow-[0_10px_24px_-18px_rgba(28,25,22,0.45)] p-4">
-          <div className="flex items-end gap-3">
-            <p className="font-bebas text-[2.6rem] leading-none text-foreground">
-              ${product.price.toLocaleString("es-AR")}
+        {/* Tarjeta de compra: precio protagonista + talles + botón */}
+        <div className="mt-3 rounded-3xl bg-white ring-1 ring-line shadow-[0_14px_30px_-20px_rgba(28,25,22,0.55)] p-4 md:p-5">
+          <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
+            <p className="font-bebas text-[4.6rem] md:text-[5.6rem] leading-[0.78] text-foreground tracking-[-0.01em]">
+              <span className="text-[0.55em] align-top relative top-[0.12em] mr-0.5">$</span>
+              {product.price.toLocaleString("es-AR")}
             </p>
             {hasOriginal && (
-              <p className="font-dm text-base text-muted/70 line-through mb-1">
-                ${product.originalPrice!.toLocaleString("es-AR")}
-              </p>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="font-dm text-base text-muted/70 line-through">
+                  ${product.originalPrice!.toLocaleString("es-AR")}
+                </span>
+                <span className="rounded-full bg-accent text-background px-2.5 py-1 font-dm text-[11px] font-bold uppercase tracking-[0.08em]">
+                  {discount}% off
+                </span>
+              </div>
             )}
           </div>
-          <div className="mt-3 pt-3 border-t border-dashed border-line">
-            <p className="font-dm text-[11px] text-muted mb-2">Pagás con Mercado Pago</p>
-            <ul className="flex flex-wrap gap-1.5" aria-label="Medios de pago">
-              {["Crédito", "Débito", "Dinero en cuenta"].map(m => (
-                <li key={m} className="rounded-full bg-surface/70 px-2.5 py-1 font-dm text-[11px] font-medium text-foreground/80">
-                  {m}
-                </li>
-              ))}
-            </ul>
+          <p className="mt-2.5 font-dm text-[12px] text-muted">
+            Pagás con <span className="font-semibold text-foreground">Mercado Pago</span>: crédito, débito o dinero en cuenta
+          </p>
+
+          {/* Talles */}
+          <div ref={sizesRef} className="mt-4 pt-4 border-t border-dashed border-line scroll-mt-24">
+            <p className={`mb-2.5 font-dm text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors ${sizeError ? "text-accent" : "text-muted"}`}>
+              {sizeError ? "Elegí tu talle primero" : selectedSize ? `Talle ${selectedSize}` : "Elegí tu talle"}
+            </p>
+            <div className="grid grid-cols-4 gap-2">
+              {sizes.map((size) => {
+                const stock = product.stockBySize?.[size] ?? 99;
+                const outOfStock = stock === 0;
+                return (
+                  <button key={size}
+                    onClick={() => { if (!outOfStock) { setSelectedSize(size); setSizeError(false); } }}
+                    disabled={outOfStock}
+                    aria-pressed={selectedSize === size}
+                    aria-label={outOfStock ? `Talle ${size}, sin stock` : `Talle ${size}`}
+                    className={`h-12 rounded-full font-dm font-semibold text-sm transition-colors ${
+                      selectedSize === size ? "bg-foreground text-background ring-1 ring-foreground"
+                      : outOfStock ? "bg-[#EFEAE2] text-[#BDB5AA] cursor-not-allowed line-through"
+                      : sizeError ? "bg-background text-foreground ring-1 ring-accent"
+                      : "bg-background text-foreground ring-1 ring-line hover:ring-foreground"
+                    }`}>
+                    {size}
+                  </button>
+                );
+              })}
+            </div>
+            {selectedSize && stockForSize !== null && stockForSize !== undefined && stockForSize <= 5 && (
+              <p className="font-dm text-xs text-accent mt-2">Quedan {stockForSize} en este talle</p>
+            )}
           </div>
+
+          <button ref={ctaRef} onClick={handleAddToCart}
+            className={`mt-4 w-full h-14 rounded-full font-dm font-semibold text-[13px] uppercase tracking-[0.14em] transition-colors flex items-center justify-center gap-2 ${
+              added ? "bg-[#2A7D4F] text-white" : "bg-foreground text-background hover:bg-[#3A342E]"
+            }`}>
+            {added ? "✓ Agregado al carrito" : (
+              <>
+                Comprar
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </>
+            )}
+          </button>
+          {whatsappLink() && (
+            <a
+              href={whatsappLink(`¡Hola BLACK! Tengo una duda con el ${product.name}${selectedSize ? ` talle ${selectedSize}` : ""}: `)!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-center justify-center gap-2 font-dm text-xs text-[#4A433C] underline underline-offset-4 hover:text-accent"
+            >
+              ¿Dudas con el talle? Escribinos por WhatsApp
+            </a>
+          )}
         </div>
 
         {/* Lo que te banca la compra (todo lo que ya cumplimos hoy) */}
@@ -244,60 +310,37 @@ export default function ProductClient({ product }: { product: Product }) {
             </li>
           ))}
         </ul>
+
+        {product.description && (
+          <p className="font-serif-it text-[1.3rem] md:text-[1.5rem] leading-[1.2] text-[#3A342E] mt-5">
+            {product.description}
+          </p>
+        )}
       </div>
 
-      {/* Talles */}
-      <div ref={sizesRef} className="px-4 mt-6 scroll-mt-20">
-        <div className="flex items-center justify-between mb-3">
-          <p className={`font-dm text-xs uppercase tracking-widest font-semibold transition-colors ${sizeError ? "text-[#C2532B]" : "text-muted"}`}>
-            {sizeError ? "⚠ Seleccioná un talle" : "Talles"}
+      {/* Celular: barra de compra fija cuando el botón principal ya quedó arriba */}
+      <div
+        className={`buy-bar md:hidden ${showBuyBar ? "buy-bar-on" : ""}`}
+        aria-hidden={!showBuyBar}
+      >
+        <div className="min-w-0 flex-1 pl-2">
+          <p className="font-dm text-[10px] text-background/60 uppercase tracking-[0.12em] truncate">
+            {selectedSize ? `Talle ${selectedSize}` : product.name}
+          </p>
+          <p className="font-bebas text-[1.9rem] leading-none text-background">
+            ${product.price.toLocaleString("es-AR")}
           </p>
         </div>
-        <div className="grid grid-cols-4 gap-2">
-          {sizes.map((size) => {
-            const stock = product.stockBySize?.[size] ?? 99;
-            const outOfStock = stock === 0;
-            return (
-              <button key={size}
-                onClick={() => { if (!outOfStock) { setSelectedSize(size); setSizeError(false); } }}
-                disabled={outOfStock}
-                aria-pressed={selectedSize === size}
-                aria-label={outOfStock ? `Talle ${size}, sin stock` : `Talle ${size}`}
-                className={`h-12 border rounded-lg font-dm font-medium text-sm transition-colors relative ${
-                  selectedSize === size ? "bg-[#1C1916] text-white border-[#1C1916]"
-                  : outOfStock ? "bg-[#EFEAE2] text-[#CCC] border-[#E3DCD1] cursor-not-allowed line-through"
-                  : "bg-white text-[#1C1916] border-[#E3DCD1] hover:border-[#1C1916]"
-                }`}>
-                {size}
-              </button>
-            );
-          })}
-        </div>
-        {selectedSize && stockForSize !== null && stockForSize !== undefined && stockForSize <= 5 && (
-          <p className="font-dm text-xs text-[#C2532B] mt-2">Quedan {stockForSize} en este talle</p>
-        )}
-      </div>
-
-      {/* Botón agregar al carrito */}
-      <div className="px-4 mt-5">
-        <button onClick={handleAddToCart}
-          className={`w-full h-14 rounded-full font-dm font-semibold text-xs uppercase tracking-[0.14em] transition-colors ${
-            added ? "bg-[#2A7D4F] text-white" : "bg-[#1C1916] text-white hover:bg-[#3A342E]"
-          }`}>
-          {added ? "✓ Agregado al carrito" : "Agregar al carrito"}
+        <button
+          onClick={handleAddToCart}
+          tabIndex={showBuyBar ? 0 : -1}
+          className={`h-12 px-6 rounded-full font-dm font-semibold text-[12px] uppercase tracking-[0.14em] transition-colors ${
+            added ? "bg-[#2A7D4F] text-white" : "bg-accent text-background active:bg-[#A9441F]"
+          }`}
+        >
+          {added ? "✓ Listo" : selectedSize ? "Comprar" : "Elegir talle"}
         </button>
-        {whatsappLink() && (
-          <a
-            href={whatsappLink(`¡Hola BLACK! Tengo una duda con el ${product.name}${selectedSize ? ` talle ${selectedSize}` : ""}: `)!}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-center gap-2 font-dm text-xs text-[#4A433C] underline underline-offset-4 hover:text-[#C2532B]"
-          >
-            ¿Dudas con el talle? Escribinos por WhatsApp
-          </a>
-        )}
       </div>
-
       {product.longDescription && (
         <div className="px-4 mt-6">
           <p className="font-dm text-sm text-[#4A433C] leading-relaxed">{product.longDescription}</p>
