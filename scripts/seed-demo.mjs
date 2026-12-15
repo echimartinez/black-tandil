@@ -10,6 +10,7 @@
 // Las fotos son generadas con IA y están en Cloudinary, carpeta demo/.
 
 import mongoose from 'mongoose';
+import { pathToFileURL } from 'node:url';
 
 const IMG = 'https://res.cloudinary.com/dhtnlmmyf/image/upload/f_auto,q_auto/demo';
 
@@ -178,7 +179,8 @@ async function main() {
   await mongoose.disconnect();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL arma bien la ruta también en Windows (C:\...)
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(err => {
     console.error(err.message);
     process.exit(1);
