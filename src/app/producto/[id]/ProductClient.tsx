@@ -84,6 +84,10 @@ export default function ProductClient({ product }: { product: Product }) {
     .map(s => s.trim())
     .filter(Boolean);
   const mainSlug = catMain ? slugify(catMain) : "";
+  const hasOriginal = !!product.originalPrice && product.originalPrice > product.price;
+  const discount = hasOriginal
+    ? Math.round((1 - product.price / product.originalPrice!) * 100)
+    : 0;
   const crumbs: { label: string; href: string }[] = [{ label: "Inicio", href: "/" }];
   if (catMain && mainSlug) {
     crumbs.push({ label: catMain, href: `/categoria/${mainSlug}` });
@@ -169,20 +173,77 @@ export default function ProductClient({ product }: { product: Product }) {
       </div>
 
       <div className="md:pt-2">
-      {/* Info */}
+      {/* Info: categoría en pastilla, nombre grande, bajada en serif y precio en tarjeta */}
       <div className="px-4 pt-5">
-        <span className="text-[11px] font-dm text-muted uppercase tracking-[0.12em]">
-          {product.category ?? "Producto"}
-        </span>
-        <h1 className="font-bebas text-5xl md:text-6xl text-foreground mt-1 leading-[0.9]">{product.name}</h1>
-        {product.description && <p className="font-dm text-sm text-muted mt-1">{product.description}</p>}
-        <div className="flex items-baseline gap-3 mt-3">
-          <p className="font-dm font-medium text-xl text-foreground">${product.price.toLocaleString("es-AR")}</p>
-          {product.originalPrice && (
-            <p className="font-dm text-base text-[#AAA] line-through">${product.originalPrice.toLocaleString("es-AR")}</p>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {catMain && mainSlug ? (
+            <Link
+              href={crumbs[crumbs.length - 1].href}
+              className="inline-flex items-center gap-2 rounded-full bg-foreground text-background pl-2.5 pr-3 py-1.5 font-dm text-[10px] font-semibold uppercase tracking-[0.16em] hover:bg-[#3A342E] transition-colors"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {catSub ?? catMain}
+            </Link>
+          ) : null}
+          {product.isNew && (
+            <span className="rounded-full ring-1 ring-accent text-accent px-2.5 py-1.5 font-dm text-[10px] font-semibold uppercase tracking-[0.16em]">
+              Recién llegado
+            </span>
+          )}
+          {discount > 0 && (
+            <span className="rounded-full bg-accent text-background px-2.5 py-1.5 font-dm text-[10px] font-bold uppercase tracking-[0.12em]">
+              {discount}% off
+            </span>
           )}
         </div>
-        <p className="font-dm text-xs text-muted mt-0.5">Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta</p>
+
+        <h1 className="font-bebas text-[3.4rem] md:text-7xl text-foreground mt-3 leading-[0.86]">{product.name}</h1>
+
+        {product.description && (
+          <p className="font-serif-it text-[1.35rem] md:text-[1.6rem] leading-[1.2] text-[#3A342E] mt-2.5">
+            {product.description}
+          </p>
+        )}
+
+        {/* Precio + cómo pagás */}
+        <div className="mt-5 rounded-2xl bg-white/75 ring-1 ring-line shadow-[0_10px_24px_-18px_rgba(28,25,22,0.45)] p-4">
+          <div className="flex items-end gap-3">
+            <p className="font-bebas text-[2.6rem] leading-none text-foreground">
+              ${product.price.toLocaleString("es-AR")}
+            </p>
+            {hasOriginal && (
+              <p className="font-dm text-base text-muted/70 line-through mb-1">
+                ${product.originalPrice!.toLocaleString("es-AR")}
+              </p>
+            )}
+          </div>
+          <div className="mt-3 pt-3 border-t border-dashed border-line">
+            <p className="font-dm text-[11px] text-muted mb-2">Pagás con Mercado Pago</p>
+            <ul className="flex flex-wrap gap-1.5" aria-label="Medios de pago">
+              {["Crédito", "Débito", "Dinero en cuenta"].map(m => (
+                <li key={m} className="rounded-full bg-surface/70 px-2.5 py-1 font-dm text-[11px] font-medium text-foreground/80">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Lo que te banca la compra (todo lo que ya cumplimos hoy) */}
+        <ul className="mt-3 grid grid-cols-3 gap-2">
+          {[
+            { label: "Entrega coordinada por WhatsApp", icon: <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z M12 12.2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /> },
+            { label: "Si el talle no va, lo cambiamos", icon: <path d="M4 7h13l-3-3 M20 17H7l3 3" /> },
+            { label: "10 días para arrepentirte", icon: <path d="M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" /> },
+          ].map(({ label, icon }) => (
+            <li key={label} className="flex flex-col items-start gap-1.5 rounded-xl bg-surface/50 px-2.5 py-2.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {icon}
+              </svg>
+              <span className="font-dm text-[11px] leading-tight text-foreground/80">{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Talles */}
