@@ -364,7 +364,7 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 18px rgba(28, 25, 22, 0.25);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 .whatsapp-float:hover { transform: scale(1.06); }
 
@@ -374,6 +374,8 @@ body {
   /* WhatsApp a la derecha para no tapar los botones de la izquierda
      (como "Ver la tienda" del hero); "volver arriba" se apila encima */
   .whatsapp-float { left: auto; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
+  /* En la home, mientras se ve el hero, no hace falta: el hero ya tiene su botón */
+  .whatsapp-float-hidden { opacity: 0; transform: scale(0.8); pointer-events: none; }
   .back-to-top { right: 21px; bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px + 52px + 12px); }
 }
 @media (min-width: 768px) {
