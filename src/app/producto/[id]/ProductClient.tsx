@@ -232,7 +232,7 @@ export default function ProductClient({ product }: { product: Product }) {
         {/* Lo que te banca la compra (todo lo que ya cumplimos hoy) */}
         <ul className="mt-3 grid grid-cols-3 gap-2">
           {[
-            { label: "Retirás en Tandil o te lo llevamos", icon: <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z M12 12.2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /> },
+            { label: "Entrega coordinada por WhatsApp", icon: <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z M12 12.2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /> },
             { label: "Si el talle no va, lo cambiamos", icon: <path d="M4 7h13l-3-3 M20 17H7l3 3" /> },
             { label: "10 días para arrepentirte", icon: <path d="M12 7v5l3 2 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" /> },
           ].map(({ label, icon }) => (
