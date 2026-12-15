@@ -4,6 +4,8 @@ import dbConnect from "@/lib/mongodb";
 import ProductModel from "@/model/Product";
 import CategoryModel from "@/model/Category";
 import ProductGrid from "@/components/ProductGrid";
+import ShopIntro from "@/components/ShopIntro";
+import { loadShopChips } from "@/lib/shopNav";
 import { Product } from "@/types";
 import { matchesCategory, isRealSale } from "@/lib/categories";
 
@@ -34,10 +36,10 @@ async function load(slugParts: string[]) {
     const sub = subSlug
       ? category?.subcategories.find(s => s.slug === `${mainSlug}/${subSlug}` || s.slug === subSlug) ?? null
       : null;
-    return { mainSlug, subSlug, category, sub, products };
+    return { mainSlug, subSlug, category, sub, products, allProducts: all };
   } catch (err) {
     console.error("❌ Categoría: no se pudo leer la base", err);
-    return { mainSlug, subSlug, category: null, sub: null, products: [] as Product[] };
+    return { mainSlug, subSlug, category: null, sub: null, products: [] as Product[], allProducts: [] as Product[] };
   }
 }
 
@@ -61,11 +63,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params }: Props) {
   const { categoria } = await params;
   const d = await load(categoria);
+  const chips = await loadShopChips(d.allProducts);
   const pageTitle = d.sub ? `${d.category?.name} / ${d.sub.name}` : titleFor(d);
 
   return (
     <div className="w-full">
-      <nav aria-label="Breadcrumb" className="px-3 md:px-8 pt-5 flex items-center gap-1 text-xs font-dm text-muted">
+      <nav aria-label="Breadcrumb" className="px-4 md:px-8 pt-4 pb-1 flex items-center gap-1 text-xs font-dm text-muted">
         <Link href="/" className="hover:text-[#1C1916] transition-colors">Inicio</Link>
         <span aria-hidden="true">›</span>
         {d.sub ? (
@@ -79,19 +82,20 @@ export default async function CategoryPage({ params }: Props) {
         )}
       </nav>
 
-      <div className="px-3 md:px-8 pt-3 pb-4">
-        <h1 className={`font-bebas text-5xl md:text-7xl leading-[0.9] ${d.category?.highlight ? "text-accent" : "text-foreground"}`}>
-          {pageTitle}
-        </h1>
-      </div>
+      <ShopIntro
+        title={pageTitle}
+        chips={chips}
+        active={`/categoria/${d.mainSlug}`}
+        highlightTitle={d.category?.highlight}
+      />
 
       {!d.sub && d.category && d.category.subcategories.length > 0 && (
-        <div className="px-3 md:px-8 pt-4 flex gap-2 overflow-x-auto scrollbar-none">
+        <div className="px-4 md:px-8 pt-4 flex gap-2 overflow-x-auto scrollbar-none">
           {d.category.subcategories.map(sub => (
             <Link
               key={sub.slug}
               href={`/categoria/${sub.slug}`}
-              className="flex-shrink-0 font-dm text-xs font-semibold uppercase tracking-wider px-4 py-2 border border-line hover:border-foreground transition-colors text-foreground"
+              className="flex-shrink-0 font-dm text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-line hover:border-foreground transition-colors text-foreground"
             >
               {sub.name}
             </Link>

@@ -478,3 +478,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .c3d-glow, .c3d-sheen-on, .c3d-info, .c3d-swipe, .c3d-float, .c3d-letter { animation: none; }
 }
+
+/* ── Encabezado de tienda / categorías: calidez ── */
+.shop-intro {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(194, 83, 43, 0.16) 0%, rgba(194, 83, 43, 0) 55%),
+    linear-gradient(180deg, #F7F3EC 0%, #EFE7DA 100%);
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+.shop-seal { transform: rotate(-10deg); filter: drop-shadow(0 6px 14px rgba(194, 83, 43, 0.28)); }
+.shop-seal-ring { animation: shop-seal-spin 18s linear infinite; }
+@keyframes shop-seal-spin { to { transform: rotate(360deg); } }
+.shop-dot { animation: shop-dot-pulse 2.2s ease-in-out infinite; }
+@keyframes shop-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .shop-seal-ring, .shop-dot { animation: none; }
+}

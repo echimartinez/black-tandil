@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ProductGrid from "@/components/ProductGrid";
+import ShopIntro from "@/components/ShopIntro";
+import { loadShopChips } from "@/lib/shopNav";
 import dbConnect from "@/lib/mongodb";
 import ProductModel from "@/model/Product";
 import { Product } from "@/types";
@@ -26,12 +28,16 @@ async function getProducts(): Promise<Product[] | undefined> {
 
 export default async function TiendaPage() {
   const products = await getProducts();
+  const chips = await loadShopChips(products ?? []);
   return (
     <div className="w-full">
-      <div className="px-3 md:px-8 pt-8 md:pt-12 pb-4">
-        <h1 className="font-bebas text-5xl md:text-7xl leading-[0.9] text-foreground">Tienda</h1>
-        <p className="font-dm text-sm text-muted mt-2">Camisacos, buzos, remeras y pantalones. Hechos para la calle.</p>
-      </div>
+      <ShopIntro
+        title="Tienda"
+        accent="lo que hay en el perchero"
+        description="Camisacos, buzos, remeras y pantalones. Elegí tu talle y llevátelo."
+        chips={products ? chips : []}
+        active="/tienda"
+      />
       <ProductGrid productList={products} />
     </div>
   );

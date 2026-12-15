@@ -161,7 +161,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
     <div className="w-full">
 
       {/* ── Barra Ordenar / Filtrar ── */}
-      <div className="px-3 md:px-8 py-3 flex items-center gap-4 border-b border-line">
+      <div className="px-4 md:px-8 py-3 flex items-center gap-2">
 
         <p className="font-dm text-xs text-muted flex-1">
           {displayProducts.length} {displayProducts.length === 1 ? "producto" : "productos"}
@@ -171,7 +171,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
         <div className="relative" ref={sortRef}>
           <button
             onClick={() => setSortOpen(v => !v)}
-            className="flex items-center gap-1.5 font-dm text-xs font-medium text-foreground py-2"
+            className="flex items-center gap-1.5 font-dm text-xs font-semibold text-foreground px-3.5 py-2 rounded-full bg-white/70 ring-1 ring-line hover:ring-foreground transition-shadow"
             aria-haspopup="listbox" aria-expanded={sortOpen}
           >
             <span>{SORT_LABELS[sort]}</span>
@@ -182,7 +182,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
           </button>
 
           {sortOpen && (
-            <div className="absolute top-full right-0 mt-1 bg-white border border-[#E3DCD1] rounded-sm shadow-lg min-w-[160px] z-30 overflow-hidden">
+            <div className="absolute top-full right-0 mt-2 bg-white border border-[#E3DCD1] rounded-2xl shadow-lg min-w-[170px] z-30 overflow-hidden">
               {(["nuevo", "precio-asc", "precio-desc"] as SortOption[]).map(opt => (
                 <button key={opt} onClick={() => { setSort(opt); setSortOpen(false); }}
                   className={`w-full text-left px-4 py-2.5 font-dm text-xs transition-colors ${
@@ -197,13 +197,13 @@ export default function ProductGrid({ productList }: ProductGridProps) {
 
         {/* Filtrar */}
         <button onClick={openFilterPanel}
-          className="flex items-center gap-1.5 font-dm text-xs font-medium text-foreground py-2">
+          className="flex items-center gap-1.5 font-dm text-xs font-semibold text-foreground px-3.5 py-2 rounded-full bg-white/70 ring-1 ring-line hover:ring-foreground transition-shadow">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
           </svg>
           <span>Filtrar</span>
           {activeFilterCount > 0 && (
-            <span className="bg-[#1C1916] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="bg-accent text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
               {activeFilterCount}
             </span>
           )}
