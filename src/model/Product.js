@@ -17,6 +17,7 @@ const ProductSchema = new mongoose.Schema({
   sale: { type: Boolean, default: false },       // en oferta
   isNew: { type: Boolean, default: false },      // novedad
   featured: { type: Boolean, default: false },   // destacado en home
+  demo: { type: Boolean, default: false },       // producto de muestra (scripts/seed-demo.mjs --borrar lo saca)
   createdAt: { type: Date, default: Date.now },
 });
 

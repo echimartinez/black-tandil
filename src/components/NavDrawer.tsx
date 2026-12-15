@@ -82,10 +82,13 @@ export default function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
               ))}
             </div>
           ) : (
-            categories.map((category) => (
+            categories.map((category) => {
+              // Sin subcategorías la categoría lleva directo a su página
+              const hasSubs = (category.subcategories?.length ?? 0) > 0;
+              return (
               <div key={category.slug}>
                 <button
-                  onClick={() => handleCategoryClick(category.slug)}
+                  onClick={() => hasSubs ? handleCategoryClick(category.slug) : handleSubcategoryClick(category.slug)}
                   className="w-full flex items-center justify-between px-3 py-3 rounded-sm text-left hover:bg-[#EFEAE2] transition-colors"
                 >
                   <span className={`font-dm font-bold text-sm tracking-wide ${
@@ -93,18 +96,24 @@ export default function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
                   }`}>
                     {category.name}
                   </span>
-                  <svg
-                    width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="#AAA" strokeWidth="2.5"
-                    className={`transition-transform duration-200 flex-shrink-0 ${
-                      expandedCategory === category.slug ? "rotate-180" : ""
-                    }`}
-                  >
-                    <polyline points="6 9 12 15 18 9"/>
-                  </svg>
+                  {hasSubs ? (
+                    <svg
+                      width="14" height="14" viewBox="0 0 24 24" fill="none"
+                      stroke="#AAA" strokeWidth="2.5"
+                      className={`transition-transform duration-200 flex-shrink-0 ${
+                        expandedCategory === category.slug ? "rotate-180" : ""
+                      }`}
+                    >
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  ) : (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AAA" strokeWidth="2.5" className="flex-shrink-0">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  )}
                 </button>
 
-                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                {hasSubs && <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
                   expandedCategory === category.slug ? "max-h-64" : "max-h-0"
                 }`}>
                   <div className="pb-1">
@@ -123,11 +132,12 @@ export default function NavDrawer({ isOpen, onClose }: NavDrawerProps) {
                       </button>
                     ))}
                   </div>
-                </div>
+                </div>}
 
                 <div className="mx-3 h-px bg-[#ECE6DD]" />
               </div>
-            ))
+              );
+            })
           )}
         </div>
 
