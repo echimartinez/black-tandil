@@ -371,8 +371,10 @@ body {
 /* Que el contenido y los botones flotantes no queden tapados por la barra */
 @media (max-width: 767px) {
   body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-  .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
-  .whatsapp-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
+  /* WhatsApp a la derecha para no tapar los botones de la izquierda
+     (como "Ver la tienda" del hero); "volver arriba" se apila encima */
+  .whatsapp-float { left: auto; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px); }
+  .back-to-top { right: 21px; bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 12px + 52px + 12px); }
 }
 @media (min-width: 768px) {
   .bottom-nav { display: none; }
