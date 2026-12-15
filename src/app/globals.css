@@ -458,6 +458,23 @@ body {
   0%, 100% { transform: translateX(-3px); }
   50% { transform: translateX(3px); }
 }
+/* La prenda del frente levita */
+.c3d-float {
+  animation: c3d-float 3.6s ease-in-out infinite;
+}
+@keyframes c3d-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-0.6deg); }
+}
+/* Nombre letra por letra */
+.c3d-letter {
+  display: inline-block;
+  animation: c3d-letter 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+@keyframes c3d-letter {
+  from { opacity: 0; transform: translateY(0.45em) rotate(8deg); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .c3d-glow, .c3d-sheen-on, .c3d-info, .c3d-swipe { animation: none; }
+  .c3d-glow, .c3d-sheen-on, .c3d-info, .c3d-swipe, .c3d-float, .c3d-letter { animation: none; }
 }

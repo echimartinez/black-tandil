@@ -45,6 +45,9 @@ export default function Carousel3D({ products }: { products: Product[] }) {
   const lastTouch = useRef(0);
   const inView = useRef(false);
   const reduced = useRef(false);
+  // Entrada: 0 = todas apiladas en el centro, 1 = anillo abierto
+  const spread = useRef(1);
+  const entered = useRef(false);
 
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
@@ -56,9 +59,11 @@ export default function Carousel3D({ products }: { products: Product[] }) {
     if (!ring) return;
     const a = angle.current;
     const lean = Math.max(-8, Math.min(8, vel.current * 0.02)); // se inclina al girar rápido
-    ring.style.setProperty("--r", `${radius.current}px`);
+    const sp = spread.current;
+    const rad = radius.current * sp;
+    ring.style.setProperty("--r", `${rad}px`);
     ring.style.transform =
-      `translateZ(${-radius.current}px) rotateX(${TILT_X + tilt.current.y}deg) rotateY(${a + tilt.current.x}deg) rotateZ(${lean * 0.25}deg)`;
+      `translateZ(${-rad}px) rotateX(${TILT_X + tilt.current.y}deg) rotateY(${a + tilt.current.x}deg) rotateZ(${lean * 0.25}deg)`;
 
     for (let i = 0; i < n; i++) {
       const el = cardRefs.current[i];
@@ -67,7 +72,8 @@ export default function Carousel3D({ products }: { products: Product[] }) {
       const depth = Math.cos((rel * Math.PI) / 180);   // 1 frente, -1 atrás
       const front = Math.max(0, depth);
       // Las de atrás se ven apagadas, como el fondo de la vidriera
-      el.style.opacity = String(depth < 0 ? 0.22 + 0.1 * depth : 0.3 + 0.7 * front ** 1.5);
+      const op = depth < 0 ? 0.22 + 0.1 * depth : 0.3 + 0.7 * front ** 1.5;
+      el.style.opacity = String(op * Math.min(1, 0.15 + sp));
       el.style.filter = `brightness(${(0.35 + 0.65 * front).toFixed(3)}) saturate(${(0.6 + 0.4 * front).toFixed(3)})`;
       el.style.zIndex = String(Math.round(depth * 100) + 100);
     }
@@ -148,15 +154,60 @@ export default function Carousel3D({ products }: { products: Product[] }) {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || n < 3) return;
-    const io = new IntersectionObserver(([e]) => { inView.current = e.isIntersecting; }, { threshold: 0.35 });
+    // Antes de verse, las prendas quedan apiladas como un mazo
+    if (!entered.current && !reduced.current) { spread.current = 0; paint(); }
+    let introRaf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      inView.current = e.isIntersecting;
+      if (e.isIntersecting && !entered.current) {
+        entered.current = true;
+        if (reduced.current) return;
+        // Entrada en espiral: el mazo se abre en anillo mientras da una vuelta y media
+        lastTouch.current = clock() - IDLE_MS + 1800; // el giro solo espera a que termine
+        const from = target.current + 540;
+        const t0 = clock();
+        const grow = () => {
+          // Si lo agarran con el dedo a mitad de la entrada, manda el dedo
+          if (drag.current) { spread.current = 1; return; }
+          const k = Math.min(1, (clock() - t0) / 1900);
+          const ease = 1 - (1 - k) ** 4;
+          spread.current = 1 - (1 - Math.min(1, k * 1.25)) ** 3;
+          angle.current = from + (target.current - from) * ease;
+          vel.current = 0;
+          paint();
+          if (k < 1) introRaf = requestAnimationFrame(grow);
+        };
+        introRaf = requestAnimationFrame(grow);
+      }
+    }, { threshold: 0.3 });
     io.observe(stage);
     const timer = window.setInterval(() => {
       if (reduced.current || paused || !inView.current || document.hidden || drag.current) return;
       if (clock() - lastTouch.current < IDLE_MS) return;
       goTo(1);
     }, AUTO_MS);
-    return () => { io.disconnect(); window.clearInterval(timer); };
-  }, [n, paused, goTo]);
+    return () => { io.disconnect(); window.clearInterval(timer); cancelAnimationFrame(introRaf); };
+  }, [n, paused, goTo, paint, tick]);
+
+  // Celu: inclinás el teléfono y el anillo se inclina con vos (giroscopio).
+  // Solo donde no pide permiso (Android); en iPhone queda el swipe.
+  useEffect(() => {
+    if (n < 3 || typeof window === "undefined" || !("DeviceOrientationEvent" in window)) return;
+    const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    if (typeof DOE.requestPermission === "function") return;
+    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let base: number | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (!inView.current || e.gamma == null || e.beta == null) return;
+      if (base == null) base = e.beta;
+      const clamp = (v: number, m: number) => Math.max(-m, Math.min(m, v));
+      tilt.current = { x: clamp(e.gamma, 30) * 0.35, y: clamp(base - e.beta, 25) * 0.25 };
+      tick();
+    };
+    window.addEventListener("deviceorientation", onTilt);
+    return () => window.removeEventListener("deviceorientation", onTilt);
+  }, [n, tick]);
 
   useEffect(() => () => { if (raf.current != null) cancelAnimationFrame(raf.current); }, []);
 
@@ -308,7 +359,7 @@ export default function Carousel3D({ products }: { products: Product[] }) {
                 className="c3d-card absolute left-1/2 top-[45%] w-[42vw] max-w-[220px] md:w-[270px] md:max-w-none"
                 style={{ transform: `translate(-50%, -50%) rotateY(${i * step}deg) translateZ(var(--r, 300px))` }}
               >
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#2A2622] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
+                <div className={`relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#2A2622] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ${isFront ? "c3d-float" : ""}`}>
                   <Image
                     src={p.image}
                     alt={p.name}
@@ -334,7 +385,20 @@ export default function Carousel3D({ products }: { products: Product[] }) {
           {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </p>
         <div key={idOf(current)} className="c3d-info mt-1 min-h-[4rem]" aria-live="polite">
-          <h3 className="font-serif-it text-[1.7rem] md:text-4xl leading-tight">{current.name}</h3>
+          <h3 className="font-serif-it text-[1.7rem] md:text-4xl leading-tight" aria-label={current.name}>
+            {/* El nombre entra letra por letra */}
+            {current.name.split(" ").map((word, w, words) => {
+              const before = words.slice(0, w).join(" ").length + (w ? 1 : 0);
+              return (
+                <span key={w} aria-hidden="true" className="inline-block whitespace-nowrap">
+                  {[...word].map((ch, c) => (
+                    <span key={c} className="c3d-letter" style={{ animationDelay: `${(before + c) * 28}ms` }}>{ch}</span>
+                  ))}
+                  {w < words.length - 1 ? "\u00A0" : ""}
+                </span>
+              );
+            })}
+          </h3>
           <p className="font-dm text-sm mt-1 text-[#F7F3EC]/80">
             {money(current.price)}
             {current.originalPrice && (
