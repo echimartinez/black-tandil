@@ -37,7 +37,7 @@ export default function ShopIntro({ title, accent, description, chips, active, h
       <div className="relative px-4 md:px-8 pt-5 md:pt-12 pb-4 md:pb-7 pr-[100px] md:pr-[180px]">
         <p className="inline-flex items-center gap-2 rounded-full bg-foreground text-background pl-2.5 pr-3 py-1.5 font-dm text-[10px] font-semibold uppercase tracking-[0.16em]">
           <span className="shop-dot w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-          Desde Tandil
+          Ropa urbana
         </p>
 
         <h1 className={`mt-3 md:mt-4 font-bebas text-[3.6rem] md:text-8xl leading-[0.85] ${highlightTitle ? "text-accent" : "text-foreground"}`}>
@@ -59,7 +59,7 @@ export default function ShopIntro({ title, accent, description, chips, active, h
       </div>
 
       {chips.length > 1 && (
-        <nav aria-label="Categorías" className="relative px-4 md:px-8 pb-5 flex gap-2 overflow-x-auto scrollbar-none">
+        <nav aria-label="Categorías" className="relative px-4 md:px-8 pb-5 flex flex-wrap gap-2">
           {chips.map(chip => {
             const isActive = chip.href === active;
             return (
@@ -67,7 +67,7 @@ export default function ShopIntro({ title, accent, description, chips, active, h
                 key={chip.href}
                 href={chip.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex-shrink-0 inline-flex items-center gap-2 rounded-full pl-4 pr-1.5 py-1.5 font-dm text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full pl-3.5 pr-1.5 py-1.5 font-dm text-xs font-semibold transition-colors ${
                   isActive
                     ? "bg-foreground text-background"
                     : chip.highlight

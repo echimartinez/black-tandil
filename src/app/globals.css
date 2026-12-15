@@ -144,7 +144,7 @@ body {
   top: 0;
   z-index: 40;
   padding-top: env(safe-area-inset-top, 0px);
-  background: #121110;
+  background: #000;
   color: #fff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -182,8 +182,9 @@ body {
   line-height: 1;
   letter-spacing: 0.01em;
   color: #fff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
 }
-.site-header-link { color: #B8B3AD; transition: color 0.2s ease; }
+.site-header-link { color: #fff; transition: color 0.2s ease; }
 
 /* Buscador desplegable debajo del header */
 .header-search-backdrop {
@@ -201,7 +202,7 @@ body {
   left: 0;
   right: 0;
   top: 100%;
-  background: #121110;
+  background: #000;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0 0 24px 24px;
   box-shadow: 0 18px 36px rgba(18, 17, 16, 0.3);
