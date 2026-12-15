@@ -59,32 +59,37 @@ export default function ShopIntro({ title, accent, description, chips, active, h
       </div>
 
       {chips.length > 1 && (
-        <nav aria-label="Categorías" className="relative px-4 md:px-8 pb-5 flex flex-wrap gap-2">
-          {chips.map(chip => {
-            const isActive = chip.href === active;
-            return (
-              <Link
-                key={chip.href}
-                href={chip.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-full pl-3.5 pr-1.5 py-1.5 font-dm text-xs font-semibold transition-colors ${
-                  isActive
-                    ? "bg-foreground text-background"
-                    : chip.highlight
-                      ? "bg-accent/10 text-accent hover:bg-accent/15"
-                      : "bg-white/70 text-foreground ring-1 ring-line hover:ring-foreground"
-                }`}
-              >
-                {chip.name}
-                <span className={`min-w-[22px] h-[22px] px-1.5 rounded-full inline-flex items-center justify-center text-[10px] font-bold ${
-                  isActive ? "bg-accent text-white" : "bg-surface text-muted"
-                }`}>
-                  {chip.count}
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="relative px-4 md:px-8 pb-5">
+          {/* Selector: todas las categorías juntas en una sola barra */}
+          <nav
+            aria-label="Categorías"
+            className="flex w-full md:w-auto md:inline-flex items-stretch gap-0.5 overflow-x-auto scrollbar-none rounded-full bg-white/80 p-1 ring-1 ring-line shadow-[0_6px_18px_-10px_rgba(28,25,22,0.35)]"
+          >
+            {chips.map(chip => {
+              const isActive = chip.href === active;
+              return (
+                <Link
+                  key={chip.href}
+                  href={chip.href}
+                  aria-current={isActive ? "page" : undefined}
+                  aria-label={`${chip.name}, ${chip.count} ${chip.count === 1 ? "producto" : "productos"}`}
+                  className={`flex-auto md:flex-none inline-flex items-start justify-center gap-[3px] rounded-full px-2 md:px-5 py-2.5 font-dm text-[12px] tracking-[-0.01em] md:text-[13px] font-semibold leading-none whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "bg-foreground text-background shadow-sm"
+                      : chip.highlight
+                        ? "text-accent hover:bg-accent/10"
+                        : "text-foreground/75 hover:text-foreground hover:bg-surface/70"
+                  }`}
+                >
+                  {chip.name}
+                  <sup className={`hidden md:inline text-[9px] font-bold leading-none -mt-[3px] ${isActive ? "text-accent" : "text-muted/70"}`}>
+                    {chip.count}
+                  </sup>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       )}
     </section>
   );
