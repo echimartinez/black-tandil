@@ -73,7 +73,7 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
                   className="object-cover"
                 />
               </span>
-              <span className="absolute inset-0 bg-gradient-to-t from-[#1C1916]/85 via-[#1C1916]/25 to-[#1C1916]/10" aria-hidden="true" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#1C1916]/90 via-[#1C1916]/45 via-45% to-[#1C1916]/5" aria-hidden="true" />
 
               {/* Franja cerrada: nombre vertical */}
               <span className="cat-acc-tab absolute inset-y-0 left-0 w-[var(--c)] flex items-end justify-center pb-4" aria-hidden="true">
@@ -84,7 +84,7 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
 
               {/* Panel abierto: nombre, cantidad y "Ver" */}
               <span className="cat-acc-info absolute left-0 bottom-0 p-4 md:p-6 flex flex-col items-start gap-2 w-[calc(100%-var(--c))]" aria-hidden={!isOpen}>
-                <span className="font-dm text-[10px] uppercase tracking-[0.18em] font-semibold text-white/75">
+                <span className="inline-flex items-center rounded-full bg-[#1C1916]/70 px-2.5 py-1 font-dm text-[10px] uppercase tracking-[0.18em] font-semibold text-white">
                   {c.count} {c.count === 1 ? "prenda" : "prendas"}
                 </span>
                 <span className="font-bebas text-white text-[2.6rem] md:text-7xl leading-[0.85]">{c.name}</span>
