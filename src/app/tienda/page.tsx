@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import ProductGrid from "@/components/ProductGrid";
 import ShopIntro from "@/components/ShopIntro";
+import CategoryAccordion, { type AccordionCategory } from "@/components/CategoryAccordion";
+import { matchesCategory } from "@/lib/categories";
 import { loadShopChips } from "@/lib/shopNav";
 import dbConnect from "@/lib/mongodb";
 import ProductModel from "@/model/Product";
@@ -26,9 +28,24 @@ async function getProducts(): Promise<Product[] | undefined> {
   }
 }
 
+// Acordeón: una foto real por categoría (la prenda más nueva que tenga foto).
+// Sin "Todo" ni ofertas, y como mucho 5 para que en el celu se lean.
+function buildAccordion(chips: Awaited<ReturnType<typeof loadShopChips>>, products: Product[]): AccordionCategory[] {
+  const out: AccordionCategory[] = [];
+  for (const chip of chips) {
+    if (chip.href === "/tienda" || chip.href === "/categoria/sale") continue;
+    const slug = chip.href.replace("/categoria/", "");
+    const withPhoto = products.find(p => p.image && matchesCategory(p.category, slug));
+    if (withPhoto) out.push({ name: chip.name, href: chip.href, count: chip.count, image: withPhoto.image });
+    if (out.length === 5) break;
+  }
+  return out;
+}
+
 export default async function TiendaPage() {
   const products = await getProducts();
   const chips = await loadShopChips(products ?? []);
+  const accordion = products ? buildAccordion(chips, products) : [];
   return (
     <div className="w-full">
       <ShopIntro
@@ -38,7 +55,8 @@ export default async function TiendaPage() {
         chips={products ? chips : []}
         active="/tienda"
       />
-      <ProductGrid productList={products} />
+      <CategoryAccordion categories={accordion} />
+      <ProductGrid productList={products} eagerFirst={accordion.length < 2} />
     </div>
   );
 }

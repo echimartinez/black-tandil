@@ -31,6 +31,20 @@ export default function HeroCarousel({
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const touchX = useRef<number | null>(null);
+  // Las otras fotos se bajan recién cuando terminó de cargar la página:
+  // la primera visita (desde Instagram) solo espera la foto 1.
+  const [restReady, setRestReady] = useState(false);
+
+  useEffect(() => {
+    const ready = () => setRestReady(true);
+    if (document.readyState === "complete") {
+      const t = setTimeout(ready, 1200);
+      return () => clearTimeout(t);
+    }
+    const onLoad = () => setTimeout(ready, 1200);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -71,14 +85,18 @@ export default function HeroCarousel({
           className={`hero-slide ${i === active ? "hero-slide-active" : ""}`}
           aria-hidden={i !== active}
         >
-          <Image
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            priority={i === 0}
-            sizes="100vw"
-            className="object-cover"
-          />
+          {(i === 0 || restReady || i === active) && (
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              preload={i === 0}
+              fetchPriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
         </div>
       ))}
 

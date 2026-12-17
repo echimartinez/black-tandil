@@ -5,7 +5,6 @@ import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import Header from "@/components/Header";
 import AuthProvider from "@/components/AuthProvider";
-import SplashScreen from "@/components/SplashScreen";
 import ScrollUtils from "@/components/ScrollUtils";
 import BottomNav from "@/components/BottomNav";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -78,19 +77,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${bebas.variable} ${archivo.variable} ${serif.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Antes de pintar: si el splash ya se vio en esta sesión, lo ocultamos
-            para que no aparezca ni un instante al recargar o entrar a otra página. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "try{if(sessionStorage.getItem('black_splash_seen')==='1')document.documentElement.classList.add('splash-seen')}catch(e){}",
-          }}
-        />
-      </head>
       <body className="min-h-screen flex flex-col bg-[#EFEAE2] text-[#1C1916] overflow-x-hidden">
         <GoogleAnalytics />
         <AuthProvider>
-          <SplashScreen />
           <ScrollUtils />
           <CartProvider>
             <Header />
