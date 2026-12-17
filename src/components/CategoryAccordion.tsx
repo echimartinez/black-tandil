@@ -26,7 +26,7 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
   return (
     <section aria-label="Elegí por dónde arrancar" className="px-3 md:px-8 pb-2 md:pb-4">
       <div
-        className="cat-acc relative h-[230px] md:h-[380px] rounded-2xl overflow-hidden bg-[#1C1916]"
+        className="cat-acc relative h-[230px] md:h-[400px] rounded-2xl overflow-hidden bg-[#1C1916]"
         style={{ "--n": n } as React.CSSProperties}
       >
         {categories.map((c, i) => {
@@ -54,7 +54,11 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
                 if (window.matchMedia("(hover: hover)").matches) setOpen(i);
                 e.currentTarget.blur();
               }}
-              onFocus={() => setOpen(i)}
+              onFocus={(e) => {
+                // Solo con teclado: con el dedo el foco llega antes del click
+                // y abriría la franja antes de tiempo (el toque entraría directo).
+                if (e.currentTarget.matches(":focus-visible")) setOpen(i);
+              }}
               className="cat-acc-panel absolute inset-y-0 left-0 block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               style={{ transform: `translateX(${x})`, zIndex: i + 1 }}
             >
@@ -63,7 +67,7 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
                   src={c.image}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 60vw, 70vw"
+                  sizes="(min-width: 1200px) 50vw, (min-width: 768px) 60vw, 70vw"
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchPriority={i === 0 ? "high" : "auto"}
                   className="object-cover"
