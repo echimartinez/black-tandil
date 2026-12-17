@@ -25,9 +25,11 @@ const EMPTY_FILTERS: Filters = { sizes: [], priceMin: null, priceMax: null, solo
 
 interface ProductGridProps {
   productList?: Product[];
+  /** Carga la primera foto sin esperar (false si arriba hay otra imagen principal). */
+  eagerFirst?: boolean;
 }
 
-export default function ProductGrid({ productList }: ProductGridProps) {
+export default function ProductGrid({ productList, eagerFirst = true }: ProductGridProps) {
   const router = useRouter();
 
   const [dbProducts, setDbProducts] = useState<Product[]>([]);
@@ -259,7 +261,7 @@ export default function ProductGrid({ productList }: ProductGridProps) {
             <ProductCard
               key={String(product._id ?? product.id)}
               product={product}
-              index={index}
+              index={eagerFirst ? index : index + 1}
               variant="grid"
             />
           ))}

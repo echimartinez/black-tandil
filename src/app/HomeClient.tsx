@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Product } from "@/types";
 import ProductCard from "@/components/ProductCard";
 import HeroCarousel from "@/components/HeroCarousel";
-import Carousel3D from "@/components/Carousel3D";
+import LazyCarousel3D from "@/components/LazyCarousel3D";
 import { useReveal } from "@/hooks/useReveal";
 
 interface HomeData {
@@ -125,7 +125,6 @@ function BrandStory() {
 }
 
 export default function HomeClient() {
-  const router = useRouter();
   const [data, setData] = useState<HomeData | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -154,20 +153,26 @@ export default function HomeClient() {
           <p className="hero-enter font-dm text-[11px] uppercase tracking-[0.2em] text-white/80">
             Streetwear · Tandil
           </p>
-          <h1 className="hero-enter font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2" style={{ animationDelay: "0.08s" }}>
-            Nueva<br /><span className="font-serif-it text-[17vw] md:text-[10rem] leading-[0.8]">colección</span>
+          {/* Tipografía cinética: cada línea sube desde atrás de una máscara,
+              una sola vez (solo transform). El botón NO se anima: se ve y se
+              puede tocar desde el primer cuadro. */}
+          <h1 className="kin-title font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2">
+            <span className="kin-line"><span className="kin-word">Nueva</span></span>
+            <span className="kin-line kin-line-serif">
+              <span className="kin-word font-serif-it text-[17vw] md:text-[10rem] leading-[0.8]" style={{ animationDelay: "0.12s" }}>colección</span>
+            </span>
+            <span className="kin-underline" aria-hidden="true" />
           </h1>
-          <p className="hero-enter font-dm text-sm md:text-base text-white/85 mt-4 max-w-sm" style={{ animationDelay: "0.16s" }}>
+          <p className="hero-enter font-dm text-sm md:text-base text-white/85 mt-4 max-w-sm" style={{ animationDelay: "0.3s" }}>
             Ropa urbana desde Tandil. Envíos a todo el país.
           </p>
-          <button
-            onClick={() => router.push("/tienda")}
-            className="hero-enter pointer-events-auto mt-6 inline-flex items-center gap-3 bg-background text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 rounded-full hover:bg-accent hover:text-white transition-colors"
-            style={{ animationDelay: "0.24s" }}
+          <Link
+            href="/tienda"
+            className="pointer-events-auto mt-6 inline-flex items-center gap-3 bg-background text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 rounded-full hover:bg-accent hover:text-white transition-colors"
           >
-            Ver la tienda
+            Ver colección
             <span aria-hidden="true">→</span>
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -195,7 +200,7 @@ export default function HomeClient() {
         </div>
       ) : (
         <>
-          <Carousel3D products={data?.carousel ?? []} />
+          <LazyCarousel3D products={data?.carousel ?? []} />
 
           <BentoGrid products={featured} />
 

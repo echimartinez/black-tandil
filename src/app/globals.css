@@ -120,10 +120,39 @@ body {
   animation: heroEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 @keyframes heroEnter { to { opacity: 1; transform: translateY(0); } }
+
+/* Tipografía cinética del hero: cada línea sube desde atrás de una máscara
+   una sola vez (solo transform, nada mueve el layout). El texto existe y se
+   lee desde el HTML; si no hay animación, queda quieto en su lugar. */
+.kin-title { position: relative; display: inline-block; }
+.kin-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.kin-line-serif { padding-right: 0.12em; }
+.kin-word {
+  display: inline-block;
+  transform: translateY(105%) skewY(6deg);
+  transform-origin: left bottom;
+  animation: kinUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.kin-underline {
+  position: absolute;
+  left: 0.04em;
+  bottom: -0.02em;
+  width: 62%;
+  height: 0.06em;
+  min-height: 3px;
+  background: #C2532B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: kinLine 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+@keyframes kinUp { to { transform: translateY(0) skewY(0); } }
+@keyframes kinLine { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: opacity 0.4s ease; transform: none !important; }
   .hero-bar-active { animation: none; transform: scaleX(1); }
   .hero-enter { animation: none; opacity: 1; transform: none; }
+  .kin-word, .kin-underline { animation: none; transform: none; }
 }
 
 /* ============================================
@@ -588,9 +617,6 @@ body {
   display: none;
 }
 
-/* Splash ya visto en esta sesión: no se pinta (ver layout.tsx) */
-.splash-seen .sp-root { display: none !important; }
-
 /* Banda que corre en la home */
 .marquee { width: max-content; animation: marquee 28s linear infinite; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -716,3 +742,36 @@ body {
   body.has-buy-bar .back-to-top { bottom: calc(86px + env(safe-area-inset-bottom, 0px) + 86px + 52px + 12px); }
 }
 @media (prefers-reduced-motion: reduce) { .buy-bar { transition: none; } }
+
+/* ============================================
+   ACORDEÓN DE CATEGORÍAS (tienda)
+   Solo transform y opacity: cada panel mide lo mismo que el abierto
+   (100% - franjas) y se corre en X. La foto se centra en lo visible.
+   ============================================ */
+.cat-acc { --c: 52px; }
+@media (min-width: 768px) { .cat-acc { --c: 110px; } }
+.cat-acc-panel {
+  width: calc(100% - (var(--n) - 1) * var(--c));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-acc-media {
+  transform: translateX(calc(-50% + var(--c) / 2)) scale(1.08);
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cat-acc-panel[data-open] .cat-acc-media { transform: none; }
+.cat-acc-tab { transition: opacity 0.3s ease; }
+.cat-acc-panel[data-open] .cat-acc-tab { opacity: 0; }
+.cat-acc-info {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cat-acc-panel[data-open] .cat-acc-info {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat-acc-panel, .cat-acc-media, .cat-acc-tab, .cat-acc-info { transition: none; }
+}
