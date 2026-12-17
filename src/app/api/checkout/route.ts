@@ -5,6 +5,7 @@ import dbConnect from "../../../lib/mongodb";
 import Order from "../../../model/Order";
 import Product from "../../../model/Product";
 import { auth } from "@/auth";
+import { parseCheckoutDetails, shippingCost, ShippingError, SHIPPING_ZONES } from "@/lib/shipping";
 
 // Lo único que tomamos del navegador es QUÉ quiere comprar (id, talle, cantidad).
 // Nombre, precio, imagen y stock salen siempre de la base: así nadie puede
@@ -51,12 +52,15 @@ export async function POST(req: Request) {
   try {
     await dbConnect();
     const session = await auth();
-    const { items } = await req.json();
+    const { items, customer: rawCustomer, shipping: rawShipping } = await req.json();
 
     let requested: RequestedItem[];
+    let details: ReturnType<typeof parseCheckoutDetails>;
     try {
       requested = parseRequestedItems(items);
+      details = parseCheckoutDetails(rawCustomer, rawShipping);
     } catch (e: any) {
+      if (!(e instanceof CheckoutError || e instanceof ShippingError)) throw e;
       return new Response(JSON.stringify({ error: e.message }), { status: 400 });
     }
 
@@ -100,7 +104,11 @@ export async function POST(req: Request) {
     if (!baseUrl) throw new Error("NEXT_PUBLIC_BASE_URL no está configurada.");
 
     const pedidoId = `pago_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const totalAmount = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+    const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+    const { customer, shipping, zone } = details;
+    const zoneInfo = SHIPPING_ZONES[zone];
+    const envio = shippingCost(zone, subtotal);
+    const totalAmount = subtotal + envio;
 
     await Order.create({
       external_reference: pedidoId,
@@ -108,6 +116,9 @@ export async function POST(req: Request) {
       amount: totalAmount,
       status: "pending",
       userId: session?.user?.id ?? null,
+      shippingCost: envio,
+      customer,
+      shipping: { ...shipping, zone, label: zoneInfo.label },
       items: lines.map(l => ({
         productId: l.product._id,
         name: l.product.name,
@@ -127,7 +138,20 @@ export async function POST(req: Request) {
           unit_price: l.price,
           quantity: l.quantity,
           currency_id: "ARS",
-        })),
+        })).concat(envio > 0 ? [{
+          // El envío va como un ítem más: así el monto que cobra MP es el
+          // mismo que guardamos en la orden y processPayment lo valida entero.
+          id: "envio",
+          title: zoneInfo.label,
+          unit_price: envio,
+          quantity: 1,
+          currency_id: "ARS",
+        }] : []),
+        payer: {
+          name: customer.name,
+          email: customer.email,
+          phone: { number: customer.phone },
+        },
         notification_url: `${baseUrl}/api/webhook`,
         external_reference: pedidoId,
         // Las tres vuelven a /success, que muestra el estado según el `status`
