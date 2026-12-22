@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Product } from "@/types";
 import ProductCard from "@/components/ProductCard";
-import HeroCarousel from "@/components/HeroCarousel";
+import HomeHero from "@/components/HomeHero";
 import LazyCarousel3D from "@/components/LazyCarousel3D";
 import { useReveal } from "@/hooks/useReveal";
 
@@ -140,41 +140,8 @@ export default function HomeClient() {
   return (
     <div className="w-full pb-20">
 
-      {/* Hero editorial: foto a sangre, texto abajo a la izquierda sobre un
-          degradé suave. Así lo hacen las marcas de calle hoy. */}
-      {/* En el celu el hero deja ver la banda arriba del menú inferior:
-          pantalla - header (56) - banda (36) - menú con el carrito que
-          sobresale (108) */}
-      <section className="relative w-full h-[calc(100svh-200px)] min-h-[440px] md:h-[78svh] md:min-h-[480px] max-h-[820px] bg-[#1C1916] overflow-hidden">
-        <HeroCarousel intervalMs={5000} />
-        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-t from-[#1C1916]/80 via-[#1C1916]/15 to-transparent" />
-
-        <div className="absolute inset-x-0 bottom-0 z-10 px-5 md:px-10 pb-10 md:pb-14 md:max-w-6xl md:mx-auto pointer-events-none">
-          <p className="hero-enter font-dm text-[11px] uppercase tracking-[0.2em] text-white/80">
-            Streetwear · Tandil
-          </p>
-          {/* Tipografía cinética: cada línea sube desde atrás de una máscara,
-              una sola vez (solo transform). El botón NO se anima: se ve y se
-              puede tocar desde el primer cuadro. */}
-          <h1 className="kin-title font-bebas text-[15vw] md:text-[9rem] leading-[0.85] text-white mt-2">
-            <span className="kin-line"><span className="kin-word">Nueva</span></span>
-            <span className="kin-line kin-line-serif">
-              <span className="kin-word font-serif-it text-[17vw] md:text-[10rem] leading-[0.8]" style={{ animationDelay: "0.12s" }}>colección</span>
-            </span>
-            <span className="kin-underline" aria-hidden="true" />
-          </h1>
-          <p className="hero-enter font-dm text-sm md:text-base text-white/85 mt-4 max-w-sm" style={{ animationDelay: "0.3s" }}>
-            Ropa urbana desde Tandil. Envíos a todo el país.
-          </p>
-          <Link
-            href="/tienda"
-            className="pointer-events-auto mt-6 inline-flex items-center gap-3 bg-background text-foreground font-dm font-semibold text-xs uppercase tracking-[0.14em] h-12 px-7 rounded-full hover:bg-accent hover:text-white transition-colors"
-          >
-            Ver colección
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
+      {/* Hero sin fotos: tipografía + la sierra de Tandil (ver HomeHero) */}
+      <HomeHero />
 
       {/* Banda que corre: le da ritmo y tono de marca */}
       <div className="bg-accent text-white overflow-hidden py-2.5" aria-hidden="true">
