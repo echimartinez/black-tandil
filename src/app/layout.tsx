@@ -30,6 +30,9 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
+  // Pesa ~90 KB: no la precargamos para que la foto principal (lo que el
+  // cliente vino a ver) baje primero. Mientras tanto se ve la letra del sistema.
+  preload: false,
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://somosblack.ar";
