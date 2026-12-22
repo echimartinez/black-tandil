@@ -9,6 +9,25 @@ const OrderSchema = new mongoose.Schema({
   // Momento en que se descontó stock y se mandaron los mails (una sola vez por orden)
   fulfilledAt: { type: Date, default: null },
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  // amount = productos + envío
+  shippingCost: { type: Number, default: 0 },
+  customer: {
+    name: String,
+    email: String,
+    phone: String,
+  },
+  shipping: {
+    method: { type: String }, // "retiro" | "envio"
+    zone: String,
+    label: String,
+    street: String,
+    number: String,
+    floor: String,
+    city: String,
+    province: String,
+    zip: String,
+    notes: String,
+  },
   // Guardamos los items completos para mostrar imágenes en el perfil
   items: [
     {

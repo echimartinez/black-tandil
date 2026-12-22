@@ -16,6 +16,7 @@ interface CartContextType {
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
+  hydrated: boolean;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -100,7 +101,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider value={{
       items, isOpen, openCart, closeCart,
       addItem, removeItem, updateQuantity, clearCart,
-      totalItems, totalPrice,
+      totalItems, totalPrice, hydrated,
     }}>
       {children}
     </CartContext.Provider>

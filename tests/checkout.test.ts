@@ -4,11 +4,17 @@ import { POST } from '@/app/api/checkout/route';
 
 const ID = '6ab3153cdbb7ab7fb24d87d7';
 
-function req(items: unknown) {
+const CUSTOMER = { name: 'Juana Pérez', email: 'juana@example.com', phone: '249 412-3456' };
+const RETIRO = { method: 'retiro' };
+const envio = (city: string, province: string) => ({
+  method: 'envio', street: 'Pinto', number: '650', city, province, zip: '7000',
+});
+
+function req(items: unknown, shipping: unknown = RETIRO, customer: unknown = CUSTOMER) {
   return new Request('https://test.local/api/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items }),
+    body: JSON.stringify({ items, customer, shipping }),
   });
 }
 
@@ -70,5 +76,55 @@ describe('POST /api/checkout', () => {
     db.products[0].active = false;
     const res = await POST(req([{ product: { _id: ID }, size: 'S', quantity: 1 }]));
     expect(res.status).toBe(409);
+  });
+
+  it('retiro en Tandil: no suma envío y guarda los datos del cliente', async () => {
+    const res = await POST(req([{ product: { _id: ID }, size: 'S', quantity: 1 }]));
+    expect(res.status).toBe(200);
+    expect(db.orders[0].amount).toBe(45000);
+    expect(db.orders[0].shippingCost).toBe(0);
+    expect(db.orders[0].shipping.zone).toBe('retiro');
+    expect(db.orders[0].customer.email).toBe('juana@example.com');
+    expect(mp.preferenceBody.items).toHaveLength(1);
+    expect(mp.preferenceBody.payer.email).toBe('juana@example.com');
+  });
+
+  it('suma el envío por zona como ítem de MP y en el total de la orden', async () => {
+    const casos: [string, string, string, number][] = [
+      ['Tandil', 'Buenos Aires', 'tandil', 2500],
+      ['Mar del Plata', 'Buenos Aires', 'bsas', 10500],
+      ['Palermo', 'CABA', 'bsas', 10500],
+      ['Córdoba', 'Córdoba', 'pais', 11500],
+    ];
+    for (const [city, province, zone, cost] of casos) {
+      reset();
+      db.products.push({ _id: ID, name: 'Camisaco', price: 45000, active: true, sizes: ['S'], stockBySize: { S: 5 } });
+      const res = await POST(req([{ product: { _id: ID }, size: 'S', quantity: 1 }], envio(city, province)));
+      expect(res.status).toBe(200);
+      expect(db.orders[0].shipping.zone).toBe(zone);
+      expect(db.orders[0].shippingCost).toBe(cost);
+      expect(db.orders[0].amount).toBe(45000 + cost);
+      const item = mp.preferenceBody.items.find((i: any) => i.id === 'envio');
+      expect(item.unit_price).toBe(cost);
+      const totalMP = mp.preferenceBody.items.reduce((s: number, i: any) => s + i.unit_price * i.quantity, 0);
+      expect(totalMP).toBe(db.orders[0].amount);
+    }
+  });
+
+  it('ignora un costo de envío que mande el navegador', async () => {
+    await POST(req([{ product: { _id: ID }, size: 'S', quantity: 1 }], { ...envio('Rosario', 'Santa Fe'), cost: 0, zone: 'retiro' }));
+    expect(db.orders[0].shippingCost).toBe(11500);
+  });
+
+  it('pide datos de contacto y dirección completos', async () => {
+    const item = [{ product: { _id: ID }, size: 'S', quantity: 1 }];
+    expect((await POST(req(item, RETIRO, { ...CUSTOMER, email: 'mal' }))).status).toBe(400);
+    expect((await POST(req(item, RETIRO, { ...CUSTOMER, phone: '12' }))).status).toBe(400);
+    expect((await POST(req(item, RETIRO, null))).status).toBe(400);
+    expect((await POST(req(item, { method: 'envio' }))).status).toBe(400);
+    expect((await POST(req(item, { ...envio('Tandil', 'Narnia') }))).status).toBe(400);
+    expect((await POST(req(item, { ...envio('Tandil', 'Buenos Aires'), zip: 'abc' }))).status).toBe(400);
+    expect((await POST(req(item, { method: 'drone' }))).status).toBe(400);
+    expect(db.orders).toHaveLength(0);
   });
 });
