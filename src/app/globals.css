@@ -79,39 +79,121 @@ body {
 
 
 /* ============================================
-   HERO CAROUSEL — imágenes que se van cruzando cada X segundos
+   HERO DEL INICIO — sin fotos: tipografía, la sierra y un brillo cálido.
+   Todo es CSS y un SVG chico: no hay imagen que esperar.
    ============================================ */
-.hero-slide {
+/* Celu: el hero es una columna (arriba "de dónde somos", al medio el
+   escenario con el BLACK y la sierra, abajo el título). El escenario usa
+   el lugar que sobra, así en celus bajos el BLACK se achica y no pisa el
+   título. Compu: el escenario ocupa todo el hero y el BLACK va a la derecha. */
+.home-hero { isolation: isolate; }
+.home-hero-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  z-index: 1;
+  pointer-events: none;
+  container-type: size;
+  --ridge-h: 30vw;
+}
+/* Atardecer detrás de los cerros (degradé, sin foto). Lo de abajo de la
+   línea lo tapa el relleno: solo se ve el cielo. */
+.home-hero-glow {
+  position: absolute;
+  inset: -40% 0 0 0;
+  background:
+    radial-gradient(90% 60% at 50% calc(100% - var(--ridge-h) * 0.55), rgba(194, 83, 43, 0.6) 0%, rgba(194, 83, 43, 0.16) 45%, transparent 75%),
+    radial-gradient(45% 26% at 50% calc(100% - var(--ridge-h) * 0.55), rgba(240, 168, 104, 0.4) 0%, transparent 70%);
+}
+/* Grano fino tipo foto analógica: una textura SVG chiquita. Va en un
+   pseudo-elemento para que el navegador no la tome como "imagen grande"
+   (si no, cuenta como la pintura principal y empeora el LCP). */
+.home-hero::after {
+  content: "";
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 1s ease, transform 8s ease-out;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.hero-slide-active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 1;
+/* El BLACK gigante calado: su base queda detrás de los cerros */
+.home-hero-ghost {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--ridge-h) * 0.42);
+  transform: translateX(-50%);
+  font-size: min(46vw, 62cqh);
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(247, 243, 236, 0.16) 0%, rgba(247, 243, 236, 0.02) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.5px rgba(247, 243, 236, 0.32);
+  animation: ghostIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-/* Barritas de progreso tipo stories */
-.hero-bar-track {
-  display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.35);
-  overflow: hidden;
+@keyframes ghostIn {
+  from { opacity: 0; transform: translate(-50%, 6%); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
-.hero-bar-fill {
-  display: block;
-  height: 100%;
+/* Los cerros, apoyados abajo del escenario */
+.home-hero-sierra {
+  position: absolute;
+  left: 0;
   width: 100%;
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: left;
+  bottom: 0;
+  height: var(--ridge-h);
+  overflow: visible;
 }
-.hero-bar-done { transform: scaleX(1); }
-.hero-bar-active { animation: heroBarFill linear forwards; }
-@keyframes heroBarFill { to { transform: scaleX(1); } }
+.home-hero-sierra-fill { fill: #121110; }
+.home-hero-sierra-line {
+  fill: none;
+  stroke: #C2532B;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.home-hero-sierra-draw {
+  filter: drop-shadow(0 0 6px rgba(194, 83, 43, 0.75));
+  clip-path: inset(-20px 100% -20px 0);
+  animation: sierraDraw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@keyframes sierraDraw { to { clip-path: inset(-20px 0 -20px 0); } }
+@media (min-width: 768px) {
+  .home-hero-stage {
+    position: absolute;
+    inset: 0;
+    --ghost-size: min(22vw, 20rem);
+    --ghost-top: 9%;
+    --ridge-h: 200px;
+  }
+  .home-hero-glow {
+    inset: 0;
+    background:
+      radial-gradient(55% 40% at 66% calc(var(--ghost-top) + var(--ghost-size) * 0.3 + 60px), rgba(194, 83, 43, 0.55) 0%, rgba(194, 83, 43, 0.14) 45%, transparent 75%),
+      radial-gradient(25% 18% at 66% calc(var(--ghost-top) + var(--ghost-size) * 0.3 + 60px), rgba(240, 168, 104, 0.35) 0%, transparent 70%);
+  }
+  /* En la compu el BLACK va a la derecha y el título a la izquierda */
+  .home-hero-ghost {
+    left: auto;
+    bottom: auto;
+    top: var(--ghost-top);
+    right: max(40px, calc((100vw - 72rem) / 2 + 40px));
+    font-size: var(--ghost-size);
+    transform: none;
+    animation-name: ghostInDesk;
+  }
+  .home-hero-sierra {
+    bottom: auto;
+    top: calc(var(--ghost-top) + var(--ghost-size) * 0.3);
+  }
+}
+@keyframes ghostInDesk {
+  from { opacity: 0; transform: translateY(6%); }
+  to { opacity: 1; transform: none; }
+}
 
 /* Entrada suave del texto del hero (una sola vez) */
 .hero-enter {
@@ -133,26 +215,12 @@ body {
   transform-origin: left bottom;
   animation: kinUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.kin-underline {
-  position: absolute;
-  left: 0.04em;
-  bottom: -0.02em;
-  width: 62%;
-  height: 0.06em;
-  min-height: 3px;
-  background: #C2532B;
-  border-radius: 999px;
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: kinLine 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
-}
 @keyframes kinUp { to { transform: translateY(0) skewY(0); } }
-@keyframes kinLine { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide { transition: opacity 0.4s ease; transform: none !important; }
-  .hero-bar-active { animation: none; transform: scaleX(1); }
+  .home-hero-ghost { animation: none; }
+  .home-hero-sierra-draw { animation: none; clip-path: none; }
   .hero-enter { animation: none; opacity: 1; transform: none; }
-  .kin-word, .kin-underline { animation: none; transform: none; }
+  .kin-word { animation: none; transform: none; }
 }
 
 /* ============================================
