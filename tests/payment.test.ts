@@ -70,4 +70,17 @@ describe('processPayment (webhook y /success)', () => {
     await processPayment('123');
     expect(db.products[0].stockBySize.get('S')).toBe(0);
   });
+
+  it('con envío: exige el total con envío y le escribe al mail que dejó en el checkout', async () => {
+    Object.assign(db.orders[0], {
+      amount: 52500, shippingCost: 7500,
+      customer: { name: 'Juana', email: 'juana@example.com', phone: '249 412-3456' },
+      shipping: { method: 'envio', label: 'Envío a Buenos Aires y CABA', street: 'Pinto', number: '650', city: 'Azul', province: 'Buenos Aires', zip: '7300' },
+    });
+    mp.payment = approved({ transaction_amount: 45000 });
+    expect((await processPayment('123')).status).toBe('amount_mismatch');
+    mp.payment = approved({ transaction_amount: 52500 });
+    expect((await processPayment('123')).status).toBe('approved');
+    expect(sent).toEqual(['cliente:juana@example.com', 'admin']);
+  });
 });

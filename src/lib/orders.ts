@@ -126,7 +126,13 @@ export async function processPayment(
       userName = user.name;
     }
   }
-  // Compras sin cuenta: usamos el email que cargó en MercadoPago
+  // Compras sin cuenta: el mail que dejó en el checkout, o el de MercadoPago
+  if (!userEmail && claimed.customer?.email) {
+    userEmail = claimed.customer.email;
+  }
+  if (!userName && claimed.customer?.name) {
+    userName = claimed.customer.name;
+  }
   if (!userEmail && paymentData.payer?.email) {
     userEmail = paymentData.payer.email;
   }
@@ -137,6 +143,19 @@ export async function processPayment(
     external_reference: claimed.external_reference,
     userName,
     userEmail,
+    phone: claimed.customer?.phone,
+    shippingCost: claimed.shippingCost ?? 0,
+    shipping: claimed.shipping?.method ? {
+      method: claimed.shipping.method,
+      label: claimed.shipping.label,
+      street: claimed.shipping.street,
+      number: claimed.shipping.number,
+      floor: claimed.shipping.floor,
+      city: claimed.shipping.city,
+      province: claimed.shipping.province,
+      zip: claimed.shipping.zip,
+      notes: claimed.shipping.notes,
+    } : undefined,
   };
 
   await Promise.allSettled([
