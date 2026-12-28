@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,6 +20,19 @@ export interface AccordionCategory {
 // Así el navegador lo anima en la placa de video y no hay saltos (CLS).
 export default function CategoryAccordion({ categories }: { categories: AccordionCategory[] }) {
   const [open, setOpen] = useState(0);
+  // Las fotos de las franjas cerradas se bajan recién cuando terminó de cargar
+  // la página: al principio solo compite la foto abierta.
+  const [restReady, setRestReady] = useState(false);
+  useEffect(() => {
+    const ready = () => setRestReady(true);
+    if (document.readyState === "complete") {
+      const t = setTimeout(ready, 300);
+      return () => clearTimeout(t);
+    }
+    const onLoad = () => setTimeout(ready, 300);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
   const n = categories.length;
   if (n < 2) return null;
 
@@ -63,15 +76,17 @@ export default function CategoryAccordion({ categories }: { categories: Accordio
               style={{ transform: `translateX(${x})`, zIndex: i + 1 }}
             >
               <span className="cat-acc-media absolute inset-0 block">
-                <Image
-                  src={c.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1200px) 50vw, (min-width: 768px) 60vw, 70vw"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "auto"}
-                  className="object-cover"
-                />
+                {(i === 0 || isOpen || restReady) && (
+                  <Image
+                    src={c.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1200px) 50vw, (min-width: 768px) 60vw, 70vw"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "low"}
+                    className="object-cover"
+                  />
+                )}
               </span>
               <span className="absolute inset-0 bg-gradient-to-t from-[#1C1916]/90 via-[#1C1916]/45 via-45% to-[#1C1916]/5" aria-hidden="true" />
 
